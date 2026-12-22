@@ -100,6 +100,9 @@ main>section{padding-top:64px}
 .t tr.band span{font-weight:400;color:var(--ink-2)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
+.nums{max-width:640px;font-variant-numeric:tabular-nums}
+.nums th:not(:first-child),.nums td{text-align:right}
+
 /* khối phụ */
 .prompt{display:flex;align-items:flex-start;gap:16px;background:var(--sky);border-radius:8px;padding:14px 14px 14px 18px;margin-top:14px;max-width:78ch}
 .prompt p{margin:0;flex:1;font-size:.99rem;line-height:1.52}
@@ -146,6 +149,9 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;font-si
   .t:not(.keep) tbody td[data-l]::before{content:attr(data-l) ": ";color:var(--ink-2)}
   .t:not(.keep) tr.band{padding:0}
   .t:not(.keep) tr.band>*{padding:9px 12px}
+  .nums{font-size:.88rem}
+  .nums th,.nums td{padding-right:7px}
+  .nums thead th{font-size:.78rem}
   .prompt{flex-direction:column;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
@@ -191,7 +197,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;font-si
       </tbody>
     </table>
     <p class="take" id="fx-take" aria-live="polite">Max hơn Medium 6 điểm, nhưng mỗi việc tốn gấp 6,5 lần.</p>
-    <p class="src"><span id="fx-src">Bài thử: Artificial Analysis Intelligence Index v5.1.</span> Số liệu do <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic công bố ngày 21/12/2026</a>, tính theo giá API. Dùng gói tháng thì bạn không trả từng khoản này, nhưng hạn mức cũng hết nhanh hơn khi tăng mức. Chưa có số liệu chính thức cho việc văn phòng, giảng dạy.</p>
+    <p class="src"><span id="fx-src">Bài thử: Artificial Analysis Intelligence Index v5.1.</span> Số liệu do <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic công bố ngày 21/12/2026</a>, tính theo giá API. Dùng gói tháng thì bạn không trả từng khoản này, nhưng hạn mức cũng hết nhanh hơn khi tăng mức. Chưa có số liệu chính thức cho việc văn phòng, giảng dạy. <a href="#vi-sao">Vì sao tốn hơn mà điểm không tăng?</a></p>
   </div>
 </div></div>
 
@@ -267,6 +273,26 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;font-si
 <section id="effort">
   <h2>Hiểu đúng về effort</h2>
   <p class="answer">Effort là mức chịu khó, không phải chỉ số thông minh. Nó quyết định Claude nghĩ bao lâu, đọc bao nhiêu file, tự kiểm tra kỹ tới đâu. Nó không làm model biết nhiều hơn.</p>
+
+  <h3 id="vi-sao">Vì sao tốn hơn mà điểm không tăng?</h3>
+  <p>Ở bài thử lập trình đầu trang, Opus 5.6 được 56,2 điểm ở Low và 56,0 điểm ở Max. Số liệu không nhầm. Nên hiểu là các mức <strong>gần như bằng nhau</strong>, không phải nghĩ nhiều thì kém đi. Có bốn lý do dễ gặp:</p>
+  <ul>
+    <li><strong>Chênh lệch quá nhỏ.</strong> AI làm lại cùng một đề cũng lúc đúng lúc sai, như sinh viên thi lại được 7,8 rồi 7,6. Hơn kém một hai điểm chưa nói lên điều gì.</li>
+    <li><strong>Model đã gần chạm trần.</strong> Câu làm được thì nghĩ ít cũng làm được. Câu còn lại có thể vượt quá khả năng, nghĩ thêm cũng không ra.</li>
+    <li><strong>Nghĩ thêm không sửa được hướng sai.</strong> Effort cao giúp bớt sót. Nếu hiểu sai đề từ đầu thì càng làm càng tốn.</li>
+    <li><strong>Có khi nghĩ quá đà.</strong> Giống người làm xong bài rồi sửa đáp án đúng thành sai. Anthropic cảnh báo mức Max dễ bị vậy.</li>
+  </ul>
+  <p>Khi model còn chỗ để tiến bộ thì effort có ích rõ rệt. Cùng bài thử đó, Sonnet 5.6 và Opus 5.5 tăng điểm nhiều khi lên mức:</p>
+  <div class="tw"><table class="t keep nums">
+    <caption>Điểm lập trình (FrontierCode 2.0) theo mức effort</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra</th><th scope="col">Max</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Opus&nbsp;5.6</th><td>56,2</td><td>56,0</td><td>55,7</td><td>57,6</td><td>56,0</td></tr>
+      <tr><th scope="row">Sonnet&nbsp;5.6</th><td>42,1</td><td>46,6</td><td>49,5</td><td>52,1</td><td>52,0</td></tr>
+      <tr><th scope="row">Opus&nbsp;5.5</th><td>14,8</td><td>31,4</td><td>36,3</td><td>44,7</td><td>47,3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Điểm do <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic công bố ngày 21/12/2026</a>, không kèm sai số. Bốn lý do trên là cách giải thích của cẩm nang, Anthropic không phân tích riêng trường hợp này.</p>
 
   <h3>Kết quả chưa tốt thì chỉnh cái gì?</h3>
   <div class="tw"><table class="t">
@@ -594,8 +620,8 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;font-si
       take:"Max hơn Medium 6 điểm, nhưng mỗi việc tốn gấp 6,5 lần.",
       src:"Bài thử: Artificial Analysis Intelligence Index v5.1."},
     fc:{score:[56.2,56.0,55.7,57.6,56.0],cost:[1.28,1.35,1.82,3.12,12.68],dec:1,
-      take:"Max bằng điểm Medium mà tốn gấp 9,4 lần. Extra mới là mức cao điểm nhất.",
-      src:"Bài thử: FrontierCode 2.0, chênh lệch dưới 2 điểm có thể chỉ là ngẫu nhiên."},
+      take:"Năm mức gần như bằng điểm nhau, nhưng Max tốn gấp 9,4 lần Medium.",
+      src:"Bài thử: FrontierCode 2.0. Các mức cách nhau chưa tới 2 điểm, có thể chỉ là ngẫu nhiên."},
     ms:{score:[45.9,46.0,47.8,49.8,56.6],cost:[0.15,0.16,0.20,0.30,3.58],dec:1,
       take:"Ở bài này Max hơn hẳn: thêm 10,6 điểm, nhưng tốn gấp 22 lần.",
       src:"Bài thử nội bộ của Anthropic về khoa học vật liệu tính toán."}
