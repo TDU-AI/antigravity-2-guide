@@ -1,0 +1,122 @@
+/* Cổng quyền: ba mức */
+.demo[data-demo="gate"] .g-seg button{font-stretch:108%;padding:9px 18px}
+.demo[data-demo="gate"] .g-seg button.dg[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--on-sky)}
+.demo[data-demo="gate"] .g-info{margin-top:20px;display:grid}
+.demo[data-demo="gate"] .g-info>div{grid-area:1/1;visibility:hidden}
+.demo[data-demo="gate"] .g-info>.on{visibility:visible}
+.demo[data-demo="gate"] .g-does{margin:0;font-size:var(--demo-h);line-height:1.2;font-weight:740;font-stretch:112%;letter-spacing:-.012em;max-width:none;text-wrap:balance}
+.demo[data-demo="gate"] .g-use{margin:6px 0 0;color:var(--ink-2);text-wrap:pretty}
+.demo[data-demo="gate"] .g-use b{font-weight:680;color:var(--ink)}
+.demo[data-demo="gate"] .dg .g-use{color:var(--sun-ink);font-weight:680}
+
+.demo[data-demo="gate"] .g-stage{position:relative;margin-top:6px}
+.demo[data-demo="gate"]{--gh:500px} /* chiều cao sân khấu; --h là của phần giữ chỗ trong heights.css, đừng dùng lại */
+.demo[data-demo="gate"] .g-host{height:var(--gh);border-radius:10px}
+.demo[data-demo="gate"] .g-host canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+/* mép canvas bị làm mờ nên vòng focus vẽ ở khung ngoài */
+.demo[data-demo="gate"] .g-host:has(canvas:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+.demo[data-demo="gate"] .g-host:has(canvas:focus-visible) canvas{outline:none}
+.demo[data-demo="gate"] .g-lay{position:absolute;inset:0 0 auto;height:var(--gh);pointer-events:none;overflow:hidden}
+.demo[data-demo="gate"] .g-lb,.demo[data-demo="gate"] .g-state{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;line-height:1.3;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),1px 1px 2px var(--bg),-1px -1px 2px var(--bg),0 0 6px var(--bg)}
+.demo[data-demo="gate"] .g-lb{font-size:.9rem;font-weight:620;font-stretch:92%;transition:opacity .2s;color:var(--ink)}
+.demo[data-demo="gate"] .g-lb.fin{color:var(--sky);font-weight:700}
+.demo[data-demo="gate"] .g-lb.hot{color:var(--sun-ink)}
+.demo[data-demo="gate"] .g-tl{color:var(--ink-2);font-weight:640}
+.demo[data-demo="gate"] .g-state{font-size:1.15rem;font-weight:760;font-stretch:110%}
+.demo[data-demo="gate"] .g-state.hot{color:var(--sun-ink)}
+
+.demo[data-demo="gate"] .g-panel{position:absolute;left:0;top:10px;width:350px}
+.demo[data-demo="gate"] .g-pt{margin:0;font-size:1.22rem;line-height:1.25;font-weight:720;font-stretch:106%;min-height:1.25em}
+.demo[data-demo="gate"] .g-ps{margin:4px 0 0;font-size:1rem;line-height:1.45;color:var(--ink-2);min-height:2.9em}
+.demo[data-demo="gate"] .g-panel.hot .g-ps{color:var(--sun-ink);font-weight:640}
+.demo[data-demo="gate"] .g-btns{display:flex;gap:10px;margin-top:10px}
+.demo[data-demo="gate"] .g-btns .btn{min-width:112px;min-height:48px;background:var(--bg);transition:opacity .25s,background .18s,border-color .18s,transform .3s var(--ease)}
+.demo[data-demo="gate"] .g-btns .btn.go{background:var(--sky)}
+.demo[data-demo="gate"] .g-btns .btn[aria-disabled="true"]{opacity:.32;cursor:default}
+.demo[data-demo="gate"] .g-panel.asking .btn{border-color:var(--sky)}
+.demo[data-demo="gate"] .g-tm{margin-top:10px;opacity:0;transition:opacity .25s}
+.demo[data-demo="gate"] .g-panel.asking .g-tm{opacity:1}
+.demo[data-demo="gate"] .g-bar{display:block;width:234px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.demo[data-demo="gate"] .g-bar i{display:block;height:100%;background:var(--sky);transform:scaleX(0);transform-origin:0 50%}
+.demo[data-demo="gate"] .g-hint{display:block;margin-top:6px;font-size:.88rem;line-height:1.4;color:var(--ink-2);max-width:240px}
+.demo[data-demo="gate"] .g-panel.noask .g-btns,.demo[data-demo="gate"] .g-panel.noask .g-tm{visibility:hidden}
+.demo[data-demo="gate"] .g-none{display:none;position:absolute;left:0;top:84px;margin:0;max-width:280px;font-size:1rem;line-height:1.45;color:var(--ink-2)}
+.demo[data-demo="gate"] .g-panel.noask .g-none{display:block}
+.demo[data-demo="gate"] .sm{display:none}
+body.still .demo[data-demo="gate"] .g-tm{display:none}
+
+/* hàng chọn mức, và chọn loại máy */
+.demo[data-demo="gate"] .g-top{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between}
+.demo[data-demo="gate"] .g-pc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.95rem;color:var(--ink-2)}
+.demo[data-demo="gate"] .g-pc .seg button{font-size:.92rem;padding:7px 12px;color:var(--ink)}
+.demo[data-demo="gate"] .g-pc .seg button[aria-pressed="true"]{background:var(--panel-2);border-color:var(--sky);color:var(--ink);font-weight:660}
+.demo[data-demo="gate"] .g-seg button:disabled{color:var(--ink-2);border-style:dashed;cursor:not-allowed;text-decoration:line-through}
+.demo[data-demo="gate"] .g-seg button:disabled:hover{border-color:var(--line)}
+
+/* bảng 7 việc x 3 mức: ô "làm luôn" đứng cạnh nhau thì nối liền thành dải; tấm nền trượt theo mức đang chọn */
+.demo[data-demo="gate"] .g-wrap{position:relative;margin-top:12px}
+.demo[data-demo="gate"] .g-col{position:absolute;left:0;bottom:0;border-radius:20px;background:var(--panel);transition:transform .5s var(--ease),width .3s,background .4s}
+.demo[data-demo="gate"] .g-col.dg{background:color-mix(in srgb,var(--sun) 7%,var(--bg))}
+.demo[data-demo="gate"] .g-tb{position:relative;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 5px}
+.demo[data-demo="gate"] .g-tb caption{caption-side:top;text-align:left;font-size:1rem;color:var(--ink-2);padding:0 0 12px}
+.demo[data-demo="gate"] .g-tb thead th{padding:4px 14px 8px;text-align:left;vertical-align:bottom;font-size:1.06rem;font-weight:640;font-stretch:106%;line-height:1.2;color:var(--ink-2)}
+.demo[data-demo="gate"] .g-tb thead th:first-child{width:34%;padding-left:0;font-size:.92rem;font-weight:560;font-stretch:100%}
+.demo[data-demo="gate"] .g-tb thead th.cur{color:var(--ink);font-weight:780}
+.demo[data-demo="gate"] .g-tb tbody th{padding:0;font-weight:400}
+.demo[data-demo="gate"] .g-act{display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:5px 16px 5px 6px;background:none;border:0;border-radius:10px;color:var(--ink);font-size:1rem;font-weight:620;line-height:1.24;text-align:left}
+.demo[data-demo="gate"] .g-act svg{flex:none;color:var(--sky);transition:transform .35s var(--ease)}
+.demo[data-demo="gate"] .g-act.hot svg{color:var(--sun)}
+.demo[data-demo="gate"] .g-act:hover{background:var(--panel)}
+.demo[data-demo="gate"] .g-act:hover svg,.demo[data-demo="gate"] .g-act.on svg{transform:translateY(-2px) scale(1.14)}
+.demo[data-demo="gate"] .g-tb td{padding:0 6px;cursor:pointer}
+.demo[data-demo="gate"] .g-tb td.c-go:not(.first){padding-left:0} .demo[data-demo="gate"] .g-tb td.c-go:not(.last){padding-right:0}
+.demo[data-demo="gate"] .cel{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 12px 4px 10px;font-size:.98rem;font-weight:580;line-height:1.18;border:2px solid transparent;border-radius:23px;transition:background .3s}
+.demo[data-demo="gate"] .c-go .cel{background:var(--panel-2);border-radius:0}
+.demo[data-demo="gate"] .c-go:not(.first) .cel{padding-left:16px}
+.demo[data-demo="gate"] .c-go.first .cel{border-radius:23px 0 0 23px} .demo[data-demo="gate"] .c-go.last .cel{border-radius:0 23px 23px 0} .demo[data-demo="gate"] .c-go.first.last .cel{border-radius:23px}
+.demo[data-demo="gate"] .c-box .cel{border:2px solid var(--sky-lo);border-radius:9px;background:var(--bg)}
+.demo[data-demo="gate"] .bad .cel{background:color-mix(in srgb,var(--sun) 14%,var(--bg))!important;color:var(--sun-ink);font-weight:700}
+.demo[data-demo="gate"] td:hover .cel{border-color:var(--sky-lo)}
+.demo[data-demo="gate"] td.on .cel{border-color:var(--sky)}
+.demo[data-demo="gate"] .c-stop .cel{color:var(--sun-ink);font-weight:660}
+.demo[data-demo="gate"] td.on.c-stop .cel,.demo[data-demo="gate"] td.on.bad .cel{border-color:var(--sun)}
+.demo[data-demo="gate"] .c-na{cursor:default!important} .demo[data-demo="gate"] .c-na .cel{color:var(--ink-2);font-weight:500;border-color:transparent!important}
+.demo[data-demo="gate"] .mk{flex:none}
+.demo[data-demo="gate"] .mk .k{stroke:var(--bg)}
+.demo[data-demo="gate"] .mk-go .f{fill:var(--sky)} .demo[data-demo="gate"] .bad .mk-go .f,.demo[data-demo="gate"] .mk-stop .f{fill:var(--sun)}
+.demo[data-demo="gate"] .mk .r{fill:none;stroke:var(--ink-2);stroke-width:2}
+.demo[data-demo="gate"] .mk .q{stroke:var(--ink)} .demo[data-demo="gate"] .mk .qd{fill:var(--ink)}
+.demo[data-demo="gate"] .mk .q0{stroke:var(--ink-2)} .demo[data-demo="gate"] .mk .r2{stroke:var(--sky)} .demo[data-demo="gate"] .mk-box .r{stroke:var(--sky)}
+.demo[data-demo="gate"] .g-wrap+.note{margin-top:14px}
+
+/* cảnh rộng 700-1010px: phần chữ và nút lên trên sân khấu */
+.demo[data-demo="gate"].mid{--gh:380px}
+.demo[data-demo="gate"].mid .g-stage{display:flex;flex-direction:column;margin-top:20px}
+.demo[data-demo="gate"].mid .g-lay{top:auto;bottom:0}
+.demo[data-demo="gate"].mid .g-panel{position:relative;top:0;order:-1;width:auto;height:102px;display:grid;grid-template-columns:1fr 330px;column-gap:28px;grid-template-rows:auto 1fr}
+.demo[data-demo="gate"].mid .g-pt{grid-area:1/1} .demo[data-demo="gate"].mid .g-ps{grid-area:2/1}
+.demo[data-demo="gate"].mid .g-btns{grid-area:1/2/3/3;align-self:start;margin:0} .demo[data-demo="gate"].mid .g-btns .btn{flex:1}
+.demo[data-demo="gate"].mid .g-tm{grid-area:1/2/3/3;align-self:start;margin-top:58px} .demo[data-demo="gate"].mid .g-bar{width:100%} .demo[data-demo="gate"].mid .g-hint{max-width:none}
+.demo[data-demo="gate"].mid .g-none{position:static;grid-area:1/2/3/3;max-width:none}
+.demo[data-demo="gate"].mid .cel{padding-inline:9px;gap:8px;font-size:.93rem} .demo[data-demo="gate"].mid .g-act{font-size:.95rem;gap:10px;padding-left:2px}
+.demo[data-demo="gate"].mid tbody tr:nth-child(4) .cel{min-height:64px}
+.demo[data-demo="gate"].mid .g-tb thead th:not(:first-child){font-size:1rem;padding-inline:10px}
+/* cảnh hẹp dưới 700px */
+.demo[data-demo="gate"].nar{--gh:400px}
+.demo[data-demo="gate"].nar .g-top{gap:12px} .demo[data-demo="gate"].nar .g-seg button{padding:9px 13px;font-stretch:100%}
+.demo[data-demo="gate"].nar .g-pc>span{width:100%}
+.demo[data-demo="gate"].nar .g-pc .seg{flex-wrap:nowrap} .demo[data-demo="gate"].nar .g-pc .seg button{padding-inline:10px;font-stretch:92%;white-space:nowrap}
+.demo[data-demo="gate"].nar .g-state{font-size:1.02rem;font-stretch:98%}
+.demo[data-demo="gate"].nar .g-panel{position:static;width:auto;height:204px;padding-top:4px}
+.demo[data-demo="gate"].nar .g-btns .btn{flex:1}
+.demo[data-demo="gate"].nar .g-bar{width:100%} .demo[data-demo="gate"].nar .g-hint{max-width:none}
+.demo[data-demo="gate"].nar .g-panel.noask .g-none{position:static;margin-top:2px;max-width:none}
+.demo[data-demo="gate"].nar .g-panel.noask .g-btns,.demo[data-demo="gate"].nar .g-panel.noask .g-tm{display:none}
+.demo[data-demo="gate"].nar .g-tb thead th{font-size:.88rem;font-stretch:88%;padding:4px 3px 8px;text-align:center} .demo[data-demo="gate"].nar .g-tb thead th:first-child{width:35%;text-align:left;padding-left:0}
+.demo[data-demo="gate"].nar .g-act{gap:8px;padding:4px 5px 4px 0;font-size:.9rem;font-stretch:88%;line-height:1.2;min-height:64px} .demo[data-demo="gate"].nar .g-act svg{width:22px;height:22px}
+.demo[data-demo="gate"].nar .g-tb td{padding-inline:2px}
+.demo[data-demo="gate"].nar .cel,.demo[data-demo="gate"].nar .c-go:not(.first) .cel{flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;min-height:64px;font-size:.86rem;font-stretch:84%;line-height:1.08;text-align:center}
+.demo[data-demo="gate"].nar .mk{width:20px;height:20px}
+.demo[data-demo="gate"].nar .cel,.demo[data-demo="gate"].nar .c-go.first.last .cel{border-radius:16px} .demo[data-demo="gate"].nar .c-go .cel{border-radius:0} .demo[data-demo="gate"].nar .c-go.first .cel{border-radius:16px 0 0 16px} .demo[data-demo="gate"].nar .c-go.last .cel{border-radius:0 16px 16px 0} .demo[data-demo="gate"].nar .c-go.first.last .cel{border-radius:16px} .demo[data-demo="gate"].nar .c-box .cel{border-radius:9px}
+.demo[data-demo="gate"].nar .lg{display:none} .demo[data-demo="gate"].nar .sm{display:inline}
+.demo[data-demo="gate"].nar .g-col{border-radius:16px}

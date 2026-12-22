@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cẩm nang dùng Google Antigravity 2.0 cho người không lập trình: chọn model, Orchestrator, lệnh gạch chéo, gọi cả đội agent, nối Google Drive và Gmail, quyền và an toàn dữ liệu. Có hình 3D và sơ đồ bấm thử được.">
+<title>Cẩm nang Antigravity 2.0: chọn model, gõ lệnh, làm việc an toàn</title>
+<!-- Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo). SIL Open Font License 1.1, https://openfontlicense.org | three.js: MIT License -->
+<link rel="icon" type="image/svg+xml" href="@@FAVICON@@">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<!-- FILE NÀY ĐƯỢC GHÉP TỰ ĐỘNG từ thư mục src/antigravity. Muốn sửa: sửa trong src/antigravity rồi chạy "node src/antigravity/build.mjs". -->
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="top-in">
+  <a class="brand" href="#dau">@@LOGO@@<span>Cẩm nang<br>Antigravity</span></a>
+  <nav class="nav" aria-label="Mục lục" id="nav">
+    <a href="#bat-dau">Bắt đầu</a><a href="#model">Model</a><a href="#orchestrator">Orchestrator</a><a href="#lenh">Lệnh /</a><a href="#ca-doi">Cả đội</a><a href="#lam-thu">Làm thử</a><a href="#an-toan">An toàn</a><a href="#tra-cuu">Tra cứu</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="motion">Dừng chuyển động</button>
+    <button type="button" id="print">In</button>
+    <details class="menu"><summary>Mục lục</summary><nav aria-label="Mục lục"><a href="#bat-dau">Bắt đầu</a><a href="#model">Chọn model nào</a><a href="#orchestrator">Orchestrator</a><a href="#lenh">Lệnh gạch chéo và hạn mức</a><a href="#ca-doi">Khi nào gọi cả đội</a><a href="#lam-thu">Làm thử với việc của trường</a><a href="#an-toan">Quyền, hoàn tác, dữ liệu</a><a href="#tra-cuu">Phiếu tra và nguồn</a></nav></details>
+  </div>
+</div></header>
+
+<main>
+<!-- ================= MỞ ĐẦU ================= -->
+<div class="hero th-night" id="dau">
+  <div class="demo" data-demo="hero"></div>
+  <div class="hero-t"><div class="wrap">
+    <h1><span>Cẩm nang</span> <span>Antigravity</span></h1>
+    <p>Antigravity 2.0 là trợ lý AI của Google làm việc ngay trong thư mục trên máy bạn. Cẩm nang này chỉ cách chọn model, gõ đúng lệnh và giữ dữ liệu an toàn. Dành cho người không lập trình, thông tin kiểm tra ngày 23/12/2026.</p>
+    <div class="acts"><a class="btn go" href="#bat-dau">Bắt đầu từ đây</a><a class="btn" href="#model">Chọn model cho việc của bạn</a></div>
+  </div></div>
+</div>
+
+<!-- ================= 1. BẮT ĐẦU ================= -->
+<section class="ch th-night" id="bat-dau"><div class="wrap">
+  <h2>Bắt đầu</h2>
+  <p class="answer">Bạn mở một thư mục, nhờ một việc. Antigravity đọc file thật trong đó rồi làm. Dặn nó viết ra bản nháp riêng thì bạn đọc, góp ý, nó sửa, còn file gốc vẫn nguyên. Cả quá trình không cần biết lập trình.</p>
+
+  <div class="blk" id="hai-cau">
+    <h3>Chỉ có hai điều phải chọn</h3>
+    <p><strong>Ai làm?</strong> Chọn model, tức là bộ não AI sẽ làm việc cho bạn, ở menu dưới ô chat. Helium, Hydrogen, Neon, Carbon là tên các model Gemini của Google. <strong>Làm theo kiểu nào?</strong> Gõ một lệnh bắt đầu bằng dấu <code>/</code>. Hai lựa chọn này ghép với nhau, và việc thường ngày thì để nguyên cả hai cũng được.</p>
+    <div class="demo" data-demo="vidu" id="demo-vidu" data-print="Hình dung bằng ví dụ đời thường"></div>
+  </div>
+
+  <div class="blk" id="cai-dat">
+    <h3>Cài trên Windows</h3>
+    <ol class="flow">
+      <li><b>Tải về</b>Vào <a href="https://antigravity.google/download">antigravity.google/download</a>, chọn bản x64 (máy dùng chip Intel hoặc AMD, tức là phần lớn máy Windows). Cần Windows 10 bản 64-bit hoặc Windows 11.</li>
+      <li><b>Đăng nhập</b>Mở file vừa tải, làm theo hướng dẫn, rồi đăng nhập Google trong trình duyệt. Người dùng phải từ 18 tuổi.</li>
+      <li><b>Chọn vai</b>Chọn <strong>Knowledge Work</strong> để có giao diện gọn. App hỏi tiếp Terms &amp; Data Use (điều khoản và cách dùng dữ liệu) thì đọc rồi xác nhận. Lỡ bấm Skip thì đổi sau được.</li>
+      <li><b>Mở thư mục</b>Bấm menu dự án ở dưới ô chat, chọn New Project, Add Folder, chọn thư mục chứa <strong>bản sao</strong> tài liệu của bạn, rồi bấm Create.</li>
+    </ol>
+    <p class="note" style="margin-top:22px">Mở lên trắng màn hình hoặc không chạy: cập nhật bản mới nhất, cho phép App trong phần mềm diệt virus, rồi thoát hẳn App và mở lại. Ổ đĩa đầy cũng làm App không mở được.</p>
+  </div>
+
+  <div class="blk" id="tai-khoan">
+    <h3>Đăng nhập bằng tài khoản nào, có tốn tiền không</h3>
+    <table class="route"><thead><tr><th scope="col">Tài khoản</th><th scope="col" style="padding-left:62px">Dùng được gì</th></tr></thead>
+      <tbody class="r2">
+        <tr><th scope="row"><div class="n">Gmail cá nhân</div></th><td><div class="n"><span>Mọi gói, từ miễn phí tới Ultra, và có giao diện Knowledge Work</span></div></td></tr>
+        <tr style="--dl:.4s"><th scope="row"><div class="n">Tài khoản Google của trường</div></th><td><div class="n"><span>Hỏi bộ phận CNTT trước. Hai trang của Google nói khác nhau về việc tài khoản Education có dùng được gói miễn phí không. Muốn gói Pro hay Ultra thì phải là Gmail cá nhân</span></div></td></tr>
+      </tbody></table>
+    <p style="margin-top:22px"><strong>Không bắt buộc trả tiền.</strong> Gói Free dùng được ngay với hai model Helium và Hydrogen. Mỗi gói có một hạn mức, tức là lượng việc nó làm cho bạn trong một kỳ. Gói Free hết hạn mức thì chờ sang tuần. Cứ dùng Free trước, khi nào thường xuyên hết hạn mức hoặc cần Orchestrator thì xem <a href="#han-muc">giá và hạn mức từng gói</a>.</p>
+    <p class="note">Điều khoản không cho nhiều người dùng chung một tài khoản, nên một bộ môn đừng dùng chung một gói Pro.</p>
+  </div>
+
+  <div class="blk" id="giao-dien">
+    <h3>Gạt một công tắc, phần code biến mất</h3>
+    <p>Knowledge Work là cách bày màn hình cho người làm văn bản, nghiên cứu, có từ ngày 09/11/2026. Trợ lý, model và quyền vẫn y như cũ, chỉ có phần dành cho lập trình viên được giấu đi.</p>
+    <div class="demo" data-demo="giao-dien" id="demo-giao-dien" data-print="Vòng làm việc năm bước"></div>
+    <p style="margin-top:22px"><strong>Artifact</strong> là bản nháp Antigravity viết riêng ra, không đụng vào file gốc. Các bản nháp nằm trong khung <strong>Overview</strong>, mở ở góc trên bên phải hoặc bấm <code>Ctrl+Alt+O</code>. Tên model và mức quyền nằm ngay ở ô chat, bấm vào là đổi được.</p>
+    <p><strong>Cần file Word hay Excel?</strong> Cứ nhờ bằng lời: “Lưu bản này thành file Word trong thư mục đang mở”. Mở file đó ra xem lại trình bày và số liệu trước khi gửi.</p>
+    <p class="note">Đổi giao diện ở <strong>Settings &gt; General &gt; Interface Layout</strong>. Settings nằm ở đáy cột trái, hoặc bấm <code>Ctrl+,</code>. Mục này chỉ có trên tài khoản Google cá nhân. Ai cài App từ trước vẫn ở giao diện lập trình cho tới khi tự đổi. <span class="noprint">Màn hình ở trên được vẽ lại theo tài liệu của Google.</span></p>
+  </div>
+
+  <details class="more"><summary>Bốn lúc người mới hay tưởng máy bị treo</summary><div><ul>
+    <li><strong>Gửi tin mà không thấy trả lời.</strong> Thường có một thẻ xin phép đang chờ ngay trên ô chat. Trả lời thẻ đó thì tin nhắn trong mục Queued Messages mới chạy tiếp.</li>
+    <li><strong>Nó làm quá lâu hoặc đi lệch.</strong> Bấm nút vuông đỏ (Cancel) để dừng, rồi nhờ lại từng bước nhỏ. Bản nháp đã lưu vẫn còn trong Overview, mục Artifacts.</li>
+    <li><strong>Đổi model mà không thấy khác.</strong> Lượt đang chạy vẫn dùng model cũ tới khi xong. Lượt sau mới dùng model mới.</li>
+    <li><strong>Không biết nút nằm ở đâu.</strong> Gõ <code>/antigravity-guide</code> kèm câu hỏi. Nó tra tài liệu chính thức rồi trả lời ngay trong chat.</li>
+  </ul></div></details>
+  <details class="more"><summary>App, điện thoại, web, dòng lệnh: mở bản nào</summary><div><table class="t">
+    <thead><tr><th scope="col">Bản</th><th scope="col">Hợp với</th><th scope="col">Cần biết</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">App trên máy tính</th><td>Đọc và soạn tài liệu có sẵn trên máy. Cẩm nang này viết cho bản App</td><td>Windows, macOS, Linux</td></tr>
+      <tr><th scope="row">App điện thoại</th><td>Theo dõi việc đang chạy, giao thêm việc</td><td>Có từ 21/12/2026, cần Android 14 hoặc iOS 26 trở lên</td></tr>
+      <tr><th scope="row">Web</th><td>Việc chạy trên máy chủ Google, đóng máy vẫn chạy</td><td>Mặc định là mức quyền Turbo, tức là phần lớn việc làm luôn không hỏi. Xem lại ở mục <a href="#an-toan">An toàn</a></td></tr>
+      <tr><th scope="row">Dòng lệnh, tiện ích trong trình soạn code</th><td>Lập trình viên</td><td>Xem <a href="#phu-luc">phụ lục</a></td></tr>
+    </tbody></table></div></details>
+</div></section>
+
+<!-- ================= 2. MODEL ================= -->
+<section class="ch th-night" id="model"><div class="wrap">
+  <h2>Chọn model nào</h2>
+  <p class="answer">Gói Free và Plus: để nguyên Helium, mức High. Gói Pro trả phí và Ultra: chọn Orchestrator cho việc nhiều bước, chọn Neon khi muốn một model làm trọn.</p>
+  <div class="demo" data-demo="flow" id="demo-flow" data-print="Gặp việc nào, chọn gì"></div>
+  <p class="note noprint">Sơ đồ do cẩm nang lập từ tài liệu của Google, vốn viết cho lập trình viên. Đây không phải sơ đồ của Google.</p>
+
+  <div class="blk" id="cuoc-dua">
+    <h3>Cùng một việc, bốn model tiêu tiền khác nhau</h3>
+    <p>Điểm là trung bình của ba bài thử lập trình, càng cao càng tốt. Các model chênh nhau chưa tới 9 điểm, nhưng model đắt nhất tốn tiền gấp 4 tới gần 8 lần model rẻ nhất. Đó là lý do không nên chọn model đắt nhất cho mọi việc.</p>
+    <div class="demo" data-demo="race" id="demo-race" data-print="Bốn model Gemini trong Antigravity: điểm, chi phí, thời gian mỗi việc"></div>
+    <p class="note">Bên thứ ba <a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis</a> đo trên Antigravity bản dòng lệnh, số liệu ngày 22/12/2026. Đây là bài thử lập trình, chưa có số liệu tương tự cho soạn đề cương hay văn bản. Số đô la là giá cho người trả tiền theo lượt dùng. Dùng gói tháng thì bạn không trả từng khoản này, nhưng model càng đắt thì hạn mức càng nhanh hết.</p>
+  </div>
+
+  <div class="blk" id="muc-suy-luan">
+    <h3>Đừng hạ Helium xuống Low để tiết kiệm</h3>
+    <p>Mức suy luận là mức nghĩ kỹ của model, chỉnh ngay trong menu model, ở danh sách con có chữ Thinking effort. Trong bài thử lập trình ở trên, Helium hạ một nấc là điểm rơi rất mạnh. Với việc sửa câu chữ thì chưa có số đo.</p>
+    <div class="demo" data-demo="lines" id="demo-lines" data-print="Helium ở bốn mức suy luận"></div>
+  </div>
+
+  <div class="blk">
+    <h3>Ba câu hay phân vân</h3>
+    <div class="tri">
+      <div><h4>Neon hay Carbon?</h4><p>Chọn <strong>Neon</strong>. Ở cùng mức High, hai model gần bằng điểm (55,2 và 55,5) mà Neon rẻ hơn hẳn. Chỉ thử Carbon khi Neon đã nghĩ ở mức cao mà vẫn chưa đạt.</p></div>
+      <div><h4>Helium hay Hydrogen?</h4><p>Chọn <strong>Helium</strong>. Muốn kỹ hơn thì nâng nó lên Extra: 50,1 điểm, ngang Hydrogen ở mức High (50,4) mà vẫn rẻ và nhanh hơn.</p></div>
+      <div><h4>Khi nào dùng Claude?</h4><p>Claude là model của hãng Anthropic. Dùng khi cần một ý kiến ngoài họ Gemini, ví dụ soát lại bài Gemini vừa viết. Claude chỉ có ở gói Pro trả phí và Ultra, và có hạn mức riêng.</p></div>
+    </div>
+    <p class="note">Google công bố Neon ở mức High tốn ít hơn Carbon 32% cho mỗi việc, không ghi Carbon chạy ở mức nào. Số liệu phía trên cho thấy khoảng cách lớn hơn (58%, cùng mức High) vì đó là bài thử khác.</p>
+  </div>
+
+  <details class="more"><summary>Bảng bảy lựa chọn trong menu model</summary><div><table class="t">
+    <thead><tr><th scope="col">Lựa chọn</th><th scope="col">Khi nào chọn</th><th scope="col">Mức suy luận</th><th scope="col">Gói</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Orchestrator</th><td>Việc nhiều bước, đụng nhiều file. Một model lập kế hoạch, một model làm nhanh</td><td>Chỉnh riêng cho từng vai</td><td>Pro trả phí, Ultra</td></tr>
+      <tr><th scope="row">Gemini Neon</th><td>Muốn một model giỏi làm trọn từ đầu tới cuối. Mặc định của gói Pro trả phí và Ultra nếu bạn chưa chọn model nào</td><td>Low, Medium (mặc định), High, Extra. Nên nâng lên High</td><td>Pro trả phí, Ultra</td></tr>
+      <tr><th scope="row">Gemini Carbon</th><td>Việc rất khó, bước nào cũng phải nghĩ sâu</td><td>Low, Medium (mặc định), High</td><td>Pro trả phí, Ultra</td></tr>
+      <tr><th scope="row">Gemini Helium</th><td>Việc hằng ngày, sửa nhanh, làm nhiều việc giống nhau. Mặc định của gói Free và Plus</td><td>Low, Medium, High (mặc định), Extra</td><td>Mọi gói</td></tr>
+      <tr><th scope="row">Gemini Hydrogen</th><td>Dự phòng cho Helium</td><td>Low, Medium (mặc định), High, Extra</td><td>Mọi gói</td></tr>
+      <tr><th scope="row">Claude Opus 5.5</th><td>Soát bài, phân tích, cần góc nhìn khác Gemini</td><td>Low, Medium, High</td><td>Pro trả phí, Ultra</td></tr>
+      <tr><th scope="row">Claude Sonnet 5.5</th><td>Như trên, nhẹ và nhanh hơn Opus</td><td>Low, Medium, High</td><td>Pro trả phí, Ultra</td></tr>
+    </tbody></table>
+    <p class="note">Bản dùng thử Pro thường chỉ có Helium và Hydrogen. Riêng bản dùng thử tặng kèm một số thiết bị cao cấp thì có thêm Neon, Carbon và Orchestrator, nhưng vẫn không có Claude. Tên model và mức suy luận đã đối chiếu với danh sách của Antigravity bản dòng lệnh ngày 23/12/2026, menu trong App có thể ghi hơi khác. Danh sách đó vẫn là Claude 5.5, dù bản 5.6 đã ra ngày 21/12. Với Neon, trang tài liệu ghi mặc định là Medium, còn bài ra mắt ghi High, nên hãy nhìn mức đang hiện trên máy bạn.</p></div></details>
+  <details class="more"><summary>Dùng khóa API riêng (dành cho người muốn trả tiền theo lượt)</summary><div>
+    <p>Tài khoản cá nhân dán được khóa Gemini API của mình vào mục API Keys trong Settings, cần App bản 2.39.0 trở lên. Khi đó các cuộc chat trên máy tính tiền thẳng vào khóa, không trừ hạn mức của gói.</p>
+    <p>Đổi lại, menu chỉ còn model Gemini, không có Claude. Muốn quay về hạn mức của gói thì phải xóa khóa và mở lại App. Người dùng bình thường không cần tới mục này.</p>
+  </div></details>
+</div></section>
+
+<!-- ================= 3. ORCHESTRATOR ================= -->
+<section class="ch th-night" id="orchestrator"><div class="wrap">
+  <h2>Orchestrator: một người nghĩ, một người làm</h2>
+  <p class="answer">Vẫn là một cuộc chat với một trợ lý. Bên trong có hai model thay phiên: kiến trúc sư vạch kế hoạch, thợ nhanh tay làm theo. Vướng thì thợ trả hồ sơ về cho kiến trúc sư.</p>
+  <p>Cần gói Pro trả phí hoặc Ultra. Với gói Free và Plus, tên này bị mờ trong menu, bạn có thể sang thẳng mục <a href="#lenh">Lệnh gạch chéo</a>.</p>
+  <div class="demo" data-demo="relay" id="demo-relay" data-print="Orchestrator làm việc theo năm bước"></div>
+
+  <div class="blk" id="bat-orchestrator">
+    <h3>Bật ở đâu</h3>
+    <div class="uis">
+      <figure><div class="ui" aria-hidden="true">
+        <div class="ui-menu"><b>Model</b><span>Gemini Neon</span><span>Gemini Carbon</span><span>Gemini Helium</span><span class="on">Orchestrator<i>Neon</i></span><span>Claude Opus 5.5</span></div>
+        <div class="ui-box">Nhờ Antigravity làm gì đó<em>Orchestrator</em></div></div>
+        <figcaption><b>Mỗi cuộc chat</b>Bấm tên model dưới ô chat (hoặc <code>Ctrl+/</code>), chọn Orchestrator. Nó giữ nguyên tới khi bạn đổi.</figcaption></figure>
+      <figure><div class="ui" aria-hidden="true">
+        <div class="ui-set"><b>Models &amp; Usage</b><u>Orchestrator Settings</u><span>Orchestrator Model<i>Gemini Neon, High</i></span><span class="on">Executor Model<i>Gemini Helium, High</i></span></div></div>
+        <figcaption><b>Cài mặc định</b>Vào Settings, mục Models &amp; Usage (có bản ghi là Models hoặc Usage), tìm Orchestrator Settings. Orchestrator Model là kiến trúc sư, Executor Model là thợ.</figcaption></figure>
+    </div>
+    <p class="note">Cặp mặc định hiện nay là Neon và Helium, để nguyên là được. Nếu ô Executor vẫn ghi Hydrogen thì cập nhật App hoặc tự đổi sang Helium. <span class="noprint">Hình vẽ lại theo tài liệu.</span> Máy bạn có thể khác đôi chút.</p>
+  </div>
+
+  <div class="blk"><h3>Ba điều dễ hiểu lầm</h3>
+    <div class="tri">
+      <div><h4>Không phải cả đội</h4><p>Hai model nhưng vẫn là <strong>một trợ lý</strong>, làm lần lượt. Muốn nhiều trợ lý làm cùng lúc thì dùng <a href="#ca-doi">/swarm</a>.</p></div>
+      <div><h4>Không phải lúc nào cũng hơn</h4><p>Chỉ hỏi đáp hay sửa một đoạn thì chọn thẳng Neon hoặc Helium cho gọn. Việc mà bước nào cũng khó thì nên giao trọn cho một model mạnh như Neon.</p></div>
+      <div><h4>Có nhanh và đỡ tốn hơn không?</h4><p>Google đo cặp Carbon và Hydrogen trên bài thử lập trình: trung bình nhanh hơn 19% và đỡ 24% hạn mức so với để một mình Carbon làm, kết quả gần bằng. Cặp mặc định hiện nay (Neon và Helium) chưa có số công bố.</p></div>
+    </div></div>
+</div></section>
+<div class="fade to-dusk" aria-hidden="true"></div>
+
+<!-- ================= 4. LỆNH ================= -->
+<section class="ch th-dusk" id="lenh" style="padding-top:40px"><div class="wrap">
+  <h2>Lệnh gạch chéo</h2>
+  <p class="answer">Gõ <code>/</code> ở đầu ô chat để mở danh sách lệnh. Model quyết định ai làm, lệnh quyết định làm theo kiểu nào.</p>
+  <p>Google liệt kê 32 lệnh, một lệnh trong đó đã gỡ. <span class="inonly">Các lệnh có ích cho người không lập trình nằm trong “Bảng đầy đủ các lệnh nên biết” ở cuối mục này.</span><span class="noprint">Bàn phím dưới đây giữ lại những lệnh có ích cho người không lập trình. Bấm một phím để xem nó làm gì, cần gói nào, gõ được ở đâu.</span></p>
+  <div class="demo" data-demo="slash" id="demo-slash"></div>
+  <p class="note">Hạn mức cạn giữa chừng thì chờ tới kỳ làm mới. Gói Pro và Ultra còn hai cách nữa: đổi từ Gemini sang Claude hoặc ngược lại, vì hai bên có hạn mức riêng, hoặc mua AI credits (tiền nạp thêm để dùng tiếp). Credits chỉ bị trừ khi đã hết hạn mức và bạn bật Enable AI credit overages ở Settings &gt; Usage.</p>
+
+  <div class="blk" id="viet-lenh"><h3>Lệnh chỉ hay khi yêu cầu rõ</h3>
+    <div class="ab">
+      <p class="no">/plan Viết đề cương</p>
+      <p class="yes"><code>/plan</code> Đọc thư mục này rồi lập dàn ý đề cương 15 tuần cho sinh viên năm nhất. Mỗi tuần ghi tài liệu lấy từ file nào. Chờ tôi duyệt mới viết.</p>
+      <p class="no">/goal Gom biên bản họp</p>
+      <p class="yes"><code>/goal</code> Đọc đủ 12 biên bản họp trong thư mục bien-ban, lập bảng việc phải làm, người phụ trách, hạn chót. Mỗi dòng ghi rõ lấy từ biên bản nào. Cuối cùng liệt kê file nào không đọc được.</p>
+      <p class="no">/swarm Soát giáo trình</p>
+      <p class="yes"><code>/swarm</code> Soát 6 chương giáo trình, chia cho 3 agent, thêm một agent kiểm tra trích dẫn. Ghi lỗi vào một bảng, không sửa file gốc.</p>
+    </div>
+    <p style="margin-top:26px">Ghép được nhiều lệnh trong một câu, ví dụ <code>/plan /grill-me</code>: nó hỏi bạn từng câu cho rõ rồi mới viết kế hoạch.</p>
+    <div class="care"><p><strong><code>/goal</code> không bảo đảm kết quả đúng.</strong> Lệnh này chỉ ngăn trợ lý dừng giữa chừng. Chính nó tự báo là đã xong, nên bạn vẫn phải xem lại. Nó cũng không cấp thêm quyền: việc nào cần hỏi thì vẫn dừng lại hỏi.</p></div>
+  </div>
+
+  <div class="blk" id="han-muc"><h3>Mỗi gói có gì, bao giờ được làm mới</h3>
+    <table class="t">
+      <thead><tr><th scope="col">Gói</th><th scope="col">Giá mỗi tháng</th><th scope="col">Model</th><th scope="col">Hạn mức làm mới</th><th scope="col">Lệnh cả đội</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Free</th><td class="num">0đ</td><td>Helium, Hydrogen</td><td>Mỗi tuần</td><td><code>/swarm</code></td></tr>
+        <tr><th scope="row">Google AI Plus</th><td class="num">132.000đ</td><td>Helium, Hydrogen</td><td>Mỗi tuần</td><td><code>/swarm</code>. Hai lệnh kia chưa rõ</td></tr>
+        <tr><th scope="row">Google AI Pro</th><td class="num">489.000đ</td><td>Đủ bảy lựa chọn</td><td>Mỗi 5 giờ, có trần theo tuần</td><td>Cả ba</td></tr>
+        <tr><th scope="row">Google AI Ultra</th><td class="num">2.250.000đ hoặc 5.500.000đ</td><td>Đủ bảy lựa chọn</td><td>Mỗi 5 giờ, trần tuần cao nhất: gấp 5 hoặc 20 lần Pro</td><td>Cả ba</td></tr>
+      </tbody></table>
+    <p class="note">Giá trên trang tiếng Việt của Google, xem ngày 23/12/2026. Các model Gemini dùng chung một bình hạn mức, Claude có bình riêng.</p>
+  </div>
+
+  <div class="blk"><h3>Sáu thói quen giúp đỡ tốn hạn mức</h3>
+    <table class="route"><thead><tr><th scope="col">Gặp lúc này</th><th scope="col" style="padding-left:62px">Thì làm</th></tr></thead>
+      <tbody class="r2">
+        <tr><th scope="row"><div class="n">Việc nhỏ, lặp lại nhiều lần</div></th><td><div class="n"><span>Chọn Helium, để mức High</span></div></td></tr>
+        <tr style="--dl:.35s"><th scope="row"><div class="n">Xong việc này, sang việc khác</div></th><td><div class="n"><span>Mở cuộc chat mới (<code>Ctrl+N</code>)</span></div></td></tr>
+        <tr style="--dl:.7s"><th scope="row"><div class="n">Đang dở việc mà cuộc chat quá dài</div></th><td><div class="n"><span>Gõ <code>/compact</code> kèm điều cần giữ lại</span></div></td></tr>
+        <tr style="--dl:1.05s"><th scope="row"><div class="n">Muốn hỏi ngang một câu</div></th><td><div class="n"><span>Dùng <code>/btw</code>, câu hỏi phụ không chen vào cuộc chat chính</span></div></td></tr>
+        <tr style="--dl:1.4s"><th scope="row"><div class="n">Định gọi cả đội</div></th><td><div class="n"><span>Thử một trợ lý ở mức suy luận cao hơn trước đã</span></div></td></tr>
+        <tr style="--dl:1.75s"><th scope="row"><div class="n">Muốn biết còn bao nhiêu</div></th><td><div class="n"><span>Mở menu model, bấm View Usage</span></div></td></tr>
+      </tbody></table></div>
+
+  <details class="more"><summary>Bảng đầy đủ các lệnh nên biết</summary><div>
+@@BANGLENH@@
+  </div></details>
+  <details class="more"><summary>Lệnh không gõ được trong App thì bấm ở đâu</summary><div>
+    <p>Bảy lệnh dưới đây có trong nhiều hướng dẫn trên mạng nhưng chỉ dành cho bản dòng lệnh (riêng <code>/usage</code> gõ được thêm ở vài trình soạn code).</p>
+    <table class="t"><thead><tr><th scope="col">Lệnh</th><th scope="col">Trong App</th></tr></thead><tbody>
+      <tr><th scope="row"><code>/usage</code> <code>/credits</code></th><td>Menu model, bấm View Usage. Hoặc Settings, mục Usage (bản cũ ghi Models &amp; Usage)</td></tr>
+      <tr><th scope="row"><code>/resume</code></th><td>Danh sách cuộc chat ở cột trái, hoặc <code>Ctrl+K</code> để tìm</td></tr>
+      <tr><th scope="row"><code>/context</code></th><td>Vòng tròn báo mức đầy cạnh nút gửi. Mặc định đang tắt, bật ở Settings &gt; Appearance &gt; Advanced Settings &gt; Chat Layout</td></tr>
+      <tr><th scope="row"><code>/voice</code></th><td>Bấm <code>Ctrl+M</code> rồi nói, máy gõ lại thành chữ. Tài liệu chưa nêu tiếng Việt, hãy thử trước</td></tr>
+      <tr><th scope="row"><code>/diff</code> <code>/agents</code></th><td>Mục Review và Subagents trong khung Overview. Giao diện Knowledge Work không bày hai mục này, muốn xem thì chuyển về Software Engineering</td></tr>
+    </tbody></table></div></details>
+</div></section>
+
+<!-- ================= 5. CẢ ĐỘI ================= -->
+<section class="ch th-dusk" id="ca-doi" style="padding-top:0"><div class="wrap">
+  <h2>Khi nào gọi cả đội</h2>
+  <p class="answer">Thử một trợ lý trước. Chỉ gọi thêm agent (tức là thêm người làm) khi việc quá khó, quá rộng hoặc quá dài cho một người.</p>
+  <div class="demo" data-demo="agents" id="demo-agents" data-print="Ba kiểu làm việc cả đội"></div>
+  <div class="care"><p><strong>Đội càng đông, hạn mức càng nhanh hết.</strong> Google khuyên bắt đầu với hai hoặc ba agent. Để thấy độ lớn: trong một nghiên cứu của Google về tối ưu mã máy tính, riêng các đợt chạy <code>/teamwork</code> bằng Carbon đã dùng 208 agent, chi phí ước tính 12.305 đô la. Việc của một giảng viên không cần tới cỡ đó.</p></div>
+
+  <div class="blk"><h3>Năm cách làm, đặt cạnh nhau</h3>
+    <table class="t">
+      <thead><tr><th scope="col">Cách làm</th><th scope="col">Mấy người</th><th scope="col">Hợp với</th><th scope="col">Ai kiểm tra</th><th scope="col">Kéo dài</th><th scope="col">Gói</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Orchestrator</th><td>Một, hai model thay phiên</td><td>Việc nhiều bước hằng ngày</td><td>Kiến trúc sư xem lại khi việc dài hoặc vướng</td><td>Google không ghi</td><td>Pro trả phí, Ultra</td></tr>
+        <tr><th scope="row"><code>/goal</code></th><td>Một, làm tới khi tự thấy xong</td><td>Việc dài, đếm được đã xong hay chưa</td><td>Tự đối chiếu với yêu cầu</td><td>Google không ghi</td><td>Google không ghi giới hạn gói</td></tr>
+        <tr><th scope="row"><code>/boost</code></th><td>Nhiều, làm nối tiếp</td><td>Hẹp mà rất khó</td><td>Người sau tìm lỗi của người trước</td><td>Vài giây tới vài giờ</td><td>Trả phí</td></tr>
+        <tr><th scope="row"><code>/swarm</code></th><td>Nhiều, làm song song</td><td>Rộng, chia được từng phần</td><td>Một agent chuyên soát</td><td>Vài phút tới vài giờ</td><td>Mọi gói, bản xem trước</td></tr>
+        <tr><th scope="row"><code>/teamwork</code></th><td>Cả đội có vai trò riêng</td><td>Dự án lớn, nhiều cột mốc</td><td>Bốn chốt kiểm tra</td><td>Vài giờ tới vài ngày</td><td>Trả phí</td></tr>
+      </tbody></table></div>
+
+  <div class="blk" id="chuoi"><h3>Bốn chuỗi việc hay dùng</h3>
+    <div class="chains">
+      <div><h4>Đề cương mới, ý còn mơ hồ</h4><ol><li><code>/plan /grill-me</code><span>trả lời từng câu hỏi</span></li><li>Proceed<span>duyệt bản kế hoạch</span></li><li>Comment<span>góp ý bản nháp</span></li><li>Export as PDF<span>xuất file</span></li></ol></div>
+      <div><h4>Tổng hợp rất nhiều file</h4><ol><li><code>/plan</code><span>chốt cách làm</span></li><li><code>/goal</code><span>để nó làm tới cùng</span></li><li><code>/btw</code><span>hỏi thăm giữa chừng</span></li><li>Bạn<span>tự dò lại vài con số</span></li></ol></div>
+      <div><h4>Soát cả cuốn giáo trình</h4><ol><li>Helium<span>chọn model rẻ</span></li><li><code>/swarm</code><span>mỗi agent một chương</span></li><li>@verifier<span>thường tự có, lo soát chéo. Gói có Claude thì dặn thêm: cho @verifier dùng Claude</span></li><li>Bạn<span>đọc bảng lỗi, quyết định sửa</span></li></ol></div>
+      <div><h4>Việc lặp lại hằng tuần</h4><ol><li>Làm tay<span>một lần cho ưng</span></li><li><code>/learn</code><span>ghi lại cách làm</span></li><li><code>/automation</code><span>đặt lịch, chạy thử</span></li><li>Bật lên<span>lịch mới tạo đang tạm dừng</span></li></ol></div>
+    </div></div>
+</div></section>
+
+<!-- ================= 6. LÀM THỬ ================= -->
+<section class="ch th-dawn" style="padding-top:0">
+<div class="demo" data-demo="horizon" style="margin:0"></div>
+<div class="wrap" id="lam-thu" style="padding-top:34px">
+  <h2>Làm thử với việc của trường</h2>
+  <p class="answer">Nối Google Drive, Gmail và Lịch để nó đọc đúng tài liệu của bạn. Sau đó thử một trong bốn câu lệnh mẫu.</p>
+
+  <div class="blk" id="ket-noi"><h3>Nối ứng dụng nào thì nó làm được với ứng dụng đó</h3>
+    <div class="demo" data-demo="mcp" id="demo-mcp"></div>
+    <ul class="inonly"><li><strong>Gmail:</strong> tìm và đọc email. Lưu thư nháp, gửi thư thì hỏi trước.</li><li><strong>Google Drive:</strong> tìm file, tải file về để đọc. Đưa file lên, chia sẻ thì hỏi trước.</li><li><strong>Google Docs:</strong> đọc nội dung file, góp ý của đồng nghiệp. Tạo mới, sửa thì hỏi trước.</li><li><strong>Google Sheets:</strong> đọc số liệu trong từng ô. Tạo bảng, ghi, sửa thì hỏi trước.</li><li><strong>Google Slides:</strong> đọc bài trình chiếu. Tạo mới, sửa thì hỏi trước.</li><li><strong>Google Calendar:</strong> xem lịch, giờ còn trống. Tạo lịch, nhận hay từ chối lời mời thì hỏi trước.</li><li><strong>Trình duyệt:</strong> đọc trang web, bấm nút, điền ô, chụp màn hình. Vào trang lạ, đưa file lên, tải file về thì hỏi trước. Đăng nhập, thanh toán, CAPTCHA thì bạn tự làm.</li></ul>
+    <p class="note">Bấm <strong>Plugins</strong> (phần nối với ứng dụng khác) ở cột trái, mở <strong>Marketplace</strong>, bấm Add ở từng ứng dụng Google. Mỗi cái đăng nhập riêng ở lần dùng đầu. Trình duyệt thì có sẵn. Trên tài khoản cá nhân, việc chỉ đọc sẽ chạy luôn không hỏi. Tạo, sửa, chia sẻ, gửi và xóa thì hỏi trước, miễn là bạn không chuyển sang mức Turbo.</p>
+    <p class="note">Email và file nó đọc qua các ứng dụng này cũng nên coi như bạn đã đưa cho Google xem, theo <a href="#du-lieu">lời dặn về dữ liệu</a>. Hộp thư có chuyện riêng của sinh viên thì đừng nối, hoặc chỉ nhờ nó đọc đúng email bạn chỉ định.</p>
+    <div class="care"><p><strong>Sửa Google Docs là sửa thẳng vào bản đang dùng.</strong> Plugin không để lại dạng đề xuất như khi đồng nghiệp góp ý. Với file dùng chung, hãy nhờ nó viết bản nháp riêng trước, hoặc thêm một tab mới trong file.</p></div>
+  </div>
+
+  <div class="blk" id="bon-viec"><h3>Bốn việc mẫu để chép</h3>
+    <p>Bấm Chép câu lệnh, sang App, bấm vào ô chat rồi nhấn <code>Ctrl+V</code>. Sửa tên thư mục và con số cho khớp với máy bạn, rồi nhấn Enter.</p>
+    <div class="tasks">
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l12 12v40H14z"/><path class="k" d="M22 26h22M22 35h22M22 44h13"/></svg><h4>Lập đề cương học phần</h4>
+        <div class="prompt"><p>/plan Đọc các file trong thư mục này rồi lập dàn ý đề cương học phần 15 tuần cho sinh viên năm nhất. Mỗi tuần ghi mục tiêu, nội dung, tài liệu lấy từ file nào. Chờ tôi duyệt mới viết.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+        <p class="note">Mọi gói. Bản kế hoạch mở ra bên cạnh: bôi đen chỗ cần sửa, bấm Comment, xong thì bấm Proceed.</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52h52v6H6zM10 32h9v16h-9zM23 20h9v28h-9zM36 27h9v21h-9zM49 8h9v40h-9z"/></svg><h4>Tổng hợp phiếu khảo sát</h4>
+        <div class="prompt"><p>/goal Đọc đủ 30 file phản hồi trong thư mục khao-sat rồi lập bảng những ý kiến lặp lại nhiều nhất. Mỗi con số ghi rõ lấy từ file nào. Cuối cùng liệt kê file nào không đọc được.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+        <p class="note">Xóa tên sinh viên trước khi đưa file vào. Làm xong, tự dò lại ba con số bất kỳ.</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h52v44H6z"/><path class="k" d="M6 26h52M20 8v12M44 8v12M20 40l8 8 16-16"/></svg><h4>Theo dõi công văn mỗi thứ Hai</h4>
+        <div class="prompt"><p>/automation 8 giờ sáng thứ Hai hằng tuần, đọc các công văn mới trong thư mục cong-van, lập bảng gồm số hiệu, ngày, việc phải làm, hạn chót. Lưu thành bản nháp, không gửi cho ai.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+        <p class="note">Lịch mới tạo đang tạm dừng: vào Automations ở cột trái, tìm mục Paused rồi bật lên. Tới giờ chạy, nên để máy bật và App mở. Nhớ chạy thử một lần để cấp quyền, vì lúc chạy ngầm, việc gì chưa được phép sẽ bị chặn. Đừng để văn bản mật trong thư mục này.</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 18 22 18 32a18 18 0 0 1-36 0C14 28 22 20 32 6z"/><path class="k" d="M24 40a8 8 0 0 0 8 8"/></svg><h4>Sơ đồ bấm được cho bài giảng</h4>
+        <div class="prompt"><p>/generative_ui Vẽ sơ đồ bấm được giải thích vòng tuần hoàn của nước cho sinh viên năm nhất. Có 5 bước, nút Tiếp và Lùi, chữ tiếng Việt to rõ khi chiếu lên màn.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+        <p class="note">Chỉ có trong App. Cần ảnh minh họa thì cứ tả bằng lời, App tự gọi model vẽ Nano Banana 3, đang mở dần cho tài khoản cá nhân từ 08/12/2026.</p></article>
+    </div></div>
+
+  <div class="blk"><h3>Bốn thói quen để tin được kết quả</h3>
+    <ol class="flow">
+      <li><b>Đưa file thật</b>Mở thư mục có tài liệu gốc, đừng kể lại bằng trí nhớ.</li>
+      <li><b>Bắt ghi nguồn</b>Mỗi con số, mỗi ý phải kèm tên file.</li>
+      <li><b>Hỏi điều đang đoán</b>“Liệt kê những chỗ bạn tự giả định.”</li>
+      <li><b>Tự dò lại</b>Chọn vài con số quan trọng, mở file gốc ra xem.</li>
+    </ol></div>
+
+  <div class="blk" id="day-mot-lan"><h3>Dạy một lần, lần sau khỏi nhắc</h3>
+    <p>Trợ lý không tự nhớ các cuộc chat cũ. Lệnh <code>/learn</code> biến lời dặn của bạn thành quy tắc lâu dài, và chờ bạn duyệt trước khi lưu.</p>
+    <div class="prompt"><p>/learn Bản nháp dài thì luôn viết ra artifact trước. Không ghi đè file gốc, hãy lưu thành bản mới. Không sửa Google Docs dùng chung hay gửi email khi chưa hỏi tôi.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+    <p class="note">Artifact là bản nháp nằm ở khung bên cạnh cuộc chat, chưa đụng tới file của bạn.</p></div>
+</div></section>
+<div class="demo" data-demo="daybreak" style="margin:0" aria-hidden="true"></div>
+
+<!-- ================= 7. AN TOÀN ================= -->
+<section class="ch th-day" id="an-toan" style="padding-top:20px"><div class="wrap">
+  <h2>Quyền, hoàn tác, dữ liệu</h2>
+  <p class="answer">Ba việc nên làm ngay: làm trên bản sao, tắt <a href="#telemetry">Telemetry</a> (công tắc cho Google dùng nội dung của bạn để cải thiện sản phẩm), và xóa tên sinh viên trước khi đưa file vào.</p>
+
+  <div class="blk" id="quyen"><h3>Nó được tự làm tới đâu</h3>
+    <p>Mức quyền chọn ở nút cạnh ô chat, hoặc trong Settings, mục Permissions.</p>
+    <div class="demo" data-demo="gate" id="demo-gate" data-print="Mỗi mức quyền cho Antigravity tự làm gì"></div>
+    <p class="inonly">Hộp cát là vùng cách ly: lệnh chạy trong đó chỉ ghi được vào thư mục đang mở và vài chỗ tạm, không tự ra mạng. Trên Windows nó vẫn đọc được thư mục nằm ngoài hồ sơ người dùng, ví dụ ổ D.</p>
+    <div class="care"><p><strong>Có thể mất file nếu bạn mở thư mục gốc.</strong> Ở mức mặc định, nó sửa, ghi đè và xóa được file trong thư mục đang mở mà không hỏi. Tài liệu không ghi rõ Undo có lấy lại được file đã xóa hay không. Vì vậy hãy mở một thư mục chứa bản sao, hoặc dặn “viết ra artifact, đừng sửa file gốc”.</p>
+      <p>Máy Windows 10, và Windows 11 chưa lên bản 24H2 kèm bản cập nhật tháng 8/2026, sẽ không thấy mức Auto. Ở mức Request Review, các máy này hỏi trước mỗi lệnh chạy trên máy (lệnh của máy tính, không phải lệnh gạch chéo). Đó là bình thường, không phải lỗi.</p></div>
+  </div>
+
+  <div class="blk" id="hoan-tac"><h3>Hoàn tác được gì, không được gì</h3>
+    <p>Rê chuột lên tin nhắn của bạn, bấm Undo, App sẽ quay về <strong>ngay trước</strong> tin nhắn đó. Hãy chọn đúng tin nhắn gây lỗi.</p>
+    <div class="demo" data-demo="rewind" id="demo-rewind"></div>
+    <p class="inonly">Undo đưa cuộc chat về trước tin nhắn được chọn. Để nguyên dấu ở ô Revert file changes thì file mà nó đã sửa trong thư mục cũng trở về bản cũ, bỏ dấu thì chỉ cuộc chat quay lại. Email đã gửi và Google Docs đã sửa thì Undo không lấy lại. File đổi do lệnh chạy trên máy hoặc do bạn tự sửa: tài liệu không ghi rõ. Nếu bạn đã tự sửa file sau tin nhắn đó, chép bản của mình ra chỗ khác rồi hãy bấm Confirm.</p>
+  </div>
+
+  <div class="blk" id="thu-la"><h3>Email lạ có thể giấu câu lệnh</h3>
+    <p>Trợ lý đọc cả những dòng chữ bạn không nhìn thấy. Kẻ xấu lợi dụng điều đó để sai khiến nó.</p>
+    <div class="demo" data-demo="inject" id="demo-inject"></div>
+    <p class="inonly">Trang web và file lạ cũng giấu chữ được như vậy. Hãy để mức Request Review. Thấy thẻ xin phép đòi gửi thứ gì tới một địa chỉ lạ thì bấm Deny (từ chối). Thẻ này cho bạn cơ hội chặn lại, không bảo đảm chặn được mọi trò lừa.</p>
+    <p class="note">Theo một bài thử được Google công bố, 1,3% số lần tấn công kiểu này qua được Helium, với Hydrogen là 3,7%. Con số thấp nhưng không phải bằng không, và thay đổi theo model và cách cài đặt.</p>
+  </div>
+
+  <div class="blk" id="du-lieu"><h3>Xóa tên sinh viên trước khi đưa file vào</h3>
+    <p>Điều khoản của Google dặn không đưa thông tin mật vào Antigravity, và người của Google có thể xem nội dung. <strong>Gói cá nhân trả phí (Pro, Ultra) cũng không có ngoại lệ.</strong></p>
+    <div class="demo" data-demo="anon" id="demo-anon"></div>
+    <p class="inonly">Xóa hẳn cột mã sinh viên và số điện thoại, thay tên bằng SV01, SV02. Cất file gốc và bảng đối chiếu trong USB rồi rút ra, hoặc thêm thư mục chứa chúng vào danh sách cấm (Deny). Tô đen thì chữ vẫn còn trong file.</p>
+  </div>
+
+  <div class="blk" id="telemetry"><h3>Tắt công tắc Telemetry</h3>
+    <div class="uis one">
+      <figure><div class="ui" aria-hidden="true"><div class="ui-set"><b>Account</b><span>Hide name and email<s></s></span><span class="on">Enable Telemetry<s></s></span></div></div>
+        <figcaption><b>Settings &gt; Account &gt; Enable Telemetry</b>Đây là công tắc cho Google dùng nội dung bạn làm việc để cải thiện sản phẩm. Tắt đi thì dữ liệu vẫn được xử lý để App chạy và giữ an toàn, nên vẫn đừng đưa thông tin mật vào.</figcaption></figure>
+    </div>
+  </div>
+
+  <details class="more"><summary>Khóa hẳn một thư mục, ví dụ thư mục đề thi</summary><div>
+    <p>Trong phần Permissions có ba danh sách: Deny (cấm), Ask (hỏi), Allow (cho phép). Trùng nhau thì Deny thắng Ask, Ask thắng Allow, kể cả khi đang ở mức Turbo.</p>
+    <p>Thêm đường dẫn đầy đủ của thư mục đề thi, ví dụ <code>D:\De-thi</code>, vào Deny ở mục đọc file (<code>read_file</code>) thì nó không đọc được và cũng không sửa được. Giao diện Knowledge Work giấu phần này trong Advanced Settings. Chưa quen thì cách chắc nhất là cất đề thi trong USB và rút ra trước khi mở Antigravity. Chỉ chuyển sang ổ khác thì chưa đủ: trên Windows, lệnh chạy trong hộp cát vẫn đọc được thư mục nằm ngoài hồ sơ người dùng, ví dụ ổ D.</p></div></details>
+  <details class="more"><summary>Việc chạy trên máy chủ Google thì khác gì</summary><div>
+    <p>Remote Agents là việc chạy trên máy chủ Google, máy bạn tắt vẫn chạy. Bạn giao từ web, từ điện thoại, hoặc ngay trong App khi đổi This Computer thành Remote ở ô chat. Chúng có mức quyền riêng, <strong>mặc định là Turbo</strong>, tức là phần lớn việc làm luôn không hỏi. Hãy vào Settings, mục Permissions, đổi phần Remote trước khi giao việc thật.</p>
+    <p>Đừng nhầm với Remote Control: tính năng này chỉ điều khiển từ xa máy tính của bạn, nên máy phải đang bật.</p></div></details>
+</div></section>
+
+<!-- ================= 8. TRA CỨU ================= -->
+<section class="ch th-day" id="tra-cuu" style="padding-top:0"><div class="wrap">
+  <h2>Phiếu tra một trang</h2>
+  <p class="noprint">In ra dán cạnh máy. <button type="button" class="btn" id="print-sheet" style="margin-left:8px">In riêng phiếu này</button></p>
+  <div class="sheet-card" id="phieu">
+    <p class="sheet-h">Antigravity 2.0: gặp việc này, làm thế này</p>
+    <table class="t">
+      <thead><tr><th scope="col">Bạn muốn</th><th scope="col">Model</th><th scope="col">Lệnh</th><th scope="col">Câu mẫu</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hỏi nhanh, sửa câu chữ</th><td>Helium</td><td>Không cần</td><td>Sửa đoạn này cho gọn, giữ nguyên số liệu</td></tr>
+        <tr><th scope="row">Việc nhiều bước, nhiều file</th><td>Orchestrator. Gói Free: Helium</td><td>Không cần</td><td>Gộp ba báo cáo này thành một bản nháp, ghi nguồn từng ý</td></tr>
+        <tr><th scope="row">Ý còn mơ hồ</th><td>Như trên</td><td><code>/grill-me</code></td><td>/grill-me Tôi muốn làm hội thảo khoa học sinh viên</td></tr>
+        <tr><th scope="row">Việc lớn, muốn duyệt trước</th><td>Như trên</td><td><code>/plan</code></td><td>/plan Lập dàn ý đề cương 15 tuần, chờ tôi duyệt</td></tr>
+        <tr><th scope="row">Việc dài, làm tới cùng</th><td>Như trên</td><td><code>/goal</code></td><td>/goal Tóm tắt đủ 30 file, mỗi số ghi rõ từ file nào</td></tr>
+        <tr><th scope="row">Rộng, chia được</th><td>Helium</td><td><code>/swarm</code></td><td>/swarm Mỗi agent soát một chương, một agent kiểm trích dẫn</td></tr>
+        <tr><th scope="row">Hẹp mà rất khó</th><td>Neon, mức High. Gói Free: Helium, mức Extra</td><td><code>/boost</code> (trả phí). Gói Free: không cần lệnh</td><td>/boost Tìm chỗ sai trong bài toán tối ưu này</td></tr>
+        <tr><th scope="row">Dự án nhiều ngày</th><td>Neon, mức High. Gói Free: Helium</td><td><code>/teamwork</code> (trả phí). Gói Free: chia nhỏ, mỗi phần một <code>/goal</code></td><td>/teamwork Dựng trọn bộ học liệu cho học phần này</td></tr>
+        <tr><th scope="row">Lặp lại hằng tuần</th><td>Để mặc định</td><td><code>/automation</code></td><td>/automation Thứ Hai lúc 8 giờ, tổng hợp công văn mới</td></tr>
+      </tbody></table>
+    <p><strong>Trước khi giao việc:</strong> mở thư mục bản sao, xóa tên sinh viên, tắt Telemetry. <strong>Sau khi xong:</strong> dò lại ba con số với file gốc.</p>
+    <p class="sheet-k"><span><code>Ctrl+N</code> chat mới</span><span><code>Ctrl+/</code> đổi model</span><span><code>Ctrl+K</code> tìm cuộc chat</span><span><code>Ctrl+M</code> nói thay gõ</span><span><code>Ctrl+Alt+M</code> góp ý đoạn đang bôi đen</span></p>
+    <p class="note">Trường Đại học Thành Đông. Kiểm tra ngày 23/12/2026.</p>
+  </div>
+
+  <div class="blk" id="chua-chac"><h3>Những điểm còn chưa chắc</h3>
+    <ul>
+      <li><strong>Tên nút trên màn hình</strong> lấy theo tài liệu của Google, chưa dò từng nút trên App thật. App đổi giao diện khá nhanh.</li>
+      <li><strong>Tài khoản trường:</strong> tài liệu Antigravity nói tài khoản Education từ 18 tuổi dùng được gói miễn phí nếu trường cho phép, còn trang trợ giúp Workspace nói không.</li>
+      <li><strong>Tiếng Việt:</strong> một trang trợ giúp của Google ghi rằng câu lệnh chỉ hỗ trợ chính thức tiếng Anh. Nếu thấy nó hiểu sai, thử viết lại câu ngắn hơn hoặc bằng tiếng Anh.</li>
+      <li><strong>Số đo model</strong> là bài thử lập trình. Claude và Orchestrator chưa có số đo trong Antigravity ở bảng này.</li>
+      <li><strong>Gói Plus:</strong> Google không nói rõ gói này có dùng được <code>/boost</code> và <code>/teamwork</code> không.</li>
+    </ul></div>
+
+  <div class="blk" id="nguon"><h3>Nguồn</h3>
+@@NGUON@@
+  </div>
+
+  <div id="phu-luc"><details class="more"><summary>Phụ lục cho người làm kỹ thuật</summary><div>
+    <p>Các ví dụ lập trình của bản cẩm nang trước, giữ lại cho sinh viên và giảng viên công nghệ thông tin.</p>
+    <table class="t"><thead><tr><th scope="col">Tình huống</th><th scope="col">Câu lệnh</th></tr></thead><tbody>
+      <tr><th scope="row">Yêu cầu chưa rõ</th><td>/plan /grill-me Thiết kế hàng đợi gửi lại webhook cho thanh toán</td></tr>
+      <tr><th scope="row">Chạy tới khi test đạt</th><td>/goal Sửa toàn bộ lỗi TypeScript và bảo đảm npm test đạt hết</td></tr>
+      <tr><th scope="row">Lỗi khó, tranh chấp luồng</th><td>/boost Tái hiện và sửa lỗi deadlock trong connection pool khi tải cao, kèm stress test</td></tr>
+      <tr><th scope="row">Nhiều file độc lập</th><td>/swarm Viết test cho date.ts và currency.ts, chạy verifier bằng model khác</td></tr>
+      <tr><th scope="row">Dự án lớn</th><td>/teamwork Chuyển REST API từ Express sang Fastify, có TypeScript và benchmark</td></tr>
+      <tr><th scope="row">Quy trình cố định, nhiều mục</th><td>/run-workflow Quét từng package trong packages/ tìm lỗi kiểu dữ liệu rồi gộp báo cáo</td></tr>
+      <tr><th scope="row">Thử giao diện web</th><td>/browser Mở http://localhost:3000/dashboard, kiểm tra biểu đồ và chụp ảnh màn hình</td></tr>
+    </tbody></table>
+    <p>Trên dòng lệnh, chọn Orchestrator bằng <code>/model</code>. Muốn đặt ngay lúc mở thì dùng <code>agy --model gemini-pro-orchestrator-neon</code> cho cặp có Neon, hoặc <code>agy --model gemini-pro-orchestrator</code> cho cặp có Carbon. Gõ <code>agy models</code> để xem đúng tên model trên máy bạn. Trong danh sách đó, mức Extra ghi là XHigh. Khi đang dùng Orchestrator, <code>/effort</code> không có tác dụng, hãy chỉnh mức suy luận ngay trong <code>/model</code>. Xem bảng tin của đội bằng <code>/swarm board</code> hoặc <code>Alt+S</code>.</p>
+    <p>Tài khoản doanh nghiệp chọn được cặp model cho Orchestrator từ App 2.40.0 và bản dòng lệnh 1.5.28. Bản cũ hơn bị cố định Carbon và Hydrogen.</p>
+  </div></details></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">@@LOGO@@<p>Trường Đại học Thành Đông (TDU). Tài liệu tham khảo, đối chiếu với tài liệu chính thức của Google ngày 23/12/2026 và soạn với sự hỗ trợ của Claude. Đây không phải tài liệu của Google. Antigravity đổi khá nhanh, chỗ nào khác với màn hình của bạn thì hãy tin màn hình.</p></div></footer>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

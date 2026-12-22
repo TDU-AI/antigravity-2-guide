@@ -1,0 +1,196 @@
+/* ===== Cảnh "slash": bàn phím lệnh và hai bình hạn mức ===== */
+.demo[data-demo="slash"]{display:grid;gap:18px 36px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"bar stage" "kb stage" "info act";grid-template-rows:auto auto auto;align-items:start}
+.demo[data-demo="slash"] .sl-bar{grid-area:bar}
+.demo[data-demo="slash"] .sl-kb{grid-area:kb}
+.demo[data-demo="slash"] .sl-stage{grid-area:stage}
+.demo[data-demo="slash"] .sl-act{grid-area:act}
+.demo[data-demo="slash"] .sl-info{grid-area:info;position:relative;z-index:2;padding-top:10px}
+.demo[data-demo="slash"] p{max-width:none}
+.demo[data-demo="slash"] .sl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.demo[data-demo="slash"] .sl-lb{font-size:16px;font-weight:640;line-height:1.3}
+
+/* ---------- bàn phím ---------- */
+.demo[data-demo="slash"] .sl-kb{position:relative;z-index:1;padding:20px 20px 32px;border-radius:22px;
+  background:linear-gradient(178deg,color-mix(in oklab,var(--panel-2) 88%,var(--sky)),var(--panel-2) 14%,var(--panel) 86%);
+  box-shadow:inset 0 1.5px 0 color-mix(in oklab,var(--sky) 62%,transparent),inset 1px 0 0 color-mix(in oklab,var(--sky) 20%,transparent),inset -1px 0 0 color-mix(in oklab,var(--sky) 14%,transparent),
+    inset 0 -12px 0 color-mix(in oklab,var(--panel) 72%,#050a24),inset 0 -13px 0 color-mix(in oklab,var(--sky) 26%,transparent),0 34px 50px -26px rgba(4,9,36,.85),0 60px 90px -40px rgba(var(--glow),.35)}
+.demo[data-demo="slash"] .sl-row+.sl-row{margin-top:14px}
+.demo[data-demo="slash"] .sl-rt{margin:0 4px 7px;font-size:16px;line-height:1.3;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.demo[data-demo="slash"] .sl-rt b{font-weight:690;font-stretch:108%}
+.demo[data-demo="slash"] .sl-rt span{font-size:15px;color:var(--ink-2)}
+.demo[data-demo="slash"] .sl-keys{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:13px;background:color-mix(in oklab,var(--bg) 42%,#040922);
+  box-shadow:inset 0 3px 8px rgba(2,5,24,.75),inset 0 -1px 0 color-mix(in oklab,var(--sky) 26%,transparent),0 1px 0 color-mix(in oklab,var(--sky) 22%,transparent)}
+.demo[data-demo="slash"] .sl-brk{display:none;flex-basis:100%;height:0}
+/* hàng đầu: hai phím bên trái, màn hình nhỏ bên phải hiện lệnh đang gõ */
+.demo[data-demo="slash"] .sl-row.g0{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:12px}
+.demo[data-demo="slash"] .g0 .sl-keys{grid-column:1}
+.demo[data-demo="slash"] .g0 .sl-rt{grid-column:1/-1}
+.demo[data-demo="slash"] .sl-lcd{grid-column:2;grid-row:2;display:flex;align-items:center;min-width:0;padding:0 18px;border-radius:13px;white-space:nowrap;overflow:hidden;font-size:22px;font-weight:640;font-stretch:100%;letter-spacing:-.01em;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 46%),color-mix(in oklab,var(--sky-lo) 26%,#050b2a);box-shadow:inset 0 2px 10px rgba(2,5,24,.85),inset 0 0 0 1.5px color-mix(in oklab,var(--sky) 40%,transparent),0 0 26px -6px rgba(var(--glow),.55)}
+.demo[data-demo="slash"] .sl-lcd span{text-shadow:0 0 14px rgba(var(--glow),.85)}
+.demo[data-demo="slash"] .sl-lcd i{flex:none;width:11px;height:26px;margin-left:5px;border-radius:2px;background:var(--sky);animation:sl-blink 1.1s steps(2,jump-none) infinite}
+@keyframes sl-blink{to{opacity:.12}}
+/* mỗi nút là một hốc phím; nắp phím nằm trong và lún xuống khi bấm */
+.demo[data-demo="slash"] .g0{--k:var(--ink);--kt:var(--bg);--led:var(--ink)}
+.demo[data-demo="slash"] .g1{--k:var(--sky);--kt:var(--on-sky);--led:var(--sky)}
+.demo[data-demo="slash"] .g2{--k:color-mix(in oklab,var(--sun) 74%,var(--bg));--kt:#fff;--hl:97%;--led:var(--sun)}
+.demo[data-demo="slash"] .g3{--k:color-mix(in oklab,var(--sky-lo) 88%,var(--bg));--kt:#fff;--hl:97%;--led:var(--sky)}
+.demo[data-demo="slash"] .sl-k{position:relative;flex:var(--n) 1 0;min-width:0;height:62px;padding:0;border:0;background:none;border-radius:11px;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;isolation:isolate}
+.demo[data-demo="slash"] .sl-k::before{content:"";position:absolute;inset:3px;border-radius:9px;background:radial-gradient(ellipse at 50% 100%,color-mix(in oklab,var(--led) 78%,transparent),transparent 72%);opacity:.32;transition:opacity .2s;will-change:opacity}
+.demo[data-demo="slash"] .sl-cap{position:relative;display:block;height:60px;border-radius:12px;color:var(--kt);
+  background:
+    linear-gradient(90deg,color-mix(in oklab,var(--k) 58%,var(--bg)),transparent 9px,transparent calc(100% - 9px),color-mix(in oklab,var(--k) 50%,var(--bg))),
+    linear-gradient(180deg,color-mix(in oklab,var(--k) 82%,#fff) 0,color-mix(in oklab,var(--k) 78%,var(--bg)) 9px,color-mix(in oklab,var(--k) 74%,var(--bg)) 46px,color-mix(in oklab,var(--k) 52%,var(--bg)) 100%);
+  box-shadow:inset 0 -1px 1px color-mix(in oklab,var(--k) 72%,transparent),0 3px 5px rgba(2,5,24,.6);
+  transition:transform .16s cubic-bezier(.2,1.5,.4,1),filter .16s,opacity .4s;will-change:transform,filter}
+.demo[data-demo="slash"] .sl-top{position:absolute;inset:2px 5px 12px;display:grid;place-items:center;border-radius:10px 10px 12px 12px/10px 10px 9px 9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%),linear-gradient(90deg,color-mix(in oklab,var(--k) 85%,var(--bg)),var(--k) 26%,color-mix(in oklab,var(--k) var(--hl,90%),#fff) 58%,color-mix(in oklab,var(--k) 88%,var(--bg)));
+  box-shadow:inset 0 1px .5px color-mix(in oklab,var(--k) 45%,#fff),inset 0 -1px 0 color-mix(in oklab,var(--k) 72%,#fff),0 1px 2px color-mix(in oklab,var(--k) 30%,var(--bg))}
+.demo[data-demo="slash"] .sl-leg{padding:0 3px;font-size:16.5px;font-weight:640;font-stretch:92%;letter-spacing:-.004em;line-height:1;white-space:nowrap}
+.demo[data-demo="slash"] .sl-leg i{font-style:normal;font-weight:500;opacity:.72;margin-right:1px}
+.demo[data-demo="slash"] .sl-k:hover .sl-cap{filter:brightness(1.05)}
+.demo[data-demo="slash"] .sl-k:hover::before{opacity:.75}
+.demo[data-demo="slash"] .sl-k.cur::before{opacity:1}
+.demo[data-demo="slash"] .sl-k.cur .sl-cap{transform:translateY(5px);filter:brightness(1.04)}
+.demo[data-demo="slash"] .sl-k:active .sl-cap,.demo[data-demo="slash"] .sl-k.dn .sl-cap{transform:translateY(10px);transition-duration:.04s;filter:brightness(.95)}
+.demo[data-demo="slash"] .sl-k:focus-visible{outline-offset:-1px;outline-color:var(--ink);border-radius:12px;box-shadow:0 0 0 5px var(--bg)}
+/* phím cần gói trả phí khi đang xem gói Free, Plus: tắt đèn, chữ vẫn đọc được */
+.demo[data-demo="slash"] .sl-k.lock{--k:color-mix(in oklab,var(--panel) 80%,var(--bg));--kt:var(--ink-2);--led:transparent;--hl:98%}
+.demo[data-demo="slash"] .sl-k.lock .sl-leg{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in oklab,var(--sun-ink) 80%,transparent)}
+
+/* dây nối */
+.demo[data-demo="slash"] .sl-cable{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.demo[data-demo="slash"] .sl-cable path{fill:none;stroke-linecap:round}
+.demo[data-demo="slash"] .c0{stroke:color-mix(in oklab,var(--panel) 60%,#050a24);stroke-width:9}
+.demo[data-demo="slash"] .c1{stroke:color-mix(in oklab,var(--line) 80%,var(--sky));stroke-width:2;transform:translateY(-2px)}
+.demo[data-demo="slash"] .c2{stroke:var(--sky);stroke-width:5;stroke-dasharray:16 200;stroke-dashoffset:17;opacity:0;will-change:opacity}
+.demo[data-demo="slash"] .c2.run{animation:sl-run .55s cubic-bezier(.4,0,.7,1)}
+@keyframes sl-run{0%{stroke-dashoffset:16;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+
+/* ---------- sân khấu ---------- */
+.demo[data-demo="slash"] .sl-stage{position:relative;z-index:1;align-self:stretch;min-height:560px}
+.demo[data-demo="slash"] .sl-host,.demo[data-demo="slash"] .sl-ov{position:absolute;inset:-14px 0 70px -30px}
+.demo[data-demo="slash"] .sl-host{-webkit-mask:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 20px),transparent) intersect,linear-gradient(0deg,transparent,#000 18px);mask:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 20px),transparent) intersect,linear-gradient(0deg,transparent,#000 18px)}
+.demo[data-demo="slash"] .sl-ov{pointer-events:none;clip-path:inset(-16px 0 0)}
+.demo[data-demo="slash"] .sl-lines{position:absolute;inset:0;width:100%;height:100%}
+.demo[data-demo="slash"] .ln{fill:none;stroke:var(--ink-2);stroke-width:1.5;opacity:0;transition:opacity .25s}
+.demo[data-demo="slash"] .dt{fill:var(--ink);opacity:0;transition:opacity .25s}
+.demo[data-demo="slash"] .ln.on{opacity:.75}.demo[data-demo="slash"] .dt.on{opacity:1}
+.demo[data-demo="slash"] .sl-tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s;line-height:1.2;font-size:15px;font-weight:560;white-space:nowrap;color:var(--ink)}
+.demo[data-demo="slash"] .sl-tag.on,.demo[data-demo="slash"] .sl-tag.ck{opacity:1}
+.demo[data-demo="slash"] .sl-tag.mk0,.demo[data-demo="slash"] .sl-tag.mk1{width:min-content;white-space:normal}
+.demo[data-demo="slash"] .sl-tag.mk0{text-align:right}
+.demo[data-demo="slash"] .sl-tag.roof{color:var(--sun-ink);font-weight:660;text-align:center}
+.demo[data-demo="slash"] .sl-tag.ck{font-size:16px;font-weight:640}
+.demo[data-demo="slash"] .sl-tag.ghost{width:118px;white-space:normal;text-align:center;font-size:16px;font-weight:640;text-wrap:balance}
+.demo[data-demo="slash"] .sl-tag.cup{white-space:pre;text-align:center;font-weight:640;text-shadow:0 1px 6px var(--bg)}
+.demo[data-demo="slash"] .turn :is(.sl-tag,.ln,.dt){opacity:0!important}
+.demo[data-demo="slash"] .sl-ck{position:absolute;left:0;top:0;overflow:visible}
+.demo[data-demo="slash"] .sl-ck .f{fill:color-mix(in oklab,var(--bg) 70%,#050a24);stroke:none}
+.demo[data-demo="slash"] .sl-ck .tk{stroke:var(--sky);stroke-width:2.5;stroke-linecap:round}
+.demo[data-demo="slash"] .sl-ck .tk.b{stroke:var(--ink);stroke-width:4}
+.demo[data-demo="slash"] .sl-ck .hd{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.demo[data-demo="slash"] .sl-ck .pin{fill:var(--ink)}
+.demo[data-demo="slash"] .sl-ck .sw{fill:color-mix(in oklab,var(--sky) 55%,transparent)}
+.demo[data-demo="slash"] .sl-ck .w{visibility:hidden}
+.demo[data-demo="slash"] .sl-ck.wk .w{visibility:visible}.demo[data-demo="slash"] .sl-ck.wk .h{visibility:hidden}
+.demo[data-demo="slash"] .sl-ck .w path{fill:none;stroke:var(--line);stroke-width:9}
+.demo[data-demo="slash"] .sl-ck .w path.on{stroke:var(--sky)}
+.demo[data-demo="slash"] .sl-ck text{fill:var(--ink);font:740 26px/1 var(--font);text-anchor:middle}
+.demo[data-demo="slash"] .sl-ck text.s{font-size:15px;font-weight:600}
+/* vòng focus vẽ ở thẻ ngoài, vì khung 3D bên trong bị lớp mờ mép cắt mất viền */
+.demo[data-demo="slash"] .sl-stage:has(canvas:focus-visible){outline:3px solid var(--sky);outline-offset:4px;border-radius:16px}
+.demo[data-demo="slash"] .sl-host canvas:focus-visible{outline:none}
+
+/* hai nút tên bình, nằm ngay dưới bình */
+.demo[data-demo="slash"] .sl-caps{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.demo[data-demo="slash"] .sl-cp{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:baseline;align-content:center;height:66px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;text-align:left;line-height:1.25;transition:background .2s,border-color .2s}
+.demo[data-demo="slash"] .sl-cp:hover{border-color:var(--sky)}
+.demo[data-demo="slash"] .sl-cp b{font-size:19px;font-weight:740;font-stretch:108%}
+.demo[data-demo="slash"] .sl-cp em{font-style:normal;font-size:14px;font-weight:660;color:var(--sky);visibility:hidden}
+.demo[data-demo="slash"] .sl-cp span{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
+.demo[data-demo="slash"] .sl-cp[aria-pressed="true"]{background:var(--panel-2);border-color:var(--sky)}
+.demo[data-demo="slash"] .sl-cp[aria-pressed="true"] em{visibility:visible}
+
+/* ---------- lệnh rút chừng nào, nút tua ---------- */
+.demo[data-demo="slash"] .sl-act{position:relative;z-index:2;padding-top:12px}
+.demo[data-demo="slash"] .sl-lv{margin:0;display:flex;align-items:center;gap:12px;line-height:1.3}
+.demo[data-demo="slash"] .sl-dr{display:flex;gap:4px}
+.demo[data-demo="slash"] .sl-dr svg{width:21px;height:27px;fill:none;stroke:var(--line);stroke-width:2;transition:fill .25s,stroke .25s}
+.demo[data-demo="slash"] .sl-dr svg.on{fill:var(--sky);stroke:var(--sky)}
+.demo[data-demo="slash"] .sl-lv.v3 .sl-dr svg.on{fill:var(--sun);stroke:var(--sun)}
+.demo[data-demo="slash"] .sl-lv b{min-width:84px;white-space:nowrap;font-size:19px;font-weight:720;font-stretch:106%}
+.demo[data-demo="slash"] .sl-lv.v0 b{font-size:16px;font-weight:560;color:var(--ink-2)}
+.demo[data-demo="slash"] .sl-ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.demo[data-demo="slash"] .sl-btns{display:flex;gap:10px}
+.demo[data-demo="slash"] .sl-res{margin-top:16px;font-size:17px;line-height:1.5;min-height:77px}
+.demo[data-demo="slash"] .sl-act .note{margin-top:10px}
+
+/* ---------- khung thông tin ---------- */
+.demo[data-demo="slash"] .sl-panes{display:grid}
+.demo[data-demo="slash"] .sl-pane{grid-area:1/1;visibility:hidden;min-width:0}
+.demo[data-demo="slash"] .sl-pane.on{visibility:visible}
+.demo[data-demo="slash"] .sl-h{margin:0;font-size:var(--demo-h);font-stretch:118%;font-weight:780;letter-spacing:-.02em;line-height:1.12}
+.demo[data-demo="slash"] .use{margin-top:8px;font-size:17px;line-height:1.5}
+.demo[data-demo="slash"] .sl-dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline;font-size:16px;line-height:1.4}
+.demo[data-demo="slash"] .sl-dl dt{color:var(--ink-2)}
+.demo[data-demo="slash"] .sl-dl dd{margin:0;font-weight:600}
+.demo[data-demo="slash"] .sl-dl dd.pay{color:var(--sun-ink)}
+.demo[data-demo="slash"] .sl-at{display:flex;flex-wrap:wrap;gap:6px}
+.demo[data-demo="slash"] .sl-at>span{border-radius:7px;padding:3px 10px;font-size:15px;font-weight:600}
+.demo[data-demo="slash"] .sl-at .ok{background:var(--panel-2)}
+.demo[data-demo="slash"] .sl-at .no{color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:480;text-decoration:line-through}
+/* chú giải */
+.demo[data-demo="slash"] .sl-key3{list-style:none;margin:18px 0 0;padding:0;max-width:none;display:grid;gap:12px;font-size:16px;line-height:1.4}
+.demo[data-demo="slash"] .sl-key3 li{margin:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:center}
+.demo[data-demo="slash"] .sl-key3 b{font-weight:680}
+.demo[data-demo="slash"] .sl-key3 svg{width:34px;height:30px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.demo[data-demo="slash"] .sl-key3 :is(.u0,.l0,.r0){fill:color-mix(in oklab,var(--sky) 62%,var(--sky-lo))}
+.demo[data-demo="slash"] .sl-key3 :is(.u1,.l1,.r1){stroke:var(--sky)}
+.demo[data-demo="slash"] .sl-key3 .l2{stroke:var(--ink);stroke-dasharray:3 4}
+.demo[data-demo="slash"] .sl-key3 .r2{stroke:var(--sun);stroke-width:5}
+/* câu mẫu nằm trong một ô chat */
+.demo[data-demo="slash"] .sl-say{margin-top:14px;padding:13px 18px;border-radius:14px 14px 14px 4px;background:color-mix(in oklab,var(--panel) 70%,var(--bg));box-shadow:inset 0 0 0 1.5px var(--line);font-size:17px;line-height:1.5}
+.demo[data-demo="slash"] .sl-say code{font-family:var(--font);font-weight:700;font-size:1em;background:none;padding:0;color:var(--sky);white-space:nowrap}
+
+/* ---------- màn vừa ---------- */
+.demo[data-demo="slash"].w-m{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "kb" "info" "stage" "act";gap:20px}
+.demo[data-demo="slash"].w-m .sl-stage{min-height:0;height:510px}
+.demo[data-demo="slash"].w-m:not(.two) .sl-res{min-height:52px}
+.demo[data-demo="slash"].w-m .sl-host,.demo[data-demo="slash"].w-m .sl-ov{left:0}
+/* đủ rộng thì hình bên trái, chữ bên phải */
+.demo[data-demo="slash"].two{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"bar bar" "kb kb" "stage act" "stage info";grid-template-rows:auto auto auto 1fr;gap:20px 30px}
+.demo[data-demo="slash"].two .sl-stage{height:auto;min-height:510px}
+.demo[data-demo="slash"].two .sl-btns{flex:1 0 100%}
+.demo[data-demo="slash"].two .sl-act,.demo[data-demo="slash"].two .sl-info{padding-top:0}
+
+/* ---------- điện thoại ---------- */
+.demo[data-demo="slash"].w-s{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "kb" "info" "stage" "act";gap:16px}
+.demo[data-demo="slash"].w-s .sl-kb{padding:12px 8px 22px;border-radius:18px;margin:0 -6px}
+.demo[data-demo="slash"].w-s .sl-row+.sl-row{margin-top:10px}
+.demo[data-demo="slash"].w-s .sl-rt{margin:0 4px 5px;font-size:15px}
+.demo[data-demo="slash"].w-s .sl-rt span{font-size:14px}
+.demo[data-demo="slash"].w-s .sl-row.g0{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:7px}
+.demo[data-demo="slash"].w-s .sl-lcd{padding:0 10px;font-size:16px;font-stretch:84%;border-radius:12px}
+.demo[data-demo="slash"].w-s .sl-lcd i{width:8px;height:20px;margin-left:3px}
+.demo[data-demo="slash"].w-s .sl-keys{gap:3px;padding:4px;border-radius:12px}
+.demo[data-demo="slash"].w-s .sl-brk{display:block}
+.demo[data-demo="slash"].w-s .sl-k{height:48px}
+.demo[data-demo="slash"].w-s .sl-cap{height:47px;border-radius:10px}
+.demo[data-demo="slash"].w-s .sl-top{inset:2px 4px 9px;border-radius:8px 8px 10px 10px/8px 8px 7px 7px}
+.demo[data-demo="slash"].w-s .sl-leg{font-size:15px;font-stretch:78%;font-weight:660;padding:0 3px;letter-spacing:0}
+.demo[data-demo="slash"].w-s .sl-k.cur .sl-cap{transform:translateY(4px)}
+.demo[data-demo="slash"].w-s .sl-k:active .sl-cap,.demo[data-demo="slash"].w-s .sl-k.dn .sl-cap{transform:translateY(7px)}
+.demo[data-demo="slash"].w-s .sl-stage{min-height:0;height:448px}
+.demo[data-demo="slash"].w-s .sl-host,.demo[data-demo="slash"].w-s .sl-ov{left:-12px;right:-12px;top:-6px;bottom:76px}
+.demo[data-demo="slash"].w-s .sl-tag{font-size:13px}
+.demo[data-demo="slash"].w-s .sl-tag.ck{font-size:15px}
+.demo[data-demo="slash"].w-s .sl-tag.ghost{font-size:14px;width:84px}
+.demo[data-demo="slash"].w-s .sl-tag.cup{font-size:13px}
+.demo[data-demo="slash"].w-s .sl-cp{height:74px;padding:0 11px}
+.demo[data-demo="slash"].w-s .sl-cp b{font-size:17px}
+.demo[data-demo="slash"].w-s .sl-res{min-height:102px}
+.demo[data-demo="slash"].w-s .sl-btns{flex:1 0 100%}
+.demo[data-demo="slash"].w-s .sl-btns .btn{flex:1 1 0;white-space:nowrap}
+.demo[data-demo="slash"].w-s .sl-dl{grid-template-columns:minmax(0,1fr);gap:3px}
+.demo[data-demo="slash"].w-s .sl-dl dd+dt{margin-top:7px}

@@ -1,0 +1,70 @@
+/* Bảy đầu cắm */
+.demo[data-demo="mcp"]{--tx:color-mix(in srgb,var(--sky) 78%,var(--ink));display:grid;position:relative;-webkit-user-select:none;user-select:none}
+.demo[data-demo="mcp"] .info,.demo[data-demo="mcp"] .cmd{-webkit-user-select:text;user-select:text}
+.demo[data-demo="mcp"] canvas{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
+.demo[data-demo="mcp"] .low{z-index:0}
+.demo[data-demo="mcp"] .top{z-index:3}
+.demo[data-demo="mcp"] :is(.docks,.info,.cmd,.foot){position:relative;z-index:1;min-width:0}
+
+/* bản tắt chuyển động đặt transition .01ms cho mọi thứ: tắt hẳn ở đây để số đo bố cục đúng ngay, dây không lệch cổng */
+.demo[data-demo="mcp"],.demo[data-demo="mcp"] :is(.docks,.foot,.info,.cmd){transition-property:none!important}
+
+/* hàng dây phía trên */
+.demo[data-demo="mcp"] .docks{grid-area:docks;display:grid;grid-template-columns:repeat(7,1fr);height:68px;align-self:start}
+.demo[data-demo="mcp"] .dock{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;background:none;border:0;border-radius:8px;padding:4px 4px 6px;text-align:center;line-height:1.2;transition:background .18s}
+.demo[data-demo="mcp"] .dock .n{font-size:15.5px;font-weight:680;text-wrap:balance;transition:color .2s}
+.demo[data-demo="mcp"] .dock .a{font-size:14.5px;font-weight:560;color:var(--tx);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .18s}
+.demo[data-demo="mcp"] .dock:hover .a{text-decoration-color:currentColor}
+.demo[data-demo="mcp"] .dock.on .n{color:var(--tx)}
+
+/* chữ hai bên */
+.demo[data-demo="mcp"] .info{grid-area:info}
+.demo[data-demo="mcp"] .cmd{grid-area:cmd}
+.demo[data-demo="mcp"] .foot{grid-area:foot}
+.demo[data-demo="mcp"] .stack{display:grid}
+.demo[data-demo="mcp"] .v{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .12s,transform .12s,visibility 0s .12s}
+.demo[data-demo="mcp"] .v.on{visibility:visible;opacity:1;transform:none;transition:opacity .32s .06s,transform .42s .06s var(--ease)}
+.demo[data-demo="mcp"] .ih{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(1.2rem,1.9vw,1.5rem);font-stretch:110%;font-weight:720;line-height:1.14;letter-spacing:-.008em}
+.demo[data-demo="mcp"] .ih svg{flex:none;fill:none;stroke:var(--sky);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.demo[data-demo="mcp"] dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:14px 0 0;font-size:16.5px;line-height:1.42}
+.demo[data-demo="mcp"] dt{display:flex;align-items:center;gap:7px;align-self:start;color:var(--tx);font-weight:640;white-space:nowrap}
+.demo[data-demo="mcp"] dd{margin:0;font-weight:560}
+.demo[data-demo="mcp"] .key .w,.demo[data-demo="mcp"] dt i{flex:none;border-radius:50%;background:none;border:3px solid var(--sun)}
+.demo[data-demo="mcp"] dt i{width:13px;height:13px;order:1}
+.demo[data-demo="mcp"] .need{margin:12px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.demo[data-demo="mcp"] .say{margin-top:12px;border-radius:4px 16px 16px 16px;padding:14px 18px;background:color-mix(in srgb,var(--sky) 11%,transparent)}
+.demo[data-demo="mcp"] .say p{margin:0;font-size:17px;line-height:1.5;font-weight:540}
+.demo[data-demo="mcp"] .sg{transition:color .25s,background-size .5s var(--ease);background:linear-gradient(var(--sky),var(--sky)) 0 100%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.demo[data-demo="mcp"] .sg.on{color:var(--tx);background-size:100% 2px}
+.demo[data-demo="mcp"] .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.demo[data-demo="mcp"] .hint{margin:10px 0 0;min-height:3em;font-size:15px}
+.demo[data-demo="mcp"] .seg button:disabled{opacity:.5;cursor:default;border-color:var(--line)}
+.demo[data-demo="mcp"] .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;font-size:15px;line-height:1.3;color:var(--ink-2);max-width:none}
+.demo[data-demo="mcp"] .key span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.demo[data-demo="mcp"] .key i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ask);border:3px solid var(--data)}
+.demo[data-demo="mcp"] .key .w{width:15px;height:15px}
+.demo[data-demo="mcp"] .key .d{width:18px;height:13px;border-radius:4px;background:var(--data);border:0}
+.demo[data-demo="mcp"] .foot{display:flex;align-items:center;gap:14px 22px}
+
+/* máy tính: chữ ôm hai bên trạm */
+.demo[data-demo="mcp"].wide{grid-template:"docks docks docks" var(--mid,420px) "info . cmd" auto "info foot cmd" auto/minmax(0,1fr) 384px minmax(0,1fr)}
+.demo[data-demo="mcp"].wide .info{padding-right:4px}
+.demo[data-demo="mcp"].wide .foot{flex-direction:column;justify-content:flex-end;align-self:end;padding-bottom:4px}
+/* máy tính bảng */
+.demo[data-demo="mcp"].mid{grid-template:"docks docks" var(--hub,500px) "foot foot" auto "info cmd" auto/1fr 1fr;column-gap:32px}
+.demo[data-demo="mcp"].mid .docks{height:86px}
+.demo[data-demo="mcp"].mid .dock .n{font-size:15px}
+.demo[data-demo="mcp"].mid .dock{padding-left:8px;padding-right:8px}
+.demo[data-demo="mcp"].mid .foot{justify-content:center;margin-bottom:22px}
+/* điện thoại: đầu cắm xếp lưới dưới trạm */
+.demo[data-demo="mcp"].phone{grid-template:"." var(--hub,312px) "docks" auto "foot" auto "cmd" auto "info" auto/minmax(0,1fr)}
+.demo[data-demo="mcp"].phone .docks{height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:72px;gap:8px}
+.demo[data-demo="mcp"].phone .dock{align-items:flex-start;justify-content:center;text-align:left;padding:4px 6px 4px 50px;border:1.5px solid color-mix(in srgb,var(--sky) 28%,var(--bg));background:color-mix(in srgb,var(--sky) 9%,var(--bg));border-radius:12px;position:relative}
+.demo[data-demo="mcp"].phone .dock::before{content:"";position:absolute;left:10px;top:7px;bottom:7px;width:29px;border-radius:9px;background:color-mix(in srgb,var(--ink) 13%,transparent);opacity:0;transition:opacity .3s}
+.demo[data-demo="mcp"].phone .dock.on::before{opacity:1}
+.demo[data-demo="mcp"].phone .dock.cur{border-color:var(--sky)}
+.demo[data-demo="mcp"].phone .dock .n{font-size:15px;line-height:1.18}
+.demo[data-demo="mcp"].phone .dock .a{font-size:14px}
+.demo[data-demo="mcp"].phone .all{border-radius:12px}
+.demo[data-demo="mcp"].phone .foot{justify-content:center;margin:16px 0 20px}
+.demo[data-demo="mcp"].phone .info{margin-top:14px}

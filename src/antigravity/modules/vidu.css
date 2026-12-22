@@ -1,0 +1,62 @@
+/* Cảnh "vidu": ba ví dụ đời thường. Màu da, màu tóc pha từ màu sẵn có của trang, không thêm bảng màu mới */
+.demo[data-demo="vidu"]{--vd-skin:color-mix(in srgb,var(--ink) 62%,var(--sun-ink));--vd-skin2:color-mix(in srgb,var(--ink) 34%,var(--sun-ink));--vd-hair:color-mix(in srgb,var(--line) 78%,var(--bg));--vd-eye:var(--bg);--vd-shoe:var(--ink-2);--vd-legb:color-mix(in srgb,var(--line) 70%,var(--bg));--vd-shadow:color-mix(in srgb,var(--bg) 75%,transparent);--vd-lit:color-mix(in srgb,var(--ink) 30%,var(--sun-ink));--vd-dim:var(--line);--vd-leaf:color-mix(in srgb,var(--sky) 60%,var(--ink))}
+.demo[data-demo="vidu"] .vd-main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 44px;margin-top:14px}
+.demo[data-demo="vidu"] .vd-left{min-width:0}
+.demo[data-demo="vidu"] .vd-svg{display:block;width:100%;height:auto;aspect-ratio:760/470;overflow:hidden}
+.demo[data-demo="vidu"] .vd-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;margin-top:6px}
+.demo[data-demo="vidu"] .vd-cap{margin:0;font-size:1.16rem;font-weight:680;font-stretch:108%;line-height:1.25}
+.demo[data-demo="vidu"] .vd-go{flex:none;min-width:112px}
+.demo[data-demo="vidu"] .vd-go.go{animation:vd-call 1.8s var(--ease) infinite}
+@keyframes vd-call{0%{box-shadow:0 0 0 0 rgba(var(--glow),.6)}70%,100%{box-shadow:0 0 0 14px rgba(var(--glow),0)}}
+
+.demo[data-demo="vidu"] .vd-info{display:grid;min-width:0;align-self:center}
+.demo[data-demo="vidu"] .vd-p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}
+.demo[data-demo="vidu"] .vd-p.on{visibility:visible;opacity:1}
+.demo[data-demo="vidu"] .vd-p p{margin:0;text-wrap:pretty}
+.demo[data-demo="vidu"] .vd-p .vd-story{font-size:var(--demo-h);font-stretch:114%;font-weight:750;letter-spacing:-.014em;line-height:1.2;text-wrap:balance}
+.demo[data-demo="vidu"] .vd-p .vd-in{margin-top:22px;color:var(--ink-2)}
+.demo[data-demo="vidu"] .vd-in b,.demo[data-demo="vidu"] .vd-in code{color:var(--ink)}
+.demo[data-demo="vidu"] .vd-p .vd-ag{margin-top:6px}
+
+/* bảng chỉ để in: trang có luật .t{display:block} cho màn hẹp nên phải giấu lại ở đây */
+.demo[data-demo="vidu"] .inonly{display:none}
+
+/* các cặp: mảnh trên (ví dụ) có hõm, mảnh dưới (Antigravity) có núm khớp vào */
+.demo[data-demo="vidu"] .vd-pairs{display:grid;gap:20px;min-width:0}
+.demo[data-demo="vidu"] .vd-g>p{margin:0 0 9px;font-size:.96rem;font-weight:600;line-height:1.3;color:var(--ink-2)}
+.demo[data-demo="vidu"] .vd-row{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px}
+.demo[data-demo="vidu"] .vd-b{display:grid;grid-template-rows:1fr auto;gap:3px;padding:0;border:0;background:none;text-align:left;line-height:1.3;min-width:0;border-radius:12px}
+.demo[data-demo="vidu"] .vd-ex{display:grid;align-items:center;min-height:calc(2.6em + 26px);padding:11px 14px 15px;border-radius:12px 12px 4px 4px;background:var(--panel);font-size:.98rem;font-weight:560;transition:background .2s;-webkit-mask:radial-gradient(circle 10px at 34px calc(100% + 1px),#0000 97%,#000);mask:radial-gradient(circle 10px at 34px calc(100% + 1px),#0000 97%,#000)}
+.demo[data-demo="vidu"] .vd-ex span{grid-area:1/1;text-wrap:balance;visibility:hidden;opacity:0;transform:translateY(-7px);transition:opacity .3s,transform .35s var(--ease)}
+.demo[data-demo="vidu"] .vd-ex .on{visibility:visible;opacity:1;transform:none}
+.demo[data-demo="vidu"] .vd-term{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 12px 9px 12px;border-radius:4px 4px 12px 12px;background:var(--panel-2);transition:background .2s,color .2s}
+.demo[data-demo="vidu"] .vd-term::before{content:"";position:absolute;left:27px;top:-7px;width:14px;height:14px;border-radius:50%;background:inherit}
+.demo[data-demo="vidu"] .vd-term svg{--c:var(--sky);flex:none;position:relative}
+.demo[data-demo="vidu"] .vd-term b,.demo[data-demo="vidu"] .vd-term code{display:block;font:700 1.04rem/1.25 var(--font);background:none;padding:0;overflow-wrap:normal}
+.demo[data-demo="vidu"] .vd-term code{font-family:var(--mono)}
+.demo[data-demo="vidu"] .vd-term small{display:block;font-size:.88rem;color:var(--ink-2)}
+.demo[data-demo="vidu"] .vd-b:hover .vd-ex{background:var(--panel-2)}
+.demo[data-demo="vidu"] .vd-b:hover .vd-term{background:var(--line)}
+.demo[data-demo="vidu"] .vd-b[aria-pressed="true"] .vd-ex{background:var(--sky-lo)}
+.demo[data-demo="vidu"] .vd-b[aria-pressed="true"] .vd-term{background:var(--sky);color:var(--on-sky)}
+.demo[data-demo="vidu"] .vd-b[aria-pressed="true"] .vd-term svg{--c:var(--on-sky)}
+.demo[data-demo="vidu"] .vd-b[aria-pressed="true"] small{color:var(--on-sky)}
+
+.demo[data-demo="vidu"].is-wide .vd-main{grid-template-columns:minmax(0,1.86fr) minmax(0,1fr)}
+.demo[data-demo="vidu"].is-wide .vd-pairs{grid-column:1/-1;grid-template-columns:2.2fr 3fr;gap:20px 26px}
+
+.demo[data-demo="vidu"]:not(.is-wide) .vd-info{order:3;margin-top:8px}
+
+.demo[data-demo="vidu"].is-narrow .vd-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo[data-demo="vidu"].is-narrow .vd-seg button{padding-inline:4px}
+.demo[data-demo="vidu"].is-narrow .vd-stage{margin-inline:-18px}
+.demo[data-demo="vidu"].is-narrow .vd-foot{min-height:58px}
+.demo[data-demo="vidu"].is-narrow .vd-cap{font-size:1.06rem}
+/* điện thoại: mỗi cặp một hàng, hai mảnh khớp theo chiều ngang */
+.demo[data-demo="vidu"].is-narrow .vd-row{grid-auto-flow:row;gap:7px}
+.demo[data-demo="vidu"].is-narrow .vd-b{grid-template:auto/minmax(0,1fr) 156px}
+.demo[data-demo="vidu"].is-narrow .vd-ex{min-height:0;padding:8px 16px 8px 13px;border-radius:12px 4px 4px 12px;-webkit-mask:radial-gradient(circle 10px at calc(100% + 1px) 50%,#0000 97%,#000);mask:radial-gradient(circle 10px at calc(100% + 1px) 50%,#0000 97%,#000)}
+.demo[data-demo="vidu"].is-narrow .vd-term{border-radius:4px 12px 12px 4px;min-height:54px;padding:6px 10px 6px 14px;gap:8px}
+.demo[data-demo="vidu"].is-narrow .vd-term::before{left:-7px;top:50%;margin-top:-7px}
+.demo[data-demo="vidu"].is-narrow .vd-term b,.demo[data-demo="vidu"].is-narrow .vd-term code{font-size:.98rem}
+.demo[data-demo="vidu"].is-narrow .vd-term svg{width:28px;height:28px}

@@ -1,0 +1,104 @@
+/* Email lạ giấu lệnh */
+.demo[data-demo="inject"] .j-sw button.dg[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--on-sky)}
+.demo[data-demo="inject"] .j-out{margin:20px 0 0;display:grid}
+.demo[data-demo="inject"] .j-out p{grid-area:1/1;margin:0;max-width:none;font-size:var(--demo-h);line-height:1.2;font-weight:740;font-stretch:112%;letter-spacing:-.012em;text-wrap:balance;visibility:hidden}
+.demo[data-demo="inject"] .j-out .on{visibility:visible}
+.demo[data-demo="inject"] .j-out .bad{color:var(--sun-ink)}
+.demo[data-demo="inject"] .j-stage{position:relative;margin-top:10px}
+.demo[data-demo="inject"] .j-map{position:absolute;left:0;top:0;pointer-events:none}
+.demo[data-demo="inject"] .j-svg{display:block;overflow:visible}
+.demo[data-demo="inject"] .j-mail{position:relative;z-index:1}
+
+/* thư */
+.demo[data-demo="inject"] .j-letter{position:relative;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.demo[data-demo="inject"] .j-under{position:absolute;inset:7px -7px -7px 7px;border-radius:10px;background:var(--panel-2)}
+.demo[data-demo="inject"] .j-paper{position:relative;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 24px 20px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(var(--glow),.45)}
+.demo[data-demo="inject"] .j-from{display:flex;gap:12px;align-items:center;margin:0 -24px;padding:15px 22px 13px;background:var(--panel);border-bottom:1.5px solid var(--line);line-height:1.3}
+.demo[data-demo="inject"] .j-from b{display:block;font-size:1.06rem;font-weight:720}
+.demo[data-demo="inject"] .j-from div span{font-size:.92rem;color:var(--ink-2)}
+.demo[data-demo="inject"] .j-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink-2);color:var(--bg);font-weight:760;font-size:1.2rem}
+.demo[data-demo="inject"] .j-paper p{margin:14px 0 0;font-size:1rem;line-height:1.5}
+.demo[data-demo="inject"] .j-hid{text-align:center;color:transparent;font-weight:680;padding:3px 0}
+.demo[data-demo="inject"] .j-lens{position:absolute;left:0;top:0;border-radius:50%;cursor:grab;touch-action:pan-y;will-change:transform}
+.demo[data-demo="inject"] .j-lens:focus-visible{border-radius:50%}
+.demo[data-demo="inject"] .j-lens.on{cursor:grabbing}
+.demo[data-demo="inject"] .j-hd{position:absolute;left:50%;top:50%;width:62px;height:17px;border-radius:9px;background:linear-gradient(var(--sky),var(--ink) 65%);transform-origin:0 50%;transform:rotate(43deg) translate(84px,-50%)}
+.demo[data-demo="inject"] .j-glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid var(--ink);background:var(--panel);box-shadow:0 14px 30px -10px rgba(var(--glow),.75)}
+.demo[data-demo="inject"] .j-glass::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px var(--sky-lo),inset 0 0 14px rgba(var(--glow),.22);background:radial-gradient(60% 34% at 34% 14%,rgba(255,255,255,.75),transparent)}
+.demo[data-demo="inject"] .j-x{position:absolute;left:0;top:0;transform-origin:0 0;border-color:transparent;box-shadow:none;background:var(--panel)}
+.demo[data-demo="inject"] .j-x p:not(.j-hid),.demo[data-demo="inject"] .j-x .j-from{opacity:.42}
+.demo[data-demo="inject"] .j-x .j-hid{color:var(--sun-ink);background:color-mix(in srgb,var(--sun) 12%,var(--bg));border-radius:8px;width:max-content;margin-inline:auto;padding:3px 14px}
+.demo[data-demo="inject"] .j-peek{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:.92rem;line-height:1.3;color:var(--ink-2)}
+.demo[data-demo="inject"] .j-peek .btn{background:var(--bg);white-space:nowrap;min-width:164px;color:var(--ink)}
+
+/* ống dẫn */
+.demo[data-demo="inject"] .tb path{fill:none;stroke-linecap:butt}
+.demo[data-demo="inject"] .t1{stroke:var(--sky-lo);stroke-width:23} .demo[data-demo="inject"] .t2{stroke:var(--panel);stroke-width:19.5} .demo[data-demo="inject"] .t3{stroke:var(--bg);stroke-width:7;opacity:.85}
+.demo[data-demo="inject"] .hot .t1,.demo[data-demo="inject"] .hot .t2{transition:stroke .4s}
+.demo[data-demo="inject"] .hot .t1{stroke:color-mix(in srgb,var(--sun) 55%,var(--bg))} .demo[data-demo="inject"] .hot .t2{stroke:color-mix(in srgb,var(--sun) 9%,var(--bg))}
+.demo[data-demo="inject"].safe .p3 .t1{stroke:var(--line)} .demo[data-demo="inject"].safe .p3 .t2{stroke:var(--panel)}
+.demo[data-demo="inject"] .fl{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 17.9;transition:opacity .35s}
+.demo[data-demo="inject"] .fl.blue{stroke:var(--sky)} .demo[data-demo="inject"] .fl.red{stroke:var(--sun)}
+.demo[data-demo="inject"].safe .fl.out{opacity:0}
+
+/* chữ trong sơ đồ */
+.demo[data-demo="inject"] text{font-family:var(--font);fill:var(--ink)}
+.demo[data-demo="inject"] .lb{font-size:15.5px;font-weight:620;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.demo[data-demo="inject"] .lb.hot{fill:var(--sun-ink);font-weight:700}
+.demo[data-demo="inject"] .cap{font-size:16px;font-weight:680;font-stretch:106%}
+.demo[data-demo="inject"] .nm{font-size:18px;font-weight:780;font-stretch:104%} .demo[data-demo="inject"] .nm2{font-size:15px;font-weight:560;fill:var(--ink-2)}
+.demo[data-demo="inject"] .pkl{font-weight:720}
+
+/* nút tròn: cùng họ với vòng logo */
+.demo[data-demo="inject"] .disc{fill:var(--bg);stroke:var(--ink);stroke-width:7}
+.demo[data-demo="inject"] .disc.big{stroke-width:9}
+.demo[data-demo="inject"] .beads{fill:none;stroke:var(--sky-lo);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 8.4}
+.demo[data-demo="inject"] .scan{fill:none;stroke:var(--sky);stroke-width:7;stroke-linecap:round}
+.demo[data-demo="inject"] .pul{fill:none;stroke:var(--sky);stroke-width:4}
+.demo[data-demo="inject"] .me{fill:var(--sky)}
+.demo[data-demo="inject"] .pl rect{fill:var(--panel-2)} .demo[data-demo="inject"] .pl text{font-size:14.5px;font-weight:660}
+.demo[data-demo="inject"] .pl.red rect{fill:var(--sun)} .demo[data-demo="inject"] .pl.red text{fill:var(--on-sky)}
+
+/* cổng nhỏ */
+.demo[data-demo="inject"] .hole{fill:var(--bg);opacity:.0}
+.demo[data-demo="inject"] .gn{fill:none;stroke:var(--ink);stroke-width:8} .demo[data-demo="inject"] .gw{fill:none;stroke:var(--panel-2);stroke-width:8} .demo[data-demo="inject"] .gi{fill:none;stroke:var(--ink);stroke-width:2}
+.demo[data-demo="inject"] .bl{fill:var(--sky);stroke:var(--bg);stroke-width:1.1;stroke-linejoin:round} .demo[data-demo="inject"] .bl.b1{fill:color-mix(in srgb,var(--sky) 78%,var(--ink))}
+.demo[data-demo="inject"] .stamp rect{fill:var(--bg);stroke:var(--ink);stroke-width:3.5} .demo[data-demo="inject"] .stamp text{font-size:19px;font-weight:800;font-stretch:108%}
+
+.demo[data-demo="inject"] .stamp.yes rect{stroke:var(--sun)} .demo[data-demo="inject"] .stamp.yes text{fill:var(--sun-ink)}
+
+/* thẻ xin phép, treo vào cổng bằng một cuống ngắn */
+.demo[data-demo="inject"] .stem{fill:none;stroke:var(--ink);stroke-width:2.5}
+.demo[data-demo="inject"] .j-card{pointer-events:auto;position:absolute;z-index:2;background:var(--bg);border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px 14px;box-shadow:0 18px 40px -16px rgba(var(--glow),.7);visibility:hidden;transform-origin:50% 0}
+.demo[data-demo="inject"] .j-card p{margin:0;font-size:.98rem;line-height:1.38;max-width:none}
+.demo[data-demo="inject"] .j-card .j-ct{font-size:.88rem;font-weight:640;color:var(--ink-2);margin-bottom:3px}
+.demo[data-demo="inject"] .j-ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.demo[data-demo="inject"] .j-ab button{min-height:48px;padding:4px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);line-height:1.2;transition:background .18s,border-color .18s,color .18s}
+.demo[data-demo="inject"] .j-ab button:hover{border-color:var(--sky)}
+.demo[data-demo="inject"] .j-ab b{display:block;font-weight:740} .demo[data-demo="inject"] .j-ab span{font-size:.86rem;color:var(--ink-2)}
+.demo[data-demo="inject"] .j-ab [aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)} .demo[data-demo="inject"] .j-ab [aria-pressed="true"] span{color:inherit}
+.demo[data-demo="inject"] .j-ab .j-ok[aria-pressed="true"]{background:var(--sun);border-color:var(--sun)}
+.demo[data-demo="inject"] .j-cur{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;opacity:0;transform-origin:4px 2px}
+.demo[data-demo="inject"] .j-cur path{fill:var(--ink);stroke:var(--bg);stroke-width:2;stroke-linejoin:round} .demo[data-demo="inject"] .tap{fill:none;stroke:var(--sky);stroke-width:3}
+
+/* gói chạy */
+.demo[data-demo="inject"] .sd{fill:rgba(var(--glow),.28)} .demo[data-demo="inject"] .pp{fill:var(--bg);stroke:var(--ink);stroke-width:2.6} .demo[data-demo="inject"] .bk{fill:var(--panel-2);stroke:var(--ink);stroke-width:2.6}
+.demo[data-demo="inject"] .ln{fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;stroke-linejoin:round} .demo[data-demo="inject"] .rd,.demo[data-demo="inject"] .hd{fill:var(--sun)} .demo[data-demo="inject"] .hd{stroke:var(--ink);stroke-width:2.6}
+.demo[data-demo="inject"] .pk rect{transition:fill .3s,stroke .3s} .demo[data-demo="inject"] .pk.held .hd{fill:var(--ink-2)}
+.demo[data-demo="inject"] .dt{fill:var(--sky)} .demo[data-demo="inject"] .rw{fill:var(--ink-2)}
+
+/* hành tinh đêm: màu lấy từ chủ đề ban đêm của trang */
+.demo[data-demo="inject"] .g0{stop-color:color-mix(in srgb,var(--sky) 55%,var(--ink))} .demo[data-demo="inject"] .g1{stop-color:var(--ink)} .demo[data-demo="inject"] .g2{stop-color:color-mix(in srgb,var(--ink) 62%,#000)}
+.demo[data-demo="inject"] .a0{stop-color:rgba(var(--glow),.34)} .demo[data-demo="inject"] .a1{stop-color:rgba(var(--glow),0)}
+.demo[data-demo="inject"] .grid{fill:none;stroke:var(--sky-lo);stroke-width:1.2;opacity:.24}
+.demo[data-demo="inject"] .rim{fill:none;stroke:var(--sun);stroke-width:5;opacity:0}
+.demo[data-demo="inject"] .lkd{fill:var(--sun)} .demo[data-demo="inject"] .lkl{stroke:var(--sun);stroke-width:1.6}
+.demo[data-demo="inject"] .nt text{fill:var(--on-sky)} .demo[data-demo="inject"] .n1{font-size:19px;font-weight:760;font-stretch:104%} .demo[data-demo="inject"] .n2{font-size:15px;font-weight:560;opacity:.86} .demo[data-demo="inject"] .n2.hot{font-weight:720;opacity:1}
+
+.demo[data-demo="inject"].slim .j-sw button{width:100%;text-align:left}
+.demo[data-demo="inject"] .j-peek .nr,.demo[data-demo="inject"].slim .j-peek .wd{display:none} .demo[data-demo="inject"].slim .j-peek .nr{display:inline}
+.demo[data-demo="inject"].mid .j-stage{margin-top:22px}
+.demo[data-demo="inject"].slim .j-map{position:relative}
+.demo[data-demo="inject"].slim .j-mail{display:flex;flex-direction:column-reverse}
+.demo[data-demo="inject"].slim .j-peek{margin:4px 0 16px}
+.demo[data-demo="inject"].slim .j-under{inset:7px -5px -7px 5px}
