@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cẩm nang trực quan tiếng Việt về Google Antigravity 2.0: chọn đúng Model (Neon, Carbon, Helium, Hydrogen, Claude 5.5), chế độ Orchestrator, Slash Commands và Đa Agent (/boost, /swarm, /teamwork)." />
+  <title>Hướng dẫn chọn Model &amp; Chế độ làm việc — Google Antigravity 2.0</title>
+  <link rel="icon" type="image/png" href="assets/tdu-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — DARK-FIRST FUTURISTIC (SPACE OBSIDIAN)
+       ============================================================ */
+    :root {
+      color-scheme: dark;
+      --bg: #050914;
+      --bg-elevated: #0a1122;
+      --surface: rgba(13, 21, 41, 0.72);
+      --surface-solid: #0d1529;
+      --surface-alt: rgba(18, 29, 56, 0.65);
+      --surface-hover: rgba(30, 48, 88, 0.6);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-glow: rgba(56, 189, 248, 0.38);
+
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.34);
+
+      --blue: #60a5fa;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --blue-border: rgba(96, 165, 250, 0.34);
+
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --violet-border: rgba(167, 139, 250, 0.36);
+
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.34);
+
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.34);
+
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.34);
+
+      --code-bg: #030712;
+      --code-text: #e2e8f0;
+      --inline-code-bg: rgba(30, 41, 59, 0.78);
+      --inline-code-text: #7dd3fc;
+      --inline-code-border: rgba(56, 189, 248, 0.22);
+
+      --topbar-bg: rgba(5, 9, 20, 0.78);
+      --dot-color: rgba(148, 163, 184, 0.11);
+      --aurora-a: rgba(56, 189, 248, 0.13);
+      --aurora-b: rgba(139, 92, 246, 0.14);
+      --aurora-c: rgba(16, 185, 129, 0.09);
+
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 16px 40px -14px rgba(14, 165, 233, 0.24);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-xs: 6px;
+    }
+
+    /* ============================================================
+       LIGHT THEME — CLEAN EDITORIAL
+       ============================================================ */
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --bg-elevated: #eaf0f8;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #eff6ff;
+      --border: #dce4ef;
+      --border-strong: #c2cfe0;
+      --border-glow: rgba(37, 99, 235, 0.35);
+
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #64748b;
+
+      --cyan: #0284c7;
+      --cyan-soft: #e0f2fe;
+      --cyan-border: #7dd3fc;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --code-bg: #0b1326;
+      --code-text: #f1f5f9;
+      --inline-code-bg: #eef2f8;
+      --inline-code-text: #0c4a6e;
+      --inline-code-border: #cbd5e1;
+
+      --topbar-bg: rgba(244, 247, 251, 0.86);
+      --dot-color: rgba(15, 23, 42, 0.06);
+      --aurora-a: rgba(14, 165, 233, 0.11);
+      --aurora-b: rgba(124, 58, 237, 0.09);
+      --aurora-c: rgba(16, 185, 129, 0.08);
+
+      --shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 0 1px rgba(37, 99, 235, 0.2), 0 12px 28px -12px rgba(37, 99, 235, 0.18);
+    }
+
+    /* ============================================================
+       BASE & BACKGROUND
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 14.5px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 12% -6%, var(--aurora-a), transparent 62%),
+        radial-gradient(ellipse 70% 45% at 92% 4%, var(--aurora-b), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 50% 98%, var(--aurora-c), transparent 60%),
+        radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 60;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #8b5cf6, #10b981);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    /* SVG animated dashed flow */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    .svg-flow-dash {
+      animation: flowDash 1.6s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-flow-dash { animation: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    /* ============================================================
+       TOP STICKY NAVIGATION
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tdu-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      padding: 2px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 56%, rgba(56, 189, 248, 0.55) 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tdu-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .nav-links a.active {
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--cyan-border);
+      background: var(--surface-hover);
+    }
+
+    /* ============================================================
+       LAYOUT CONTAINER
+       ============================================================ */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 46px;
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #8b5cf6, #10b981);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .gradient-text {
+      background: linear-gradient(95deg, #0284c7 0%, #6d28d9 55%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan-border);
+      background: var(--surface-hover);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--cyan-border);
+      box-shadow: var(--shadow-glow);
+      background: #060b18;
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.92));
+      color: #e2e8f0;
+      font-size: 0.73rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      margin-right: 5px;
+    }
+
+    /* ============================================================
+       SECTIONS & TYPOGRAPHY
+       ============================================================ */
+    section {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      scroll-margin-top: 66px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.3;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 0.99rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      border: 1px solid var(--inline-code-border);
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       BADGES & CALLOUTS
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan-border); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .badge-neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border-strong); }
+
+    .callout {
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+      font-size: 0.89rem;
+      margin: 12px 0;
+      line-height: 1.55;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout-cyan { background: var(--cyan-soft); border-color: var(--cyan-border); }
+    .callout-cyan .callout-title { color: var(--cyan); }
+    .callout-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .callout-emerald .callout-title { color: var(--emerald); }
+    .callout-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .callout-amber .callout-title { color: var(--amber); }
+    .callout-violet { background: var(--violet-soft); border-color: var(--violet-border); }
+    .callout-violet .callout-title { color: var(--violet); }
+
+    /* ============================================================
+       GRIDS & CARDS
+       ============================================================ */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-wrap: wrap;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .card-accent-cyan { border-top: 3px solid var(--cyan); }
+    .card-accent-violet { border-top: 3px solid var(--violet); }
+    .card-accent-emerald { border-top: 3px solid var(--emerald); }
+    .card-accent-amber { border-top: 3px solid var(--amber); }
+    .card-accent-rose { border-top: 3px solid var(--rose); }
+    .card-accent-blue { border-top: 3px solid var(--blue); }
+
+    ul.compact, ol.compact {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    ul.compact li, ol.compact li {
+      margin-bottom: 5px;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+    }
+
+    ul.compact li strong, ol.compact li strong {
+      color: var(--text);
+    }
+
+    /* ============================================================
+       MEDIA & DIAGRAM FRAMES
+       ============================================================ */
+    .visual-banner {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #060b18;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .visual-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .diagram-frame {
+      background: #070e1d;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin: 12px 0;
+      overflow-x: auto;
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    .diagram-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 680px;
+      margin: 0 auto;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Split showcase for Section 4 & 6 */
+    .split-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    /* ============================================================
+       INTERACTIVE CONTROLS (TABS, FILTERS, SEARCH)
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan-border);
+      color: var(--text);
+    }
+
+    .chip-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px -4px rgba(56, 189, 248, 0.55);
+    }
+
+    .search-input {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      min-width: 210px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-subtle); }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+    }
+
+    /* Analogy Interactive Card */
+    .analogy-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-top: 12px;
+    }
+
+    .analogy-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       TABLES
+       ============================================================ */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 10px 0;
+      background: var(--surface-solid);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      font-size: 0.81rem;
+    }
+
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    .row-highlight {
+      background: var(--emerald-soft);
+    }
+
+    .plan-grid-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .plan-pill {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 1.5px 5.5px;
+      border-radius: 5px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .plan-yes { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .plan-cond { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .plan-no { background: transparent; color: var(--text-subtle); border-color: var(--border); opacity: 0.6; text-decoration: line-through; }
+
+    /* ============================================================
+       PROMPT COPY BOX
+       ============================================================ */
+    .prompt-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      margin-top: 8px;
+    }
+
+    .prompt-text {
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .prompt-cmd { color: #38bdf8; font-weight: 700; }
+
+    .btn-copy {
+      flex-shrink: 0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-copy.copied {
+      background: #059669;
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    /* CLI code block */
+    .cli-box {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    .cli-comment { color: #64748b; }
+    .cli-flag { color: #a78bfa; }
+    .cli-str { color: #34d399; }
+
+    /* ============================================================
+       COMMAND CARDS
+       ============================================================ */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .cmd-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cmd-card.hidden-item, tr.hidden-item {
+      display: none !important;
+    }
+
+    .cmd-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .cmd-name {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .cmd-meta {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       PLAYBOOK STEP STRIPS
+       ============================================================ */
+    .playbook-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+
+    .step-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .step-node {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .step-node small {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .step-arrow {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       RANKED RECOMMENDATIONS & INTERACTIVE PICKER
+       ============================================================ */
+    .rec-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rec-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.87rem;
+    }
+
+    .rec-item.rec-top {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .rec-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rec-item.rec-top .rec-num {
+      background: #059669;
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    .rec-body strong { color: var(--text); }
+    .rec-body p { margin: 2px 0 0; color: var(--text-muted); font-size: 0.84rem; }
+
+    .picker-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .picker-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .picker-chip:hover {
+      border-color: var(--cyan-border);
+      color: var(--text);
+    }
+
+    .picker-chip.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 4px 16px -4px rgba(56, 189, 248, 0.55);
+    }
+
+    .picker-result {
+      background: var(--surface-alt);
+      border: 1px solid var(--cyan-border);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .picker-result-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .picker-result-title {
+      font-weight: 800;
+      font-size: 0.97rem;
+      color: var(--text);
+    }
+
+    .picker-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .picker-meta strong { color: var(--text); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--text-subtle);
+      font-size: 0.8rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 960px) {
+      .hero-grid, .split-showcase {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .grid-2, .grid-3, .grid-4, .cmd-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 16px; border-radius: 14px; }
+      section { padding: 15px; border-radius: 14px; }
+      .container { padding: 14px 12px 32px; }
+      .search-input { width: 100%; min-width: 0; }
+      .brand-text span { display: none; }
+      .btn-label-hide { display: none; }
+      .diagram-frame svg { min-width: 640px; }
+    }
+
+    /* ============================================================
+       COMPACT PRINT / PDF STYLES
+       ============================================================ */
+    @media print {
+      @page { margin: 12mm; }
+      html { font-size: 9pt; }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .progress-track, .topbar, .no-print, .btn-copy, .hero-cta-row {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+      .hero, section, footer {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 10pt 12pt !important;
+        margin-bottom: 9pt !important;
+        color: #0f172a !important;
+      }
+      .hero h1, h2, h3, td strong, .card-title, .rec-body strong {
+        color: #0f172a !important;
+      }
+      .gradient-text {
+        background: none !important;
+        color: #1d4ed8 !important;
+      }
+      p, td, li, .section-sub, .hero-lead {
+        color: #334155 !important;
+      }
+      .card, .playbook-card, .rec-item, .cmd-card, .callout, .table-wrap, tr, .visual-banner, .diagram-frame {
+        break-inside: avoid;
+      }
+      .card, .playbook-card, .cmd-card, .rec-item, .table-wrap {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+      }
+      .prompt-box, .cli-box {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .prompt-cmd { color: #1d4ed8 !important; }
+      code {
+        background: #f1f5f9 !important;
+        color: #0c4a6e !important;
+        border-color: #cbd5e1 !important;
+      }
+      .diagram-frame {
+        background: #0a1224 !important;
+        padding: 6pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .diagram-frame svg { min-width: 0 !important; width: 100% !important; }
+      .svg-flow-dash { animation: none !important; }
+      .hidden-item { display: table-row !important; }
+      .cmd-card.hidden-item { display: flex !important; }
+      table { font-size: 7.8pt; }
+      th, td { padding: 4pt 5pt; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="tdu-ring">
+          <img src="assets/tdu-logo.png" alt="Logo Trường Đại học Thành Đông (TDU)" width="28" height="28" />
+        </span>
+        <span class="brand-text">
+          Antigravity 2.0 Guide
+          <span>Đại học Thành Đông (TDU)</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Mục lục nhanh">
+        <a href="#tu-duy">2 Tầng</a>
+        <a href="#flowchart">Flowchart</a>
+        <a href="#models">Model</a>
+        <a href="#orchestrator">Orchestrator</a>
+        <a href="#commands">Lệnh /</a>
+        <a href="#multi-agent">Đa Agent</a>
+        <a href="#thuc-chien">Playbooks</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="themeToggle" title="Chuyển giao diện Tối / Sáng" aria-label="Chuyển giao diện Tối hoặc Sáng">☀️ <span class="btn-label-hide">Sáng</span></button>
+        <button type="button" class="btn-ghost" id="printBtn" title="In hoặc lưu thành PDF">🖨️ <span class="btn-label-hide">In / PDF</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="badge badge-cyan">Google Antigravity 2.0</span>
+            <span class="badge badge-emerald">Cập nhật: 12/2026</span>
+            <span class="badge badge-violet">Chuẩn tài liệu chính thức</span>
+          </div>
+          <h1>
+            Cẩm nang chọn <span class="gradient-text">Model &amp; Chế độ làm việc</span> trong Antigravity 2.0
+          </h1>
+          <p class="hero-lead">
+            Giải mã rõ ràng mọi tùy chọn dễ gây rối: từ dàn model <strong>Gemini Neon, Carbon, Helium, Hydrogen, Claude 5.5</strong>,
+            chế độ <strong>Orchestrator</strong> đến hệ thống lệnh <code>/plan</code>, <code>/grill-me</code>, <code>/goal</code>, <code>/boost</code>, <code>/swarm</code> và <code>/teamwork</code> — kèm 4 sơ đồ trực quan và Playbook áp dụng ngay.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-dot" style="background:#38bdf8"></span><strong>7</strong> Lựa chọn Model</div>
+            <div class="stat-pill"><span class="stat-dot" style="background:#a78bfa"></span><strong>2</strong> Tầng Độc Lập</div>
+            <div class="stat-pill"><span class="stat-dot" style="background:#34d399"></span><strong>3</strong> Kiểu Đa Agent</div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="#flowchart">⚡ Xem Flowchart 10 giây</a>
+            <a class="btn-secondary" href="#picker">🧭 Bộ chọn nhanh tình huống</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/hero-command-deck.webp" alt="Minh họa trung tâm điều phối AI tương lai cho Google Antigravity 2.0" width="1280" height="720" />
+          <div class="hero-visual-caption">
+            <span><span class="pulse-dot"></span>Command Deck • Điều phối Model &amp; Đa Agent</span>
+            <span>Dark-First Futuristic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1: 2-LAYER MENTAL MODEL ==================== -->
+    <section id="tu-duy">
+      <div class="section-header">
+        <h2><span class="sec-num">1</span> Tư duy "2 Tầng Độc Lập" — Hết rối ngay trong 30 giây</h2>
+        <p class="section-sub">Hai tầng này kết hợp chồng lên nhau, không loại trừ nhau</p>
+      </div>
+
+      <p>
+        Menu của Antigravity 2.0 có vẻ dày vì nền tảng tách bạch hoàn toàn giữa <strong>AI nào suy nghĩ/viết code</strong> và <strong>quy trình tổ chức đội hình làm việc</strong>:
+      </p>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card card-accent-cyan">
+          <div class="card-title">
+            <span>🧠 Tầng 1 — Chọn "Bộ não" (Menu Model)</span>
+            <span class="badge badge-cyan">Dưới ô prompt</span>
+          </div>
+          <p>Quyết định <strong>model nào suy nghĩ &amp; thực thi</strong> trong mỗi lượt chat, cùng độ sâu suy luận (<code>Low</code> → <code>Extra</code>).</p>
+          <ul class="compact">
+            <li><strong>1 Model đơn:</strong> Neon, Carbon, Helium, Hydrogen, Claude Opus/Sonnet 5.5.</li>
+            <li><strong>Cặp 2 Model tự phối hợp:</strong> <strong>Orchestrator</strong> (1 não Lập kế hoạch ↔ 1 não Thực thi nhanh).</li>
+          </ul>
+        </div>
+
+        <div class="card card-accent-violet">
+          <div class="card-title">
+            <span>⚙️ Tầng 2 — Chọn "Quy trình &amp; Đội hình" (Lệnh <code>/</code>)</span>
+            <span class="badge badge-violet">Gõ đầu câu</span>
+          </div>
+          <p>Quyết định <strong>cách Agent làm việc</strong> — hỏi rõ trước khi đụng code, chạy bền bỉ không dừng, hay gọi cả đội nhiều Agent.</p>
+          <ul class="compact">
+            <li><strong>Chuẩn bị trước khi code:</strong> <code>/grill-me</code>, <code>/plan</code>.</li>
+            <li><strong>Tự chủ 1 Agent:</strong> <code>/goal</code> (có thể kèm <code>/schedule</code>).</li>
+            <li><strong>Đội quân Đa Agent:</strong> <code>/boost</code>, <code>/swarm</code>, <code>/teamwork</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">💡 Điểm dễ nhầm nhất: <code>Orchestrator ≠ /swarm</code></div>
+        <div>
+          <strong>Orchestrator</strong> vẫn chỉ là <strong>1 Agent duy nhất</strong> trong 1 cuộc trò chuyện, tự luân phiên giữa model Lập kế hoạch và model Thợ code để tiết kiệm quota.<br />
+          Ngược lại, <strong><code>/swarm</code>, <code>/boost</code>, <code>/teamwork</code></strong> là các chế độ <strong>Đa Agent (Multi-Agent)</strong> — khởi chạy nhiều Agent độc lập có bộ nhớ riêng để làm song song hoặc phản biện chéo.
+        </div>
+      </div>
+
+      <!-- Interactive Quick Analogy Card -->
+      <div class="analogy-box no-print">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <strong style="font-size:0.88rem;">🎭 Hình dung nhanh theo đời thường — chọn ví dụ bạn thích:</strong>
+          <div class="chip-group" id="analogyTabs" role="tablist" aria-label="Ví dụ ẩn dụ">
+            <button type="button" class="chip-btn active" role="tab" aria-selected="true" data-analogy="team">Đội kỹ sư</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-analogy="kitchen">Nhà bếp</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-analogy="orchestra">Dàn nhạc</button>
+          </div>
+        </div>
+        <div class="analogy-result" id="analogyResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 10-SECOND DECISION FLOWCHART ==================== -->
+    <section id="flowchart">
+      <div class="section-header">
+        <h2><span class="sec-num">2</span> Flowchart quyết định trong 10 giây</h2>
+        <p class="section-sub">Đi từ trên xuống qua 2 câu hỏi để ghép đúng Tầng 1 + Tầng 2</p>
+      </div>
+
+      <p>
+        Trước mỗi tác vụ mới, chỉ cần tự hỏi 2 điều: <em>(1) Yêu cầu đã rõ chưa?</em> và <em>(2) Cần 1 Agent hay Đa Agent?</em> — sơ đồ dưới đây chỉ thẳng công thức phù hợp nhất.
+      </p>
+
+      <div class="diagram-frame" aria-label="Flowchart quyết định chọn Model và Chế độ trong 10 giây">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="dec-title dec-desc" font-family="'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="dec-title">Flowchart quyết định: Chọn Model và Chế độ trong 10 giây</title>
+  <desc id="dec-desc">Sơ đồ quyết định giúp chọn nhanh giữa /plan /grill-me, Orchestrator, Gemini Helium, /goal, /boost, /swarm và /teamwork trong Google Antigravity 2.0.</desc>
+  <defs>
+    <pattern id="dec-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.55" />
+    </pattern>
+    <radialGradient id="dec-bg-glow-a" cx="20%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0a1224" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dec-bg-glow-b" cx="85%" cy="88%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0a1224" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="dec-card-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111c34" />
+      <stop offset="100%" stop-color="#0c1528" />
+    </linearGradient>
+    <linearGradient id="dec-card-rec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2926" />
+      <stop offset="100%" stop-color="#0a1f24" />
+    </linearGradient>
+    <linearGradient id="dec-start-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="50%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <filter id="dec-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <marker id="dec-arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="dec-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="dec-arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="dec-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+    <marker id="dec-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+    </marker>
+    <marker id="dec-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="758" rx="18" fill="#0a1224" stroke="#1e2d4a" stroke-width="1.5" />
+  <rect x="1" y="1" width="1118" height="758" rx="18" fill="url(#dec-grid)" />
+  <rect x="1" y="1" width="1118" height="758" rx="18" fill="url(#dec-bg-glow-a)" />
+  <rect x="1" y="1" width="1118" height="758" rx="18" fill="url(#dec-bg-glow-b)" />
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc" letter-spacing="0.3">CÂY QUYẾT ĐỊNH: CHỌN MODEL &amp; CHẾ ĐỘ TRONG 10 GIÂY</text>
+  <text x="560" y="54" text-anchor="middle" font-size="11.5" fill="#94a3b8">Đi theo 2 câu hỏi từ trên xuống dưới để ghép đúng Tầng 1 (Model) và Tầng 2 (Lệnh /)</text>
+
+  <!-- START NODE -->
+  <rect x="420" y="74" width="280" height="46" rx="23" fill="url(#dec-start-grad)" stroke="#38bdf8" stroke-width="1.6" />
+  <text x="560" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">Bắt đầu một tác vụ mới</text>
+
+  <!-- Arrow Start -> Diamond 1 -->
+  <line x1="560" y1="120" x2="560" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#dec-arr-cyan)" />
+
+  <!-- DIAMOND 1: Ambiguous? -->
+  <polygon points="560,156 716,214 560,272 404,214" fill="#131f3b" stroke="#fbbf24" stroke-width="1.8" />
+  <text x="560" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef3c7">Yêu cầu còn mơ hồ</text>
+  <text x="560" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="#fde68a">/ nhiều góc khuất?</text>
+
+  <!-- YES Branch -> /plan /grill-me -->
+  <line x1="716" y1="214" x2="808" y2="214" stroke="#fbbf24" stroke-width="2" class="svg-flow-dash" stroke-dasharray="6,4" marker-end="url(#dec-arr-amber)" />
+  <rect x="734" y="196" width="44" height="20" rx="10" fill="#2d2007" stroke="#fbbf24" stroke-width="1" />
+  <text x="756" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fcd34d">CÓ</text>
+
+  <rect x="814" y="168" width="268" height="92" rx="12" fill="url(#dec-card-dark)" stroke="#fbbf24" stroke-width="1.7" />
+  <rect x="830" y="182" width="146" height="22" rx="6" fill="#2b1f07" stroke="#f59e0b" stroke-width="1" />
+  <text x="903" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcd34d" font-family="'JetBrains Mono', Consolas, monospace">/plan /grill-me</text>
+  <text x="1066" y="197" text-anchor="end" font-size="10" font-weight="700" fill="#34d399">MỌI GÓI</text>
+  <text x="830" y="224" font-size="11.5" fill="#e2e8f0">Phỏng vấn từng câu kèm gợi ý</text>
+  <text x="830" y="242" font-size="11.2" fill="#94a3b8">&amp; duyệt bản Kế hoạch trước khi code</text>
+
+  <!-- Return from /plan /grill-me down into execution (Diamond 2 line) -->
+  <path d="M 948 260 L 948 294 L 569 294" fill="none" stroke="#fbbf24" stroke-width="1.8" class="svg-flow-dash" stroke-dasharray="6,4" marker-end="url(#dec-arr-amber)" />
+  <rect x="688" y="283" width="166" height="22" rx="11" fill="#1e1b0f" stroke="#fbbf24" stroke-width="0.9" />
+  <text x="771" y="298" text-anchor="middle" font-size="10.2" font-weight="600" fill="#fde68a">Đã chốt xong → thực thi</text>
+
+  <!-- NO Branch down to Diamond 2 -->
+  <line x1="560" y1="272" x2="560" y2="322" stroke="#38bdf8" stroke-width="2" marker-end="url(#dec-arr-cyan)" />
+  <rect x="492" y="283" width="60" height="20" rx="10" fill="#0d2138" stroke="#38bdf8" stroke-width="1" />
+  <text x="522" y="297" text-anchor="middle" font-size="10" font-weight="700" fill="#7dd3fc">KHÔNG</text>
+
+  <!-- DIAMOND 2: Single vs Multi-Agent -->
+  <polygon points="560,326 708,382 560,438 412,382" fill="#131f3b" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="560" y="374" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f8fafc">Cần 1 Agent</text>
+  <text x="560" y="392" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7dd3fc">hay Đa Agent?</text>
+
+  <!-- Left Branch Header: 1 AGENT -->
+  <path d="M 412 382 L 284 382 L 284 446" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#dec-arr-emerald)" />
+  <rect x="190" y="366" width="188" height="26" rx="13" fill="#092720" stroke="#34d399" stroke-width="1.3" />
+  <text x="284" y="383" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6ee7b7">NHÁNH 1 AGENT (CỤC BỘ)</text>
+
+  <!-- Right Branch Header: MULTI-AGENT -->
+  <path d="M 708 382 L 836 382 L 836 446" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#dec-arr-violet)" />
+  <rect x="742" y="366" width="188" height="26" rx="13" fill="#1f153a" stroke="#a78bfa" stroke-width="1.3" />
+  <text x="836" y="383" text-anchor="middle" font-size="11.2" font-weight="800" fill="#c4b5fd">NHÁNH ĐA AGENT (TEAM)</text>
+
+  <!-- Group frames -->
+  <rect x="34" y="452" width="504" height="262" rx="14" fill="#0c1a24" fill-opacity="0.72" stroke="#1e3a38" stroke-width="1.2" stroke-dasharray="5,4" />
+  <rect x="582" y="452" width="504" height="262" rx="14" fill="#14132b" fill-opacity="0.72" stroke="#312e59" stroke-width="1.2" stroke-dasharray="5,4" />
+
+  <!-- LEFT CARD 1: Orchestrator (Recommended) -->
+  <rect x="52" y="468" width="468" height="72" rx="11" fill="url(#dec-card-rec)" stroke="#34d399" stroke-width="2" />
+  <rect x="394" y="479" width="112" height="20" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="450" y="493" text-anchor="middle" font-size="9.8" font-weight="800" fill="#a7f3d0">★ KHUYẾN NGHỊ</text>
+  <text x="70" y="493" font-size="12" font-weight="700" fill="#f8fafc">Việc thường ngày • code tính năng • sửa bug</text>
+  <text x="70" y="516" font-size="12.5" font-weight="800" fill="#34d399" font-family="'JetBrains Mono', Consolas, monospace">Orchestrator</text>
+  <text x="172" y="516" font-size="11.2" fill="#cbd5e1">(Neon / Carbon High + Helium)</text>
+  <text x="70" y="531" font-size="10.2" fill="#6ee7b7">Tối ưu 80% tác vụ • Nhanh &amp; tiết kiệm quota • Pro* / Ultra / Ent.</text>
+
+  <!-- LEFT CARD 2: Helium -->
+  <rect x="52" y="551" width="468" height="68" rx="11" fill="url(#dec-card-dark)" stroke="#38bdf8" stroke-width="1.5" />
+  <rect x="424" y="562" width="82" height="19" rx="9.5" fill="#0c2a44" stroke="#38bdf8" stroke-width="0.9" />
+  <text x="465" y="575" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7dd3fc">MỌI GÓI</text>
+  <text x="70" y="576" font-size="12" font-weight="700" fill="#f8fafc">Sửa lặt vặt cực nhanh • gói Free / Plus</text>
+  <text x="70" y="598" font-size="12" font-weight="800" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace">Gemini Helium (High)</text>
+  <text x="234" y="598" font-size="11" fill="#94a3b8">• Độ trễ thấp, tiết kiệm &gt;40% output token</text>
+
+  <!-- LEFT CARD 3: /goal -->
+  <rect x="52" y="630" width="468" height="68" rx="11" fill="url(#dec-card-dark)" stroke="#fbbf24" stroke-width="1.5" />
+  <rect x="424" y="641" width="82" height="19" rx="9.5" fill="#2d2007" stroke="#fbbf24" stroke-width="0.9" />
+  <text x="465" y="654" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fcd34d">MỌI GÓI</text>
+  <text x="70" y="655" font-size="12" font-weight="700" fill="#f8fafc">Việc dài muốn treo máy tới khi pass hết</text>
+  <text x="70" y="677" font-size="12.2" font-weight="800" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace">/goal</text>
+  <text x="120" y="677" font-size="11" fill="#94a3b8">• Chốt chặn stop-hook, không dừng sớm khi thiếu bằng chứng</text>
+
+  <!-- RIGHT CARD 1: /boost -->
+  <rect x="600" y="468" width="468" height="72" rx="11" fill="url(#dec-card-dark)" stroke="#fb7185" stroke-width="1.6" />
+  <rect x="974" y="479" width="80" height="19" rx="9.5" fill="#35111d" stroke="#fb7185" stroke-width="0.9" />
+  <text x="1014" y="492" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fda4af">TRẢ PHÍ</text>
+  <text x="618" y="493" font-size="12" font-weight="700" fill="#f8fafc">Bài HẸP nhưng CỰC KHÓ (deadlock, thuật toán)</text>
+  <text x="618" y="516" font-size="12.2" font-weight="800" fill="#fb7185" font-family="'JetBrains Mono', Consolas, monospace">/boost</text>
+  <text x="676" y="516" font-size="11" fill="#cbd5e1">• Phản biện đào sâu: Giải → Phá lỗi → Vá &amp; Test lại</text>
+  <text x="618" y="531" font-size="10.2" fill="#fda4af">Chạy nối tiếp nhiều vòng • Nghiệm thu độc lập</text>
+
+  <!-- RIGHT CARD 2: /swarm -->
+  <rect x="600" y="551" width="468" height="68" rx="11" fill="url(#dec-card-dark)" stroke="#60a5fa" stroke-width="1.6" />
+  <rect x="974" y="562" width="80" height="19" rx="9.5" fill="#102544" stroke="#60a5fa" stroke-width="0.9" />
+  <text x="1014" y="575" text-anchor="middle" font-size="9.5" font-weight="700" fill="#93c5fd">MỌI GÓI</text>
+  <text x="618" y="576" font-size="12" font-weight="700" fill="#f8fafc">Bài RỘNG, tách phần độc lập / kiểm định chéo</text>
+  <text x="618" y="598" font-size="12.2" font-weight="800" fill="#60a5fa" font-family="'JetBrains Mono', Consolas, monospace">/swarm</text>
+  <text x="676" y="598" font-size="11" fill="#94a3b8">• Song song trên Board + @verifier (ngủ = 0 token)</text>
+
+  <!-- RIGHT CARD 3: /teamwork -->
+  <rect x="600" y="630" width="468" height="68" rx="11" fill="url(#dec-card-dark)" stroke="#a78bfa" stroke-width="1.6" />
+  <rect x="974" y="641" width="80" height="19" rx="9.5" fill="#231642" stroke="#a78bfa" stroke-width="0.9" />
+  <text x="1014" y="654" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c4b5fd">TRẢ PHÍ</text>
+  <text x="618" y="655" font-size="12" font-weight="700" fill="#f8fafc">Dự án LỚN kéo dài nhiều giờ / nhiều ngày</text>
+  <text x="618" y="677" font-size="12.2" font-weight="800" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace">/teamwork</text>
+  <text x="702" y="677" font-size="11" fill="#94a3b8">• Milestones + 4 chốt kiểm toán (Critic → Auditor)</text>
+
+  <!-- Footer tip bar -->
+  <rect x="210" y="724" width="700" height="24" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="560" y="740" text-anchor="middle" font-size="10.8" fill="#cbd5e1">Mẹo nhanh: Có thể ghép <tspan fill="#fcd34d" font-weight="700">/plan /grill-me</tspan> trước mọi nhánh, và dùng <tspan fill="#7dd3fc" font-weight="700">/browser</tspan> cuối cùng để kiểm chứng giao diện.</text>
+</svg>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-swatch" style="background:#fbbf24"></span> Nhánh chuẩn bị / chốt chặn</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span> Lựa chọn khuyến nghị mặc định</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span> 1 Agent nhanh / Mọi gói</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span> Đội quân Đa Agent (<code>/boost</code>, <code>/swarm</code>, <code>/teamwork</code>)</span>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: MODEL MATRIX & DETAILED COMPARISON ==================== -->
+    <section id="models">
+      <div class="section-header">
+        <h2><span class="sec-num">3</span> Giải mã chi tiết Menu Model &amp; Mức suy luận</h2>
+        <p class="section-sub">Bấm mũi tên cạnh tên model để chỉnh mức Thinking (<code>--effort</code> trên CLI)</p>
+      </div>
+
+      <div class="diagram-frame" aria-label="Bản đồ Trí tuệ so với Tốc độ và Hiệu suất Quota cùng 4 mức suy luận">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="mat-title mat-desc" font-family="'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="mat-title">Bản đồ Trí tuệ vs Tốc độ &amp; Hiệu suất Quota và Thang 4 mức Thinking</title>
+  <desc id="mat-desc">Biểu đồ trực quan 2 chiều định vị 7 lựa chọn model trong Antigravity 2.0 theo trục Tốc độ &amp; Tiết kiệm Quota (ngang) và Chiều sâu suy luận &amp; Xử lý dài hơi (dọc), cùng thang 4 mức suy luận Low, Medium, High, Extra.</desc>
+  <defs>
+    <pattern id="mat-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.55" stroke-opacity="0.5" />
+    </pattern>
+    <radialGradient id="mat-sweet-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.28" />
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#0a1224" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mat-tier-low" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c2a44" />
+      <stop offset="100%" stop-color="#113556" />
+    </linearGradient>
+    <linearGradient id="mat-tier-med" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c3138" />
+      <stop offset="100%" stop-color="#0d4240" />
+    </linearGradient>
+    <linearGradient id="mat-tier-high" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#221944" />
+      <stop offset="100%" stop-color="#312060" />
+    </linearGradient>
+    <linearGradient id="mat-tier-extra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b1629" />
+      <stop offset="100%" stop-color="#4d1d24" />
+    </linearGradient>
+    <marker id="mat-arr-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="638" rx="18" fill="#0a1224" stroke="#1e2d4a" stroke-width="1.5" />
+  <rect x="1" y="1" width="1118" height="638" rx="18" fill="url(#mat-grid)" />
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc">BẢN ĐỒ ĐỊNH VỊ 7 LỰA CHỌN MODEL &amp; THANG 4 MỨC SUY LUẬN</text>
+  <text x="560" y="54" text-anchor="middle" font-size="11.3" fill="#94a3b8">Vị trí tương đối để dễ hình dung sự đánh đổi giữa tốc độ/quota và chiều sâu tư duy</text>
+
+  <!-- Plot Area: x from 110 to 1050 (width 940), y from 82 to 442 (height 360) -->
+  <rect x="110" y="82" width="940" height="360" rx="12" fill="#0d172c" fill-opacity="0.72" stroke="#1f3152" stroke-width="1.2" />
+
+  <!-- Quadrant subtle grid lines -->
+  <line x1="580" y1="82" x2="580" y2="442" stroke="#243554" stroke-width="1.2" stroke-dasharray="6,5" />
+  <line x1="110" y1="262" x2="1050" y2="262" stroke="#243554" stroke-width="1.2" stroke-dasharray="6,5" />
+
+  <!-- Quadrant Labels -->
+  <text x="130" y="106" font-size="10.2" font-weight="700" fill="#64748b">SUY LUẬN HẠNG NẶNG • TỐN QUOTA</text>
+  <text x="1030" y="106" text-anchor="end" font-size="10.2" font-weight="700" fill="#34d399">VÙNG TỐI ƯU: THÔNG MINH &amp; TIẾT KIỆM</text>
+  <text x="130" y="428" font-size="10.2" font-weight="700" fill="#475569">CÂN BẰNG TRUNG GIAN</text>
+  <text x="1030" y="428" text-anchor="end" font-size="10.2" font-weight="700" fill="#38bdf8">SIÊU TỐC • LẶP NHANH HẰNG NGÀY</text>
+
+  <!-- Sweet Spot Highlight Zone (around Orchestrator & Gemini Neon) -->
+  <ellipse cx="672" cy="182" rx="158" ry="82" fill="url(#mat-sweet-glow)" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6" stroke-dasharray="7,5" class="svg-flow-dash" />
+  <rect x="602" y="92" width="150" height="22" rx="11" fill="#06392e" stroke="#34d399" stroke-width="1.1" />
+  <text x="677" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#a7f3d0">★ Điểm ngọt hằng ngày</text>
+
+  <!-- Axis Arrows & Labels -->
+  <line x1="110" y1="442" x2="1062" y2="442" stroke="#64748b" stroke-width="1.8" marker-end="url(#mat-arr-axis)" />
+  <line x1="110" y1="442" x2="110" y2="70" stroke="#64748b" stroke-width="1.8" marker-end="url(#mat-arr-axis)" />
+
+  <text x="580" y="470" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">Tốc độ phản hồi &amp; Tiết kiệm Quota  →</text>
+  <text x="110" y="462" text-anchor="start" font-size="10" fill="#64748b">Chậm hơn / Tốn hơn</text>
+  <text x="1050" y="462" text-anchor="end" font-size="10" fill="#64748b">Cực nhanh / Siêu tiết kiệm</text>
+
+  <text x="50" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1" transform="rotate(-90 50 262)">Chiều sâu suy luận &amp; Xử lý dài hơi  →</text>
+
+  <!-- 1. Gemini Carbon (x=204, y=138) -->
+  <circle cx="204" cy="138" r="17" fill="#312060" stroke="#a78bfa" stroke-width="2.4" />
+  <circle cx="204" cy="138" r="6" fill="#ddd6fe" />
+  <text x="204" y="171" text-anchor="middle" font-size="11.8" font-weight="800" fill="#f8fafc">Gemini Carbon</text>
+  <text x="204" y="186" text-anchor="middle" font-size="9.8" fill="#c4b5fd">Kiến trúc sâu &amp; dài hơi</text>
+
+  <!-- 2. Claude Opus 5.5 (x=372, y=156) -->
+  <circle cx="372" cy="156" r="16" fill="#3b1629" stroke="#fb7185" stroke-width="2.2" />
+  <circle cx="372" cy="156" r="5.5" fill="#fecdd3" />
+  <text x="372" y="189" text-anchor="middle" font-size="11.6" font-weight="800" fill="#f8fafc">Claude Opus 5.5</text>
+  <text x="372" y="204" text-anchor="middle" font-size="9.8" fill="#fda4af">Review &amp; @verifier chéo</text>
+
+  <!-- 3. Gemini Neon (x=602, y=166) -->
+  <circle cx="602" cy="166" r="18" fill="#0d3b66" stroke="#38bdf8" stroke-width="2.5" />
+  <circle cx="602" cy="166" r="6.5" fill="#e0f2fe" />
+  <text x="602" y="201" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">Gemini Neon</text>
+  <text x="602" y="216" text-anchor="middle" font-size="9.8" fill="#7dd3fc">#1 Coding • Rẻ hơn ~32% Carbon</text>
+
+  <!-- 4. Orchestrator (x=736, y=198) -->
+  <circle cx="736" cy="198" r="21" fill="#064e3b" stroke="#34d399" stroke-width="3" />
+  <circle cx="736" cy="198" r="8" fill="#a7f3d0" />
+  <text x="736" y="236" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6ee7b7">Orchestrator</text>
+  <text x="736" y="252" text-anchor="middle" font-size="9.8" fill="#e2e8f0">Mặc định tốt nhất (2 não)</text>
+
+  <!-- 5. Claude Sonnet 5.5 (x=548, y=282) -->
+  <circle cx="548" cy="282" r="14" fill="#3a210c" stroke="#fbbf24" stroke-width="2.1" />
+  <circle cx="548" cy="282" r="5" fill="#fde68a" />
+  <text x="548" y="312" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f8fafc">Claude Sonnet 5.5</text>
+  <text x="548" y="327" text-anchor="middle" font-size="9.8" fill="#fcd34d">Code sạch • Cân bằng</text>
+
+  <!-- 6. Gemini Hydrogen (x=822, y=354) -->
+  <circle cx="822" cy="354" r="13.5" fill="#172a4a" stroke="#60a5fa" stroke-width="2" />
+  <circle cx="822" cy="354" r="4.8" fill="#bfdbfe" />
+  <text x="822" y="384" text-anchor="middle" font-size="11.4" font-weight="700" fill="#f8fafc">Gemini Hydrogen</text>
+  <text x="822" y="399" text-anchor="middle" font-size="9.6" fill="#93c5fd">Mọi gói • Executor cơ bản</text>
+
+  <!-- 7. Gemini Helium (x=948, y=318) -->
+  <circle cx="948" cy="318" r="16" fill="#0d3b4d" stroke="#22d3ee" stroke-width="2.4" />
+  <circle cx="948" cy="318" r="5.5" fill="#cffafe" />
+  <text x="948" y="351" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">Gemini Helium</text>
+  <text x="948" y="366" text-anchor="middle" font-size="9.6" fill="#67e8f9">Mọi gói • Nhanh gấp tới 2x</text>
+
+  <!-- ==================== 4-TIER THINKING BAR ==================== -->
+  <rect x="34" y="496" width="1052" height="118" rx="14" fill="#0d1629" stroke="#243554" stroke-width="1.3" />
+  <text x="56" y="520" font-size="12.2" font-weight="800" fill="#f8fafc">THANG 4 MỨC SUY LUẬN (THINKING LEVELS)</text>
+  <text x="1064" y="520" text-anchor="end" font-size="10.2" fill="#94a3b8">Chỉnh ở mũi tên cạnh model hoặc <tspan font-family="'JetBrains Mono', Consolas, monospace" fill="#cbd5e1">--effort</tspan> trên CLI</text>
+
+  <!-- Tier 1: Low -->
+  <rect x="56" y="534" width="242" height="66" rx="10" fill="url(#mat-tier-low)" stroke="#38bdf8" stroke-width="1.3" />
+  <rect x="70" y="546" width="108" height="6" rx="3" fill="#0f172a" />
+  <rect x="70" y="546" width="27" height="6" rx="3" fill="#38bdf8" />
+  <text x="284" y="553" text-anchor="end" font-size="9.4" font-weight="700" fill="#7dd3fc">1/4</text>
+  <text x="70" y="572" font-size="12.5" font-weight="800" fill="#f8fafc">Low</text>
+  <text x="106" y="572" font-size="10.5" fill="#93c5fd">(Thấp)</text>
+  <text x="70" y="590" font-size="10" fill="#cbd5e1">Tức thì • Hỏi đáp, đổi tên, sửa nhỏ</text>
+
+  <!-- Tier 2: Medium -->
+  <rect x="312" y="534" width="242" height="66" rx="10" fill="url(#mat-tier-med)" stroke="#34d399" stroke-width="1.3" />
+  <rect x="326" y="546" width="108" height="6" rx="3" fill="#0f172a" />
+  <rect x="326" y="546" width="54" height="6" rx="3" fill="#34d399" />
+  <text x="540" y="553" text-anchor="end" font-size="9.4" font-weight="700" fill="#6ee7b7">MẶC ĐỊNH*</text>
+  <text x="326" y="572" font-size="12.5" font-weight="800" fill="#f8fafc">Medium</text>
+  <text x="384" y="572" font-size="10.5" fill="#6ee7b7">(Vừa)</text>
+  <text x="326" y="590" font-size="10" fill="#cbd5e1">Cân bằng tốc độ &amp; độ chính xác</text>
+
+  <!-- Tier 3: High -->
+  <rect x="568" y="534" width="242" height="66" rx="10" fill="url(#mat-tier-high)" stroke="#a78bfa" stroke-width="1.3" />
+  <rect x="582" y="546" width="108" height="6" rx="3" fill="#0f172a" />
+  <rect x="582" y="546" width="81" height="6" rx="3" fill="#a78bfa" />
+  <text x="796" y="553" text-anchor="end" font-size="9.4" font-weight="700" fill="#c4b5fd">3/4</text>
+  <text x="582" y="572" font-size="12.5" font-weight="800" fill="#f8fafc">High</text>
+  <text x="618" y="572" font-size="10.5" fill="#c4b5fd">(Cao)</text>
+  <text x="582" y="590" font-size="10" fill="#cbd5e1">Đa file, debug sâu • Mặc định Helium</text>
+
+  <!-- Tier 4: Extra -->
+  <rect x="824" y="534" width="242" height="66" rx="10" fill="url(#mat-tier-extra)" stroke="#fb7185" stroke-width="1.4" />
+  <rect x="838" y="546" width="108" height="6" rx="3" fill="#0f172a" />
+  <rect x="838" y="546" width="108" height="6" rx="3" fill="#fb7185" />
+  <text x="1052" y="553" text-anchor="end" font-size="9.4" font-weight="700" fill="#fda4af">xhigh</text>
+  <text x="838" y="572" font-size="12.5" font-weight="800" fill="#f8fafc">Extra</text>
+  <text x="878" y="572" font-size="10.5" fill="#fda4af">(Cực đại)</text>
+  <text x="838" y="590" font-size="10" fill="#cbd5e1">Có trên Neon, Helium &amp; Hydrogen</text>
+</svg>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="chip-group" id="modelFilters" role="tablist" aria-label="Lọc model theo gói hoặc vai trò">
+          <button type="button" class="chip-btn active" data-model-filter="all">Tất cả (7)</button>
+          <button type="button" class="chip-btn" data-model-filter="free">Gói Free / Plus</button>
+          <button type="button" class="chip-btn" data-model-filter="gemini">Họ Gemini</button>
+          <button type="button" class="chip-btn" data-model-filter="claude">Họ Claude 5.5</button>
+          <button type="button" class="chip-btn" data-model-filter="extra">Có mức Extra</button>
+        </div>
+        <input type="search" class="search-input" id="modelSearch" placeholder="Tìm model, vai trò, ghi chú..." aria-label="Tìm kiếm model" />
+      </div>
+
+      <div class="table-wrap">
+        <table id="modelTable">
+          <thead>
+            <tr>
+              <th>Model / Chế độ</th>
+              <th>Vai trò &amp; Điểm mạnh cốt lõi</th>
+              <th>Thinking Levels</th>
+              <th>Gói hỗ trợ</th>
+              <th>Khi nào nên chọn?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight" data-tags="all gemini pro" data-search="orchestrator 2 não planner executor mặc định tốt nhất neon carbon helium hydrogen">
+              <td>
+                <strong>Orchestrator</strong><br />
+                <span class="badge badge-emerald">Mặc định tốt nhất</span>
+              </td>
+              <td><strong>Phối hợp 2 não (Planner ↔ Executor):</strong> model lớn lập kế hoạch &amp; nghiệm thu, model nhanh sửa file &amp; chạy test. Nhanh hơn <strong>~19%</strong> và tiết kiệm <strong>~24%+ quota</strong>.</td>
+              <td>Chỉnh riêng từng vai trong <code>Settings &gt; Models</code></td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-no">Free/Plus</span>
+                  <span class="plan-pill plan-cond">Pro†</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-cond">Ent‡</span>
+                </div>
+              </td>
+              <td><strong>80–90% việc hàng ngày:</strong> code tính năng, sửa bug, refactor nhiều file.</td>
+            </tr>
+            <tr data-tags="all gemini extra pro" data-search="gemini neon new frontier coding agent index 512k xhigh extra">
+              <td>
+                <strong>Gemini Neon</strong><br />
+                <span class="badge badge-cyan">New • Mặc định mới</span>
+              </td>
+              <td><strong>Chủ lực cân bằng (Frontier):</strong> đứng #1 Coding Agent Index, tỷ lệ bịa đặt thấp nhất, chi phí token thấp hơn ~32% so với Carbon ở mức High. Ngữ cảnh tới <strong>512K</strong> token.</td>
+              <td><code>Low</code>, <code>Med</code>*, <code>High</code>, <code>Extra</code></td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-no">Free/Plus</span>
+                  <span class="plan-pill plan-cond">Pro†</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Muốn <strong>1 model duy nhất</strong> vừa thông minh đỉnh cao vừa phản hồi nhanh.</td>
+            </tr>
+            <tr data-tags="all gemini pro" data-search="gemini carbon suy luận sâu hạng nặng kiến trúc bảo mật planner">
+              <td>
+                <strong>Gemini Carbon</strong><br />
+                <span class="badge badge-violet">Hạng nặng</span>
+              </td>
+              <td><strong>Suy luận sâu hạng nặng:</strong> chấp nhận tiêu nhiều token hơn để đào sâu dự án dài hơi, kiến trúc khó, nghiên cứu khoa học và kiểm toán bảo mật.</td>
+              <td><code>Low</code>, <code>Med</code>*, <code>High</code></td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-no">Free/Plus</span>
+                  <span class="plan-pill plan-cond">Pro†</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Thiết kế hệ thống lớn từ đầu, bug kiến trúc phức tạp, làm Planner/Coordinator.</td>
+            </tr>
+            <tr data-tags="all gemini free extra" data-search="gemini helium new nhanh 2x 512k free plus executor swarm xhigh extra">
+              <td>
+                <strong>Gemini Helium</strong><br />
+                <span class="badge badge-cyan">New • Free mặc định</span>
+              </td>
+              <td><strong>Tốc độ cao thế hệ mới:</strong> thông minh ngang/vượt đỉnh Hydrogen nhưng <strong>tiết kiệm &gt;40% output token</strong>, nhanh gấp tới <strong>2x</strong> ở mức <code>Extra</code>, giảm 54% đọc lặp file. Ngữ cảnh tới <strong>512K</strong> token.</td>
+              <td><code>Low</code>, <code>Med</code>, <code>High</code>*, <code>Extra</code></td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-yes">Free</span>
+                  <span class="plan-pill plan-yes">Plus</span>
+                  <span class="plan-pill plan-yes">Pro</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Sửa nhanh liên tục, chạy worker <code>/swarm</code> số lượng lớn, làm <strong>Executor</strong> trong Orchestrator.</td>
+            </tr>
+            <tr data-tags="all gemini free extra" data-search="gemini hydrogen nhanh cơ bản free plus unit test boilerplate xhigh extra">
+              <td>
+                <strong>Gemini Hydrogen</strong><br />
+                <span class="badge badge-emerald">Mọi gói</span>
+              </td>
+              <td><strong>Thực thi nhanh cơ bản:</strong> ổn định cho việc bảo trì thường ngày, nâng cấp package, viết unit test và script ngắn. Mặc định làm Executor trong <code>Orchestrator</code> (có thể đổi sang Helium).</td>
+              <td><code>Low</code>, <code>Med</code>*, <code>High</code>, <code>Extra</code></td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-yes">Free</span>
+                  <span class="plan-pill plan-yes">Plus</span>
+                  <span class="plan-pill plan-yes">Pro</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Viết boilerplate, test đơn giản (hiện <strong>Helium</strong> tối ưu hơn ở đa số tác vụ).</td>
+            </tr>
+            <tr data-tags="all claude pro" data-search="claude opus 5.5 anthropic thinking review verifier chéo">
+              <td>
+                <strong>Claude Opus 5.5</strong><br />
+                <span class="badge badge-rose">Anthropic • Hạng nặng</span>
+              </td>
+              <td><strong>Đối tác Anthropic — Suy luận sâu:</strong> tư duy thiết kế sắc bén, phân tích logic chặt chẽ và review code cực kỹ.</td>
+              <td>Thinking (<code>Low</code> / <code>Med</code> / <code>High</code>)</td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-no">Free/Plus</span>
+                  <span class="plan-pill plan-cond">Pro**</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Cần góc nhìn thứ 2 ngoài họ Gemini, hoặc làm <code>@verifier</code> kiểm định chéo trong <code>/swarm</code>.</td>
+            </tr>
+            <tr data-tags="all claude pro" data-search="claude sonnet 5.5 anthropic thinking code sạch executor">
+              <td>
+                <strong>Claude Sonnet 5.5</strong><br />
+                <span class="badge badge-amber">Anthropic • Cân bằng</span>
+              </td>
+              <td><strong>Đối tác Anthropic — Cân bằng:</strong> tốc độ tốt, viết code sạch, bám sát phong cách &amp; cấu trúc dự án.</td>
+              <td>Thinking (<code>Low</code> / <code>Med</code> / <code>High</code>)</td>
+              <td>
+                <div class="plan-grid-mini">
+                  <span class="plan-pill plan-no">Free/Plus</span>
+                  <span class="plan-pill plan-cond">Pro**</span>
+                  <span class="plan-pill plan-yes">Ultra</span>
+                  <span class="plan-pill plan-yes">Ent</span>
+                </div>
+              </td>
+              <td>Code UI/backend hàng ngày theo phong cách Claude, hoặc làm Executor cho Opus 5.5.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.77rem; color:var(--text-subtle); margin-top:4px;">
+        * Dấu <code>*</code> ở cột Thinking Levels là mức mặc định của model. Trên CLI dùng <code>--effort xhigh</code> cho mức <code>Extra</code>.
+        † Gói <strong>Google AI Pro</strong> trả phí (hoặc trial thiết bị cao cấp đủ điều kiện).
+        ** <strong>Claude 5.5</strong> chỉ hỗ trợ Pro <em>trả phí</em> (không áp dụng bản trial).
+        ‡ Trên <strong>Gemini Enterprise</strong>, Orchestrator chạy cố định <code>Carbon High</code> + <code>Hydrogen High</code> (doanh nghiệp cũng có thêm các model riêng như Gemini Argon, 3.8/3.7/3.6 Flash, 3.1 Pro).
+      </p>
+
+      <!-- Top 3 Real-World Confusion Deep-Dive Cards -->
+      <h3>Giải đáp nhanh 3 câu hỏi dễ nhầm nhất</h3>
+      <div class="grid-3">
+        <div class="card card-accent-cyan">
+          <div class="card-title">⚡ Neon vs Carbon — chọn cái nào?</div>
+          <p><strong>Mặc định chọn Neon</strong> cho hầu hết công việc: đứng #1 Coding Agent Index, ít bịa đặt, có thêm mức <code>Extra</code> và rẻ hơn ~32% token so với Carbon ở mức High.</p>
+          <p style="margin-top:6px;">Chỉ chuyển sang <strong>Carbon</strong> khi gặp dự án dài hơi, thiết kế kiến trúc phân tán từ đầu, hoặc bài toán nghiên cứu/bảo mật cần ngân sách suy luận tối đa.</p>
+        </div>
+        <div class="card card-accent-emerald">
+          <div class="card-title">🚀 Helium vs Hydrogen — có gì mới?</div>
+          <p>Cả hai đều có trên <strong>mọi gói (kể cả Free)</strong> và đều có mức <code>Extra</code>. Tuy nhiên <strong>Helium</strong> là thế hệ mới tối ưu hơn rõ rệt: mặc định sẵn mức <code>High</code>, <strong>tiết kiệm &gt;40% output token</strong>, nhanh gấp tới <strong>2x</strong> và giảm 54% đọc lặp file.</p>
+          <p style="margin-top:6px;">Mẹo: nếu dùng Orchestrator, hãy đổi Executor mặc định từ Hydrogen sang <strong>Helium</strong>.</p>
+        </div>
+        <div class="card card-accent-rose">
+          <div class="card-title">🎯 Khi nào dùng Claude 5.5?</div>
+          <p>Dùng <strong>Claude Opus 5.5</strong> khi muốn một bộ não độc lập ngoài họ Gemini để review kiến trúc hoặc làm <code>@verifier</code> trong <code>/swarm</code> bắt lỗi chéo.</p>
+          <p style="margin-top:6px;">Dùng <strong>Claude Sonnet 5.5</strong> khi thích phong cách viết code sạch, cô đọng của Anthropic hoặc ghép làm Executor cùng Opus 5.5.</p>
+        </div>
+      </div>
+
+      <!-- BYOK Callout -->
+      <div class="callout callout-violet" style="margin-top:12px;">
+        <div class="callout-title">🔑 Tùy chọn BYOK — Tự gắn Gemini API Key cá nhân (<code>v2.38.0+</code>)</div>
+        <div>
+          Tài khoản Google cá nhân trên <strong>Antigravity App desktop</strong> có thể dán key từ Google AI Studio tại <code>Settings &gt; Models &gt; API Keys</code> (rồi bấm <strong>Relaunch</strong>) để tính phí hội thoại cục bộ và commit message trực tiếp vào API key thay vì trừ quota gói.
+          <strong>Lưu ý giới hạn:</strong> chỉ áp dụng cho tài khoản cá nhân &amp; hội thoại cục bộ (Remote/cloud agents vẫn dùng quota gói), khi bật chỉ hiện model Gemini (ẩn Claude/đối tác), không có nút bật/tắt nhanh hay tự fallback về quota gói nếu hết hạn mức key — muốn quay lại phải xóa key và khởi động lại app.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ORCHESTRATOR DEEP DIVE ==================== -->
+    <section id="orchestrator">
+      <div class="section-header">
+        <h2><span class="sec-num">4</span> Chuyên sâu chế độ <code>Orchestrator</code></h2>
+        <p class="section-sub">Truyền gậy hai chiều (Bidirectional Hand-off) trong cùng 1 cuộc hội thoại</p>
+      </div>
+
+      <p>
+        <strong>Orchestrator không phải bộ định tuyến tĩnh</strong> (không đoán độ khó 1 lần rồi đẩy hết cho model rẻ). Thay vào đó, 2 model phối hợp liên tục ngay trong từng lượt xử lý: Planner chỉ đọc để lập kế hoạch, Executor sửa file &amp; chạy test tốc độ cao, và tự động trả quyền về Planner ngay khi gặp trục trặc (như test fail 2 lần).
+      </p>
+
+      <div class="split-showcase">
+        <div class="visual-banner" style="margin-bottom:0;">
+          <img src="assets/orchestrator-relay.webp" alt="Minh họa cơ chế truyền gậy hai chiều giữa lõi chiến lược và lõi thực thi tốc độ cao trong Orchestrator" width="1280" height="720" />
+        </div>
+        <div class="card card-accent-emerald" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-title">
+              <span>⚙️ Cách cài đặt chuẩn từng bước</span>
+              <span class="badge badge-emerald">Pro / Ultra</span>
+            </div>
+            <p style="margin-bottom:6px;"><strong>Trên Antigravity App:</strong></p>
+            <ol class="compact">
+              <li>Mở <strong><code>Settings &gt; Models &gt; Orchestrator Settings</code></strong> để đặt cặp mặc định cho mọi cuộc chat mới.</li>
+              <li><strong>Pro Tip:</strong> Đặt <strong>Orchestrator Model</strong> = <code>Gemini Neon (High)</code> (hoặc <code>Carbon High</code> cho bài cực khó), và đổi <strong>Executor Model</strong> = <strong><code>Gemini Helium</code></strong>.</li>
+              <li>Trong khung chat, bấm menu chọn model → chọn <strong>Orchestrator</strong> (hoặc di chuột vào để ghi đè Planner cho riêng phiên đó).</li>
+            </ol>
+            <div class="cli-box">
+              <span class="cli-comment"># Trên Antigravity CLI (v1.5.14+ nhấn Tab để chỉnh cả Executor):</span><br />
+              /model  <span class="cli-comment"># Chọn dòng Orchestrator → ← / → đổi Planner</span><br />
+              agy <span class="cli-flag">--model</span> <span class="cli-str">"Orchestrator (Neon)"</span><br />
+              agy <span class="cli-flag">-p</span> <span class="cli-str">"Thêm validation form signup và chạy test"</span> <span class="cli-flag">--model</span> <span class="cli-str">"Orchestrator (Carbon)"</span>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-subtle); margin-top:8px;">
+            <strong>Lưu ý CLI &amp; Enterprise:</strong> Khi chọn Orchestrator, lệnh <code>/effort</code> / cờ <code>--effort</code> độc lập không áp dụng (chỉnh effort ngay trong <code>/model</code>). Trên <strong>Gemini Enterprise</strong> (và ADC), Orchestrator chạy cố định cặp <code>Gemini Carbon (High)</code> + <code>Gemini Hydrogen (High)</code>, không mở tùy chỉnh Planner/Executor.
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-frame" aria-label="Sơ đồ chi tiết cơ chế truyền gậy hai chiều của Orchestrator">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" role="img" aria-labelledby="orc-title orc-desc" font-family="'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="orc-title">Cơ chế truyền gậy hai chiều của Orchestrator</title>
+  <desc id="orc-desc">Sơ đồ chi tiết quy trình phối hợp 2 model trong 1 cuộc hội thoại đơn của chế độ Orchestrator: Planner lập kế hoạch, Executor thực thi nhanh, trả quyền sửa plan khi gặp lỗi lặp 2 lần, và nghiệm thu bàn giao.</desc>
+  <defs>
+    <pattern id="orc-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.55" />
+    </pattern>
+    <radialGradient id="orc-glow-violet" cx="28%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0a1224" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orc-glow-emerald" cx="60%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0a1224" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="orc-planner-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1536" />
+      <stop offset="100%" stop-color="#11102a" />
+    </linearGradient>
+    <linearGradient id="orc-exec-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2824" />
+      <stop offset="100%" stop-color="#0b1c26" />
+    </linearGradient>
+    <linearGradient id="orc-metric-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f2f33" />
+      <stop offset="100%" stop-color="#1a2444" />
+    </linearGradient>
+    <marker id="orc-arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="orc-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+    <marker id="orc-arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="orc-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="428" rx="18" fill="#0a1224" stroke="#1e2d4a" stroke-width="1.5" />
+  <rect x="1" y="1" width="1118" height="428" rx="18" fill="url(#orc-grid)" />
+  <rect x="1" y="1" width="1118" height="428" rx="18" fill="url(#orc-glow-violet)" />
+  <rect x="1" y="1" width="1118" height="428" rx="18" fill="url(#orc-glow-emerald)" />
+
+  <!-- Header & Metric Pill -->
+  <text x="36" y="34" font-size="15.5" font-weight="800" fill="#f8fafc">CƠ CHẾ TRUYỀN GẬY HAI CHIỀU CỦA ORCHESTRATOR</text>
+  <text x="36" y="54" font-size="11.3" fill="#94a3b8">2 model cộng tác ngay trong 1 Agent duy nhất — KHÔNG phải bộ định tuyến tĩnh đoán 1 lần</text>
+
+  <rect x="752" y="18" width="336" height="36" rx="18" fill="url(#orc-metric-grad)" stroke="#34d399" stroke-width="1.4" />
+  <text x="920" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#6ee7b7">Nhanh hơn ~19%  •  Tiết kiệm ~24%+ Quota</text>
+
+  <!-- Outer single-conversation frame -->
+  <rect x="24" y="72" width="1072" height="314" rx="14" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="6,5" />
+  <rect x="44" y="62" width="248" height="20" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1" />
+  <text x="168" y="76" text-anchor="middle" font-size="10.2" font-weight="700" fill="#cbd5e1">1 CUỘC HỘI THOẠI ĐƠN (1 AGENT)</text>
+
+  <!-- Input Prompt -->
+  <rect x="40" y="138" width="128" height="106" rx="12" fill="#0f1e3a" stroke="#38bdf8" stroke-width="1.6" />
+  <text x="104" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7dd3fc">INPUT</text>
+  <text x="104" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">Prompt của bạn</text>
+  <text x="104" y="209" text-anchor="middle" font-size="10.4" fill="#94a3b8">Gửi bình thường,</text>
+  <text x="104" y="225" text-anchor="middle" font-size="10.4" fill="#94a3b8">không cần đổi model</text>
+
+  <!-- Arrow Input -> Phase 1 -->
+  <line x1="168" y1="191" x2="198" y2="191" stroke="#38bdf8" stroke-width="2" marker-end="url(#orc-arr-cyan)" />
+
+  <!-- Phase 1: Planner -->
+  <rect x="204" y="102" width="256" height="178" rx="13" fill="url(#orc-planner-bg)" stroke="#a78bfa" stroke-width="2" />
+  <rect x="218" y="114" width="110" height="20" rx="10" fill="#2e1b5b" stroke="#a78bfa" stroke-width="1" />
+  <text x="273" y="128" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ddd6fe">PHASE 1 • READ-ONLY</text>
+  <text x="218" y="154" font-size="13.5" font-weight="800" fill="#f8fafc">Planner (Não Lập kế hoạch)</text>
+  <text x="218" y="173" font-size="10.6" font-weight="600" fill="#c4b5fd">Gemini Neon / Carbon / Claude Opus 5.5</text>
+  <line x1="218" y1="184" x2="446" y2="184" stroke="#4c3d7a" stroke-width="1" />
+  <text x="218" y="204" font-size="11" fill="#e2e8f0">• Khám phá codebase (chỉ đọc)</text>
+  <text x="218" y="223" font-size="11" fill="#e2e8f0">• Giải tỏa mọi điểm mơ hồ</text>
+  <text x="218" y="242" font-size="11" fill="#e2e8f0">• Viết Plan chi tiết &amp; tiêu chí re-plan</text>
+  <text x="218" y="264" font-size="10" fill="#94a3b8">Mặc định App: Gemini Neon (Ent: Carbon High)</text>
+
+  <!-- Shortcut branch: Q&A -> Direct Reply -->
+  <path d="M 332 280 L 332 322" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#orc-arr-violet)" />
+  <rect x="216" y="326" width="232" height="40" rx="10" fill="#181733" stroke="#7c3aed" stroke-width="1.2" />
+  <text x="332" y="344" text-anchor="middle" font-size="10.4" font-weight="700" fill="#ddd6fe">Nhánh tắt: Nếu chỉ hỏi đáp / review</text>
+  <text x="332" y="359" text-anchor="middle" font-size="10.2" fill="#94a3b8">→ Trả lời trực tiếp (không cần Executor)</text>
+
+  <!-- Handoff Arrow Planner -> Executor -->
+  <line x1="460" y1="191" x2="520" y2="191" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#orc-arr-cyan)" />
+  <rect x="464" y="160" width="54" height="22" rx="11" fill="#0d2542" stroke="#38bdf8" stroke-width="1" />
+  <text x="491" y="175" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7dd3fc">Handoff</text>
+
+  <!-- Phase 2: Executor -->
+  <rect x="526" y="102" width="244" height="178" rx="13" fill="url(#orc-exec-bg)" stroke="#34d399" stroke-width="2" />
+  <rect x="540" y="114" width="114" height="20" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="597" y="128" text-anchor="middle" font-size="9.8" font-weight="800" fill="#a7f3d0">PHASE 2 • FAST EXEC</text>
+  <text x="540" y="154" font-size="13.5" font-weight="800" fill="#f8fafc">Executor (Não Thực thi)</text>
+  <text x="540" y="173" font-size="10.6" font-weight="600" fill="#6ee7b7">Helium / Hydrogen / Neon / Sonnet 5.5</text>
+  <line x1="540" y1="184" x2="756" y2="184" stroke="#1b5248" stroke-width="1" />
+  <text x="540" y="204" font-size="11" fill="#e2e8f0">• Tìm kiếm &amp; sửa file tốc độ cao</text>
+  <text x="540" y="223" font-size="11" fill="#e2e8f0">• Viết code theo đúng bản Plan</text>
+  <text x="540" y="242" font-size="11" fill="#e2e8f0">• Chạy build, test &amp; đối chiếu kết quả</text>
+  <text x="540" y="264" font-size="10" fill="#94a3b8">Khuyên dùng: Gemini Helium (tiết kiệm &gt;40%)</text>
+
+  <!-- Arrow Executor -> Decision Diamond -->
+  <line x1="770" y1="191" x2="786" y2="191" stroke="#34d399" stroke-width="2" marker-end="url(#orc-arr-emerald)" />
+
+  <!-- Decision Diamond: Friction? -->
+  <polygon points="854,133 918,191 854,249 790,191" fill="#182038" stroke="#fbbf24" stroke-width="1.8" />
+  <text x="854" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fef3c7">Lỗi lặp 2 lần</text>
+  <text x="854" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fde68a">/ phát sinh</text>
+  <text x="854" y="213" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fde68a">mới?</text>
+
+  <!-- YES: Return Arrow back to Planner (cleanly above shortcut box at y=326) -->
+  <path d="M 854 249 L 854 304 L 418 304 L 418 286" fill="none" stroke="#fbbf24" stroke-width="2.2" class="svg-flow-dash" stroke-dasharray="7,5" marker-end="url(#orc-arr-amber)" />
+  <rect x="830" y="264" width="48" height="20" rx="10" fill="#2d2007" stroke="#fbbf24" stroke-width="1" />
+  <text x="854" y="278" text-anchor="middle" font-size="10" font-weight="800" fill="#fcd34d">CÓ</text>
+
+  <rect x="518" y="290" width="248" height="28" rx="14" fill="#2a1d06" stroke="#fbbf24" stroke-width="1.3" />
+  <text x="642" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#fde68a">↩ Trả quyền về Planner sửa Plan</text>
+
+  <!-- NO: Arrow Diamond -> Phase 3 Delivery -->
+  <line x1="918" y1="191" x2="968" y2="191" stroke="#34d399" stroke-width="2" marker-end="url(#orc-arr-emerald)" />
+  <rect x="921" y="164" width="48" height="19" rx="9.5" fill="#064e3b" stroke="#34d399" stroke-width="0.9" />
+  <text x="945" y="177" text-anchor="middle" font-size="9" font-weight="800" fill="#a7f3d0">KHÔNG</text>
+
+  <!-- Phase 3: Review & Delivery -->
+  <rect x="974" y="120" width="110" height="142" rx="12" fill="#0d2238" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="1029" y="146" text-anchor="middle" font-size="9.8" font-weight="800" fill="#93c5fd">PHASE 3</text>
+  <text x="1029" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">Nghiệm thu</text>
+  <text x="1029" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">&amp; Bàn giao</text>
+  <line x1="988" y1="196" x2="1070" y2="196" stroke="#1e3a5f" stroke-width="1" />
+  <text x="1029" y="216" text-anchor="middle" font-size="10.2" fill="#cbd5e1">Planner rà soát</text>
+  <text x="1029" y="232" text-anchor="middle" font-size="10.2" fill="#cbd5e1">đối chiếu Plan</text>
+  <text x="1029" y="248" text-anchor="middle" font-size="10.2" fill="#6ee7b7">→ Hoàn tất ✓</text>
+
+  <!-- Footer Note -->
+  <text x="560" y="408" text-anchor="middle" font-size="10.6" fill="#94a3b8">Cấu hình tại <tspan fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace">Settings &gt; Models &gt; Orchestrator Settings</tspan> (App) hoặc <tspan fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace">/model</tspan> (CLI)  •  Enterprise cố định: Carbon High + Hydrogen High</text>
+</svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: SLASH COMMANDS SYSTEM ==================== -->
+    <section id="commands">
+      <div class="section-header">
+        <h2><span class="sec-num">5</span> Toàn bộ hệ thống Slash Commands (<code>/</code>)</h2>
+        <p class="section-sub">Gõ <code>/</code> đầu câu để mở menu; có thể ghép nhiều lệnh liên tiếp (VD: <code>/plan /grill-me</code>)</p>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="chip-group" id="cmdFilters" role="tablist" aria-label="Lọc Slash Commands theo nhóm">
+          <button type="button" class="chip-btn active" data-cmd-filter="all">Tất cả (13)</button>
+          <button type="button" class="chip-btn" data-cmd-filter="prep">Chuẩn bị</button>
+          <button type="button" class="chip-btn" data-cmd-filter="auto">Tự chủ</button>
+          <button type="button" class="chip-btn" data-cmd-filter="multi">Đa Agent</button>
+          <button type="button" class="chip-btn" data-cmd-filter="util">Tiện ích</button>
+        </div>
+        <span style="font-size:0.78rem; color:var(--text-subtle);">Bấm <strong>Copy</strong> ở mỗi khung lệnh để dùng ngay</span>
+      </div>
+
+      <div class="cmd-grid" id="cmdGrid">
+        <!-- Prep -->
+        <div class="cmd-card card-accent-amber" data-cmd-cat="prep">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/grill-me</span>
+              <span class="badge badge-emerald">Mọi gói</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
+              Agent đọc codebase trước (không hỏi điều code đã trả lời), rồi phỏng vấn bạn <strong>từng câu một</strong> kèm đáp án <code>(Recommended)</code> đến khi thống nhất hoàn toàn.
+            </p>
+            <div class="cmd-meta">App • CLI • IDE extensions (dùng phím ↑/↓ hoặc gõ Write-in trên CLI)</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/grill-me</span> Thêm giới hạn tần suất (rate limiting) theo gói người dùng cho API bookmarks</span>
+            <button type="button" class="btn-copy" data-copy="/grill-me Thêm giới hạn tần suất (rate limiting) theo gói người dùng cho API bookmarks">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card card-accent-amber" data-cmd-cat="prep">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/plan &amp; /plan /grill-me</span>
+              <span class="badge badge-emerald">Mọi gói</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
+              Khảo sát không sửa file, xuất <strong>Implementation Plan</strong> cho bạn góp ý từng dòng và bấm <strong>Proceed</strong> mới code. Ghép <code>/plan /grill-me</code> để phỏng vấn xong ra thẳng bản kế hoạch chờ duyệt.
+            </p>
+            <div class="cmd-meta">App • CLI • Mọi IDE extensions (luôn chờ duyệt kể cả khi bật auto-proceed)</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/plan /grill-me</span> Refactor middleware xác thực sang hỗ trợ OIDC với JWKS caching</span>
+            <button type="button" class="btn-copy" data-copy="/plan /grill-me Refactor middleware xác thực sang hỗ trợ OIDC với JWKS caching">Copy</button>
+          </div>
+        </div>
+
+        <!-- Auto -->
+        <div class="cmd-card card-accent-emerald" data-cmd-cat="auto" style="grid-column: 1 / -1;">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/goal — Chạy tự chủ đến khi có bằng chứng hoàn thành</span>
+              <span class="badge badge-emerald">Mọi gói • 1 Agent chính</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px;">
+              Gắn một <strong>chốt chặn dừng (goal stop hook)</strong>: mỗi khi Agent định kết thúc lượt trước lúc xong thật, hệ thống chặn lại và buộc nó tự đối chiếu mọi yêu cầu với <strong>bằng chứng cụ thể</strong> (kết quả test, log build không lỗi, nội dung file). Không giới hạn vòng lặp; vẫn chờ subagent/task nền chạy xong bình thường.
+            </p>
+            <div class="grid-3" style="gap:8px; margin-top:6px;">
+              <div style="background:var(--surface-solid); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.8rem; color:var(--text-muted);">
+                <strong style="color:var(--emerald); display:block; margin-bottom:2px;">1. Tiêu chí đo được</strong>
+                Ghi rõ bằng chứng như <em>"toàn bộ test <code>packages/api</code> pass và <code>npm run build</code> không lỗi"</em>.
+              </div>
+              <div style="background:var(--surface-solid); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.8rem; color:var(--text-muted);">
+                <strong style="color:var(--cyan); display:block; margin-bottom:2px;">2. Giới hạn phạm vi</strong>
+                Liệt kê rõ thư mục/service cần làm để Agent không dừng non hoặc lan rộng vô hạn.
+              </div>
+              <div style="background:var(--surface-solid); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.8rem; color:var(--text-muted);">
+                <strong style="color:var(--amber); display:block; margin-bottom:2px;">3. Cách hủy giữa chừng</strong>
+                Nhắn <code>Stop the current goal</code> hoặc mở một <code>/goal</code> mới để hủy mục tiêu cũ.
+              </div>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/goal</span> Chuyển toàn bộ module auth từ session cookie sang OAuth2, đảm bảo 100% unit test và integration test đều pass</span>
+            <button type="button" class="btn-copy" data-copy="/goal Chuyển toàn bộ module auth từ session cookie sang OAuth2, đảm bảo 100% unit test và integration test đều pass">Copy</button>
+          </div>
+        </div>
+
+        <!-- Multi-Agent -->
+        <div class="cmd-card card-accent-rose" data-cmd-cat="multi">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/boost</span>
+              <span class="badge badge-violet">Gói trả phí</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Pipeline suy luận sâu nhiều vòng cho <strong>bài hẹp nhưng cực khó</strong> (race condition, deadlock, thuật toán): Worker sau tìm cách bẻ gãy và vá lời giải trước, rồi Orchestrator kiểm chứng độc lập.
+            </p>
+            <div class="cmd-meta">App • CLI • IDE extensions</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/boost</span> Tái hiện và sửa lỗi deadlock trong connection pool khi tải cao kèm stress test</span>
+            <button type="button" class="btn-copy" data-copy="/boost Tái hiện và sửa lỗi deadlock trong connection pool khi tải cao kèm stress test">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card card-accent-blue" data-cmd-cat="multi">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/swarm</span>
+              <span class="badge badge-emerald">Mọi gói (Preview)</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Tách <strong>bài rộng độc lập</strong> cho các worker có tên riêng (<code>@api</code>, <code>@tests</code>...) chạy song song trên bảng tin chung kèm <code>@verifier</code> kiểm định diff &amp; test. Xem trực tiếp bằng <code>/swarm board</code> (<code>Alt+S</code>).
+            </p>
+            <div class="cmd-meta">App • CLI • Web (worker đang chờ ngủ tốn 0 token)</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/swarm</span> Viết test cho src/utils/date.ts và currency.ts, chạy verifier bằng model khác để kiểm định chéo</span>
+            <button type="button" class="btn-copy" data-copy="/swarm Viết test cho src/utils/date.ts và currency.ts, chạy verifier bằng model khác để kiểm định chéo">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card card-accent-violet" data-cmd-cat="multi">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/teamwork</span>
+              <span class="badge badge-violet">Gói trả phí</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Đội ngũ phân tầng cho <strong>dự án lớn nhiều giờ/ngày</strong>: phỏng vấn chốt đề bài &amp; integrity mode (<code>dev</code>/<code>demo</code>/<code>benchmark</code>) → làm tự động theo Milestone với 4 chốt kiểm toán trong <code>~/teamwork_projects/...</code>.
+            </p>
+            <div class="cmd-meta">App • CLI • IDE extensions</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/teamwork</span> Migrate dịch vụ REST API từ Express sang Fastify kèm đầy đủ TypeScript và benchmark</span>
+            <button type="button" class="btn-copy" data-copy="/teamwork Migrate dịch vụ REST API từ Express sang Fastify kèm đầy đủ TypeScript và benchmark">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card card-accent-cyan" data-cmd-cat="multi">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/run-workflow</span>
+              <span class="badge badge-emerald">Mọi gói</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Viết và chạy script Python điều phối hàng loạt Agent theo luồng song song/tuần tự (fan-out, pipeline, tổng hợp) cho các quy trình lặp lại có cấu trúc rõ ràng.
+            </p>
+            <div class="cmd-meta">App • CLI</div>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/run-workflow</span> Quét song song từng package trong packages/ để kiểm tra lỗi type và tổng hợp báo cáo</span>
+            <button type="button" class="btn-copy" data-copy="/run-workflow Quét song song từng package trong packages/ để kiểm tra lỗi type và tổng hợp báo cáo">Copy</button>
+          </div>
+        </div>
+
+        <!-- Utilities -->
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/browser</span>
+              <span class="badge badge-cyan">Kiểm tra UI</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Giao Browser Subagent mở trình duyệt tích hợp hoặc Chrome để click/điền form, kiểm tra giao diện web (<code>localhost</code> hoặc web live) và chụp ảnh màn hình.</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/browser</span> Mở http://localhost:3000/dashboard, kiểm tra biểu đồ và chụp ảnh màn hình</span>
+            <button type="button" class="btn-copy" data-copy="/browser Mở http://localhost:3000/dashboard, kiểm tra biểu đồ và chụp ảnh màn hình">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/btw</span>
+              <span class="badge badge-neutral">Hỏi ngang</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Hỏi một câu phụ ở nhánh chỉ đọc ngay khi Agent đang chạy dở — không làm ngắt mạch xử lý và không làm phình lịch sử chat chính.</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/btw</span> File nào định nghĩa interface UserSession vậy?</span>
+            <button type="button" class="btn-copy" data-copy="/btw File nào định nghĩa interface UserSession vậy?">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/compact</span>
+              <span class="badge badge-neutral">Gọn ngữ cảnh</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Tóm tắt cuộc hội thoại đã dài thành một checkpoint để giải phóng bộ nhớ ngữ cảnh (context window) mà vẫn giữ các kết luận quan trọng.</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/compact</span> Giữ lại các phát hiện về schema API, giờ chuyển sang viết integration test</span>
+            <button type="button" class="btn-copy" data-copy="/compact Giữ lại các phát hiện về schema API, giờ chuyển sang viết integration test">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/learn</span>
+              <span class="badge badge-violet">Ghi nhớ thói quen</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Biến những lần bạn chỉnh sửa/góp ý trong phiên thành <strong>Rule</strong> hoặc <strong>Skill</strong> lâu dài (qua bản đề xuất chờ bạn duyệt) để lần sau không lặp lại lỗi cũ.</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/learn</span> Ghi nhớ quy tắc đặt tên API và chuẩn viết test của repo này</span>
+            <button type="button" class="btn-copy" data-copy="/learn Ghi nhớ quy tắc đặt tên API và chuẩn viết test của repo này">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/schedule</span>
+              <span class="badge badge-amber">Hẹn giờ trong chat</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Đánh thức Agent sau một khoảng thời gian hoặc theo lịch cron ngay trong cùng phiên hội thoại (rất hợp ghép cùng <code>/goal</code> để kiểm tra tiến độ).</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/schedule</span> "0 9 * * 1-5" Chạy git fetch, dọn branch cũ và tóm tắt các PR đang chờ review</span>
+            <button type="button" class="btn-copy" data-copy='/schedule "0 9 * * 1-5" Chạy git fetch, dọn branch cũ và tóm tắt các PR đang chờ review'>Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-card" data-cmd-cat="util">
+          <div>
+            <div class="cmd-card-head">
+              <span class="cmd-name">/automation</span>
+              <span class="badge badge-amber">Chạy ngầm định kỳ</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Tạo tác vụ tự động chạy nền định kỳ độc lập với phiên chat hiện tại, quản lý trực quan tại tab <strong>Automations</strong> (App &amp; Web).</p>
+          </div>
+          <div class="prompt-box">
+            <span class="prompt-text"><span class="prompt-cmd">/automation</span> Mỗi sáng thứ Hai tổng hợp thay đổi bảo mật và gửi báo cáo ngắn</span>
+            <button type="button" class="btn-copy" data-copy="/automation Mỗi sáng thứ Hai tổng hợp thay đổi bảo mật và gửi báo cáo ngắn">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:0.79rem; color:var(--text-subtle); margin-top:10px;">
+        <strong>Lệnh quản trị nhanh trên CLI &amp; App khác:</strong> <code>/diff</code> (xem thay đổi), <code>/context</code> (xem mức đầy bộ nhớ), <code>/resume</code> (mở lại phiên cũ), <code>/agents</code> (theo dõi subagent/swarm), <code>/usage</code> (kiểm tra quota), <code>/credits</code> (số dư AI credit), <code>/voice</code> (đọc lệnh bằng giọng nói), <code>/generative_ui</code> (vẽ widget tương tác trong App).
+      </p>
+    </section>
+
+    <!-- ==================== SECTION 6: MULTI-AGENT COMPARISON ==================== -->
+    <section id="multi-agent">
+      <div class="section-header">
+        <h2><span class="sec-num">6</span> So sánh chuyên sâu 5 chế độ thực thi</h2>
+        <p class="section-sub"><code>Orchestrator</code> vs <code>/goal</code> vs <code>/boost</code> vs <code>/swarm</code> vs <code>/teamwork</code></p>
+      </div>
+
+      <div class="split-showcase">
+        <div class="visual-banner" style="margin-bottom:0;">
+          <img src="assets/multi-agent-constellation.webp" alt="Minh họa mạng lưới chòm sao Đa Agent với bảng điều phối trung tâm, 4 worker song song và nút khiên verifier" width="1280" height="720" />
+        </div>
+        <div style="display:grid; gap:9px;">
+          <div class="card card-accent-rose" style="padding:11px 14px;">
+            <div class="card-title" style="margin-bottom:3px;"><span>🔬 <code>/boost</code> — Đào SÂU</span><span class="badge badge-violet">Trả phí</span></div>
+            <p><strong>Bài HẸP nhưng CỰC KHÓ:</strong> bug ngầm, deadlock, race condition, thuật toán. Chạy nối tiếp: <em>Giải → Phản biện/Phá lỗi → Vá &amp; Test lại → Nghiệm thu</em>.</p>
+          </div>
+          <div class="card card-accent-blue" style="padding:11px 14px;">
+            <div class="card-title" style="margin-bottom:3px;"><span>🐝 <code>/swarm</code> — Mở RỘNG</span><span class="badge badge-emerald">Mọi gói</span></div>
+            <p><strong>Bài RỘNG, tách việc độc lập:</strong> chia cho các worker có tên riêng làm <strong>song song</strong> trên Board chung (Board / Members / Graph), kèm <code>@verifier</code> kiểm định chéo.</p>
+          </div>
+          <div class="card card-accent-violet" style="padding:11px 14px;">
+            <div class="card-title" style="margin-bottom:3px;"><span>🏛️ <code>/teamwork</code> — Dự án DÀI</span><span class="badge badge-violet">Trả phí</span></div>
+            <p><strong>Nhiều giờ đến nhiều ngày:</strong> phỏng vấn chốt phạm vi → chạy tự động theo Milestone trong thư mục riêng với <strong>4 chốt kiểm toán đối kháng</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-frame" aria-label="Sơ đồ kiến trúc bên trong 3 chế độ Đa Agent: /boost, /swarm và /teamwork">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="ma-title ma-desc" font-family="'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="ma-title">Kiến trúc 3 chế độ Đa Agent: /boost vs /swarm vs /teamwork</title>
+  <desc id="ma-desc">Sơ đồ kiến trúc 3 cột so sánh chi tiết cách vận hành bên trong của /boost (đào sâu nối tiếp), /swarm (mở rộng song song trên bảng tin chung) và /teamwork (dự án dài theo milestone với 4 chốt kiểm toán).</desc>
+  <defs>
+    <pattern id="ma-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.55" />
+    </pattern>
+    <linearGradient id="ma-lane-boost" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221221" />
+      <stop offset="100%" stop-color="#0f1526" />
+    </linearGradient>
+    <linearGradient id="ma-lane-swarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1e3a" />
+      <stop offset="100%" stop-color="#0f1526" />
+    </linearGradient>
+    <linearGradient id="ma-lane-team" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1436" />
+      <stop offset="100%" stop-color="#0f1526" />
+    </linearGradient>
+    <marker id="ma-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+    </marker>
+    <marker id="ma-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+    </marker>
+    <marker id="ma-arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="ma-arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="ma-arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+    <marker id="ma-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1118" height="598" rx="18" fill="#0a1224" stroke="#1e2d4a" stroke-width="1.5" />
+  <rect x="1" y="1" width="1118" height="598" rx="18" fill="url(#ma-grid)" />
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc">KIẾN TRÚC BÊN TRONG CỦA 3 CHẾ ĐỘ ĐA AGENT</text>
+  <text x="560" y="54" text-anchor="middle" font-size="11.4" fill="#94a3b8">Phân biệt theo hình dạng bài toán: Đào SÂU (/boost)  •  Mở RỘNG (/swarm)  •  Dự án DÀI (/teamwork)</text>
+
+  <!-- ==================== LANE 1: /boost ==================== -->
+  <rect x="24" y="72" width="340" height="482" rx="15" fill="url(#ma-lane-boost)" stroke="#fb7185" stroke-width="1.6" />
+  <rect x="24" y="72" width="340" height="54" rx="15" fill="#35111f" fill-opacity="0.7" />
+  <line x1="24" y1="126" x2="364" y2="126" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1" />
+  <text x="44" y="97" font-size="15" font-weight="800" fill="#fda4af" font-family="'JetBrains Mono', Consolas, monospace">/boost</text>
+  <text x="114" y="97" font-size="13" font-weight="800" fill="#f8fafc">— Đào SÂU</text>
+  <rect x="268" y="83" width="78" height="20" rx="10" fill="#4c1629" stroke="#fb7185" stroke-width="0.9" />
+  <text x="307" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fecdd3">TRẢ PHÍ</text>
+  <text x="44" y="116" font-size="10.8" fill="#e2e8f0">Pipeline phản biện nối tiếp • Bài hẹp nhưng cực khó</text>
+
+  <!-- Boost Node 1: Orchestrator -->
+  <rect x="52" y="144" width="284" height="54" rx="10" fill="#1b182e" stroke="#fb7185" stroke-width="1.4" />
+  <text x="194" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">1. Primary Orchestrator</text>
+  <text x="194" y="185" text-anchor="middle" font-size="10.4" fill="#cbd5e1">Phân loại: <tspan fill="#fda4af" font-weight="700">DeepCoder</tspan> / <tspan fill="#fda4af" font-weight="700">DeepInvestigator</tspan></text>
+
+  <line x1="194" y1="198" x2="194" y2="222" stroke="#fb7185" stroke-width="1.8" marker-end="url(#ma-arr-rose)" />
+
+  <!-- Boost Node 2: Worker 1 -->
+  <rect x="52" y="226" width="284" height="58" rx="10" fill="#141b30" stroke="#f43f5e" stroke-width="1.3" />
+  <text x="194" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">2. Worker 1 (Khởi tạo)</text>
+  <text x="194" y="266" text-anchor="middle" font-size="10.4" fill="#cbd5e1">Khảo sát / Implement ứng viên đầu tiên</text>
+  <text x="194" y="279" text-anchor="middle" font-size="9.6" fill="#94a3b8">&amp; chạy bộ test cơ bản (context cô lập)</text>
+
+  <line x1="194" y1="284" x2="194" y2="308" stroke="#fb7185" stroke-width="1.8" marker-end="url(#ma-arr-rose)" />
+
+  <!-- Boost Node 3: Improvement Worker -->
+  <rect x="52" y="312" width="284" height="66" rx="10" fill="#2b1220" stroke="#fb7185" stroke-width="1.8" />
+  <text x="194" y="334" text-anchor="middle" font-size="12" font-weight="800" fill="#fecdd3">3. Improvement Worker</text>
+  <text x="194" y="352" text-anchor="middle" font-size="10.6" font-weight="600" fill="#f8fafc">Challenge → Break → Fix → Re-test</text>
+  <text x="194" y="368" text-anchor="middle" font-size="9.8" fill="#cbd5e1">Tự bẻ gãy lỗ hổng, vá triệt để cạnh biên</text>
+
+  <!-- Loop arrow on right side of Improvement Worker -->
+  <path d="M 336 336 C 358 336, 358 362, 336 362" fill="none" stroke="#fbbf24" stroke-width="1.5" class="svg-flow-dash" stroke-dasharray="4,3" marker-end="url(#ma-arr-amber)" />
+  <text x="348" y="328" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fcd34d">lặp</text>
+
+  <line x1="194" y1="378" x2="194" y2="402" stroke="#34d399" stroke-width="1.8" marker-end="url(#ma-arr-emerald)" />
+
+  <!-- Boost Node 4: Spot-check -->
+  <rect x="52" y="406" width="284" height="54" rx="10" fill="#0d2624" stroke="#34d399" stroke-width="1.4" />
+  <text x="194" y="428" text-anchor="middle" font-size="11.8" font-weight="800" fill="#a7f3d0">4. Independent Spot-Check</text>
+  <text x="194" y="446" text-anchor="middle" font-size="10.3" fill="#cbd5e1">Orchestrator kiểm tra độc lập diff &amp; test</text>
+
+  <line x1="194" y1="460" x2="194" y2="482" stroke="#34d399" stroke-width="1.8" marker-end="url(#ma-arr-emerald)" />
+
+  <!-- Boost Node 5: Delivery -->
+  <rect x="86" y="486" width="216" height="44" rx="22" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+  <text x="194" y="512" text-anchor="middle" font-size="12" font-weight="800" fill="#ecfdf5">5. Bàn giao lời giải ✓</text>
+
+  <!-- ==================== LANE 2: /swarm ==================== -->
+  <rect x="390" y="72" width="340" height="482" rx="15" fill="url(#ma-lane-swarm)" stroke="#60a5fa" stroke-width="1.6" />
+  <rect x="390" y="72" width="340" height="54" rx="15" fill="#102546" fill-opacity="0.75" />
+  <line x1="390" y1="126" x2="730" y2="126" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1" />
+  <text x="410" y="97" font-size="15" font-weight="800" fill="#93c5fd" font-family="'JetBrains Mono', Consolas, monospace">/swarm</text>
+  <text x="480" y="97" font-size="13" font-weight="800" fill="#f8fafc">— Mở RỘNG</text>
+  <rect x="634" y="83" width="78" height="20" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="0.9" />
+  <text x="673" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a7f3d0">MỌI GÓI</text>
+  <text x="410" y="116" font-size="10.8" fill="#e2e8f0">Chạy song song trên Board • Việc rộng độc lập</text>
+
+  <!-- Swarm Node 1: Coordinator -->
+  <rect x="444" y="144" width="232" height="52" rx="10" fill="#132544" stroke="#60a5fa" stroke-width="1.6" />
+  <text x="560" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">Coordinator (Phiên chính)</text>
+  <text x="560" y="184" text-anchor="middle" font-size="10.2" fill="#93c5fd">Chia slice, đăng brief, tổng hợp báo cáo</text>
+
+  <!-- Bi-dir Coordinator <-> Board -->
+  <line x1="560" y1="196" x2="560" y2="230" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#ma-arr-cyan)" marker-end="url(#ma-arr-cyan)" />
+
+  <!-- Swarm Center: Shared Live Message Board -->
+  <rect x="418" y="234" width="284" height="60" rx="12" fill="#0b2c44" stroke="#38bdf8" stroke-width="2" />
+  <text x="560" y="258" text-anchor="middle" font-size="12.2" font-weight="800" fill="#7dd3fc">Shared Live Message Board</text>
+  <text x="560" y="278" text-anchor="middle" font-size="10.1" fill="#e2e8f0">Giao tiếp công khai <tspan font-family="'JetBrains Mono', Consolas, monospace" fill="#38bdf8">@mention</tspan> • Replay Graph</text>
+
+  <!-- Arrows Board <-> Parallel Workers -->
+  <line x1="464" y1="294" x2="464" y2="334" stroke="#60a5fa" stroke-width="1.6" class="svg-flow-dash" stroke-dasharray="5,3" marker-start="url(#ma-arr-blue)" marker-end="url(#ma-arr-blue)" />
+  <line x1="560" y1="294" x2="560" y2="334" stroke="#60a5fa" stroke-width="1.6" class="svg-flow-dash" stroke-dasharray="5,3" marker-start="url(#ma-arr-blue)" marker-end="url(#ma-arr-blue)" />
+  <line x1="656" y1="294" x2="656" y2="334" stroke="#60a5fa" stroke-width="1.6" class="svg-flow-dash" stroke-dasharray="5,3" marker-start="url(#ma-arr-blue)" marker-end="url(#ma-arr-blue)" />
+
+  <!-- Parallel Named Workers -->
+  <rect x="412" y="338" width="90" height="72" rx="9" fill="#10203a" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="457" y="361" text-anchor="middle" font-size="11.2" font-weight="800" fill="#93c5fd" font-family="'JetBrains Mono', Consolas, monospace">@api</text>
+  <text x="457" y="379" text-anchor="middle" font-size="9.6" fill="#cbd5e1">Code slice 1</text>
+  <text x="457" y="396" text-anchor="middle" font-size="9" fill="#6ee7b7">ngủ = 0 token</text>
+
+  <rect x="515" y="338" width="90" height="72" rx="9" fill="#10203a" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="560" y="361" text-anchor="middle" font-size="11.2" font-weight="800" fill="#93c5fd" font-family="'JetBrains Mono', Consolas, monospace">@tests</text>
+  <text x="560" y="379" text-anchor="middle" font-size="9.6" fill="#cbd5e1">Viết test</text>
+  <text x="560" y="396" text-anchor="middle" font-size="9" fill="#6ee7b7">ngủ = 0 token</text>
+
+  <rect x="618" y="338" width="90" height="72" rx="9" fill="#10203a" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="663" y="361" text-anchor="middle" font-size="11.2" font-weight="800" fill="#93c5fd" font-family="'JetBrains Mono', Consolas, monospace">@docs</text>
+  <text x="663" y="379" text-anchor="middle" font-size="9.6" fill="#cbd5e1">Tài liệu / UI</text>
+  <text x="663" y="396" text-anchor="middle" font-size="9" fill="#6ee7b7">ngủ = 0 token</text>
+
+  <!-- Vertical lines down to Verifier & Monitor -->
+  <line x1="488" y1="410" x2="488" y2="440" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ma-arr-emerald)" />
+  <line x1="636" y1="410" x2="636" y2="440" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ma-arr-amber)" />
+
+  <!-- Verifier & Monitor -->
+  <rect x="412" y="444" width="150" height="60" rx="10" fill="#0b2824" stroke="#34d399" stroke-width="1.6" />
+  <text x="487" y="467" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6ee7b7" font-family="'JetBrains Mono', Consolas, monospace">@verifier</text>
+  <text x="487" y="485" text-anchor="middle" font-size="9.8" fill="#e2e8f0">Đọc Diff &amp; chạy Tests</text>
+  <text x="487" y="497" text-anchor="middle" font-size="9" fill="#94a3b8">(có thể gán model khác)</text>
+
+  <rect x="572" y="444" width="136" height="60" rx="10" fill="#291e07" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="640" y="467" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fcd34d" font-family="'JetBrains Mono', Consolas, monospace">@monitor</text>
+  <text x="640" y="485" text-anchor="middle" font-size="9.8" fill="#e2e8f0">Canh kẹt cả đội</text>
+  <text x="640" y="497" text-anchor="middle" font-size="9" fill="#94a3b8">(im lặng khi ổn)</text>
+
+  <!-- Tip pill inside Swarm -->
+  <rect x="412" y="514" width="296" height="26" rx="13" fill="#0a1628" stroke="#1e3a5f" stroke-width="1" />
+  <text x="560" y="531" text-anchor="middle" font-size="9.6" fill="#93c5fd">Mẹo: Workers chạy Helium • @verifier chạy Opus 5.5</text>
+
+  <!-- ==================== LANE 3: /teamwork ==================== -->
+  <rect x="756" y="72" width="340" height="482" rx="15" fill="url(#ma-lane-team)" stroke="#a78bfa" stroke-width="1.6" />
+  <rect x="756" y="72" width="340" height="54" rx="15" fill="#231642" fill-opacity="0.75" />
+  <line x1="756" y1="126" x2="1096" y2="126" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1" />
+  <text x="774" y="97" font-size="14.5" font-weight="800" fill="#c4b5fd" font-family="'JetBrains Mono', Consolas, monospace">/teamwork</text>
+  <text x="866" y="97" font-size="13" font-weight="800" fill="#f8fafc">— Dự án DÀI</text>
+  <rect x="1002" y="83" width="78" height="20" rx="10" fill="#2e1b5b" stroke="#a78bfa" stroke-width="0.9" />
+  <text x="1041" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ddd6fe">TRẢ PHÍ</text>
+  <text x="774" y="116" font-size="10.8" fill="#e2e8f0">Phân tầng theo Milestone • Nhiều giờ / ngày</text>
+
+  <!-- Teamwork Phase 1 -->
+  <rect x="782" y="144" width="288" height="62" rx="10" fill="#1d1839" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="926" y="165" text-anchor="middle" font-size="11.6" font-weight="800" fill="#f8fafc">Phase 1: Scoping Interview</text>
+  <text x="926" y="182" text-anchor="middle" font-size="10" fill="#cbd5e1">Chốt đề bài + tiêu chí nghiệm thu</text>
+  <text x="926" y="197" text-anchor="middle" font-size="9.6" fill="#c4b5fd">Integrity Mode: dev / demo / benchmark</text>
+
+  <line x1="926" y1="206" x2="926" y2="228" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#ma-arr-violet)" />
+
+  <!-- Teamwork Phase 2 -->
+  <rect x="782" y="232" width="288" height="58" rx="10" fill="#221744" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="926" y="253" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ddd6fe">Phase 2: Sentinel &amp; Project Orchestrator</text>
+  <text x="926" y="271" text-anchor="middle" font-size="9.8" fill="#cbd5e1">Bàn giao sạch ngữ cảnh giữa các milestone</text>
+  <text x="926" y="284" text-anchor="middle" font-size="9" fill="#94a3b8">Thư mục riêng: ~/teamwork_projects/{NAME}</text>
+
+  <line x1="926" y1="290" x2="926" y2="312" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#ma-arr-violet)" />
+
+  <!-- Milestones box -->
+  <rect x="782" y="316" width="288" height="72" rx="10" fill="#131b33" stroke="#60a5fa" stroke-width="1.3" stroke-dasharray="4,3" />
+  <text x="926" y="335" text-anchor="middle" font-size="10.4" font-weight="800" fill="#93c5fd">MILESTONES (LÀM TỰ ĐỘNG)</text>
+  <rect x="796" y="344" width="120" height="34" rx="7" fill="#152340" stroke="#38bdf8" stroke-width="1.1" />
+  <text x="856" y="360" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e2e8f0">Explorers</text>
+  <text x="856" y="372" text-anchor="middle" font-size="8.6" fill="#94a3b8">Chỉ đọc, nghiên cứu</text>
+  <rect x="928" y="344" width="128" height="34" rx="7" fill="#12273a" stroke="#34d399" stroke-width="1.1" />
+  <text x="992" y="360" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e2e8f0">Workers</text>
+  <text x="992" y="372" text-anchor="middle" font-size="8.6" fill="#6ee7b7">Sở hữu file độc quyền</text>
+
+  <line x1="926" y1="388" x2="926" y2="412" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#ma-arr-amber)" />
+
+  <!-- 4 Adversarial Gates -->
+  <rect x="782" y="416" width="288" height="122" rx="11" fill="#1c152d" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="926" y="436" text-anchor="middle" font-size="10.6" font-weight="800" fill="#fde68a">4 CHỐT KIỂM TOÁN ĐỐI KHÁNG</text>
+
+  <!-- Gate 1 -> Gate 2 -->
+  <rect x="798" y="446" width="114" height="34" rx="7" fill="#22193a" stroke="#a78bfa" stroke-width="1.1" />
+  <text x="855" y="462" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ddd6fe">1. Critic</text>
+  <text x="855" y="474" text-anchor="middle" font-size="8.5" fill="#94a3b8">Review logic &amp; code</text>
+  <line x1="912" y1="463" x2="936" y2="463" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#ma-arr-amber)" />
+  <rect x="940" y="446" width="114" height="34" rx="7" fill="#301522" stroke="#fb7185" stroke-width="1.1" />
+  <text x="997" y="462" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fecdd3">2. Challenger</text>
+  <text x="997" y="474" text-anchor="middle" font-size="8.5" fill="#94a3b8">Stress-test phá lỗi</text>
+
+  <!-- Gate 2 -> Gate 3 (down) -->
+  <path d="M 997 480 L 997 488 L 855 488 L 855 493" fill="none" stroke="#fbbf24" stroke-width="1.3" marker-end="url(#ma-arr-amber)" />
+
+  <!-- Gate 3 -> Gate 4 -->
+  <rect x="798" y="495" width="114" height="34" rx="7" fill="#2a200a" stroke="#fbbf24" stroke-width="1.1" />
+  <text x="855" y="511" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde68a">3. Auditor</text>
+  <text x="855" y="523" text-anchor="middle" font-size="8.5" fill="#94a3b8">Soát bằng chứng thật</text>
+  <line x1="912" y1="512" x2="936" y2="512" stroke="#34d399" stroke-width="1.5" marker-end="url(#ma-arr-emerald)" />
+  <rect x="940" y="495" width="114" height="34" rx="7" fill="#092c25" stroke="#34d399" stroke-width="1.3" />
+  <text x="997" y="511" text-anchor="middle" font-size="10.2" font-weight="700" fill="#a7f3d0">4. Success Aud.</text>
+  <text x="997" y="523" text-anchor="middle" font-size="8.5" fill="#6ee7b7">Chốt E2E cuối cùng</text>
+
+  <!-- Bottom note -->
+  <text x="560" y="578" text-anchor="middle" font-size="10.6" fill="#94a3b8">Lưu ý Quota: Đa Agent chạy nhiều phiên độc lập nên tiêu thụ quota nhanh hơn đáng kể so với <tspan fill="#34d399" font-weight="700">Orchestrator</tspan> (1 Agent).</text>
+</svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Orchestrator <span style="font-weight:400">(Model)</span></th>
+              <th><code>/goal</code></th>
+              <th><code>/boost</code></th>
+              <th><code>/swarm</code></th>
+              <th><code>/teamwork</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Số Agent</strong></td>
+              <td><strong>1 Agent</strong> (luân phiên 2 model)</td>
+              <td><strong>1 Agent chính</strong> (có thể gọi subagent phụ)</td>
+              <td><strong>Nhiều Agent</strong> (pipeline nối tiếp)</td>
+              <td><strong>Nhiều Agent</strong> (song song + verifier + monitor)</td>
+              <td><strong>Đội ngũ phân tầng</strong> (Sentinel + Orchestrator + nhóm)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Cơ chế phối hợp</strong></td>
+              <td>Planner ↔ Executor tự truyền gậy trong 1 lượt</td>
+              <td>Stop-hook chặn dừng sớm khi chưa đủ bằng chứng</td>
+              <td>Worker sau phá lỗi &amp; vá lời giải của Worker trước</td>
+              <td>Trao đổi công khai bằng <code>@mention</code> trên bảng tin chung</td>
+              <td>Chia Milestone, bàn giao artifact sạch ngữ cảnh</td>
+            </tr>
+            <tr>
+              <td><strong>3. Cách khởi chạy</strong></td>
+              <td>Chọn ở menu Model, chat ngay</td>
+              <td><code>/goal &lt;mục tiêu&gt;</code>, chạy ngay</td>
+              <td><code>/boost &lt;bài khó&gt;</code>, chạy ngay</td>
+              <td><code>/swarm &lt;việc rộng&gt;</code>, chạy ngay</td>
+              <td><code>/teamwork &lt;dự án&gt;</code> → <strong>Phỏng vấn duyệt đề bài</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4. Workspace</strong></td>
+              <td>Workspace hiện tại</td>
+              <td>Workspace hiện tại</td>
+              <td>Workspace hiện tại (ngữ cảnh subagent cô lập)</td>
+              <td>Dùng chung, hoặc tự tách working copy khi sửa đè nhau</td>
+              <td>Thư mục riêng <code>~/teamwork_projects/{NAME}</code>, quyền file độc quyền</td>
+            </tr>
+            <tr>
+              <td><strong>5. Kiểm chứng</strong></td>
+              <td>Executor test + Planner rà soát</td>
+              <td>Đối chiếu từng deliverable với log/test thật</td>
+              <td>Nhiều vòng phản biện + Orchestrator spot-check</td>
+              <td><code>@verifier</code> đọc diff &amp; chạy test (gán được model khác)</td>
+              <td>4 chốt: <code>Critic → Challenger → Auditor → Success Auditor</code></td>
+            </tr>
+            <tr>
+              <td><strong>6. Thời lượng</strong></td>
+              <td>Giây → vài phút</td>
+              <td>Phút → nhiều giờ</td>
+              <td>Giây → vài giờ</td>
+              <td>Phút → vài giờ</td>
+              <td>Nhiều giờ → nhiều ngày</td>
+            </tr>
+            <tr>
+              <td><strong>7. Mức đốt Quota</strong></td>
+              <td><span class="badge badge-emerald">Thấp – Vừa</span></td>
+              <td><span class="badge badge-amber">Vừa – Cao</span></td>
+              <td><span class="badge badge-amber">Cao</span></td>
+              <td><span class="badge badge-rose">Rất cao</span></td>
+              <td><span class="badge badge-rose">Rất cao</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. Gói hỗ trợ</strong></td>
+              <td>Pro† / Ultra / Ent‡</td>
+              <td>Mọi gói</td>
+              <td>Gói trả phí</td>
+              <td>Mọi gói</td>
+              <td>Gói trả phí</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ Mẹo quản trị Quota &amp; Kiểm định chéo trong <code>/swarm</code></div>
+        <div>
+          Mỗi Worker trong <code>/swarm</code>, <code>/boost</code> hay <code>/teamwork</code> là một phiên Agent độc lập nên <strong>đốt quota nhanh hơn nhiều</strong> so với chat đơn.
+          <strong>2 mẹo cực lợi:</strong> (1) Trong <code>/swarm</code>, worker đang rảnh tự ngủ tốn <strong>0 token</strong>; (2) Có thể chỉ định khác model ngay trong prompt — ví dụ: <em>"Cho các worker code chạy trên <strong>Gemini Helium</strong>, riêng <strong>@verifier</strong> chạy trên <strong>Claude Opus 5.5</strong> để kiểm tra chéo."</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: PLAYBOOKS, PICKER & CHEAT SHEET ==================== -->
+    <section id="thuc-chien">
+      <div class="section-header">
+        <h2><span class="sec-num">7</span> Playbooks thực chiến &amp; Bộ chọn nhanh tương tác</h2>
+        <p class="section-sub">Cấu hình mặc định, 4 chuỗi phối hợp mẫu và bảng tra cứu 1 trang</p>
+      </div>
+
+      <h3>A. Cấu hình Model mặc định khuyên dùng</h3>
+      <ol class="rec-list">
+        <li class="rec-item rec-top">
+          <span class="rec-num">1</span>
+          <div class="rec-body">
+            <strong>1. (Khuyến nghị) <code>Orchestrator</code> — Planner: <code>Gemini Neon (High)</code> hoặc <code>Carbon (High)</code> + Executor: <code>Gemini Helium</code></strong>
+            <p>Điểm ngọt hoàn hảo cho 80–90% công việc hàng ngày: giữ trí tuệ lập kế hoạch đỉnh cao nhưng thực thi cực nhanh và kéo dài hạn mức quota tối đa.</p>
+          </div>
+        </li>
+        <li class="rec-item">
+          <span class="rec-num">2</span>
+          <div class="rec-body">
+            <strong><code>Gemini Neon (Medium</code> hoặc <code>High)</code></strong>
+            <p>Phù hợp khi muốn 1 model duy nhất xử lý liền mạch từ đầu tới cuối với tốc độ cao, ít ảo giác và không có bước chuyển giao giữa 2 model.</p>
+          </div>
+        </li>
+        <li class="rec-item">
+          <span class="rec-num">3</span>
+          <div class="rec-body">
+            <strong><code>Gemini Helium (High)</code></strong>
+            <p>Tối ưu cho tài khoản Free/Plus hoặc khi cần sửa nhanh hàng loạt việc nhỏ, dọn code, viết unit test với độ trễ thấp và tiết kiệm token nhất.</p>
+          </div>
+        </li>
+        <li class="rec-item">
+          <span class="rec-num">4</span>
+          <div class="rec-body">
+            <strong><code>Gemini Carbon (High)</code> hoặc <code>Claude Opus 5.5</code></strong>
+            <p>Chỉ nên bật trực tiếp khi mọi bước trung gian đều cần suy luận hạng nặng (kiến trúc hệ thống phân tán, audit bảo mật sâu, review thiết kế cốt lõi).</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>B. 4 Playbook thực chiến theo từng bước</h3>
+      <div class="grid-2">
+        <div class="playbook-card card-accent-cyan">
+          <strong style="font-size:0.9rem;">Playbook 1 — Tính năng mới còn mơ hồ ý tưởng</strong>
+          <div class="step-strip">
+            <span class="step-node">1. Khơi gợi<small><code>/plan /grill-me</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">2. Duyệt Plan<small>Bấm Proceed</small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">3. Thực thi<small><code>Orchestrator</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">4. Kiểm UI<small><code>/browser</code></small></span>
+          </div>
+        </div>
+
+        <div class="playbook-card card-accent-rose">
+          <strong style="font-size:0.9rem;">Playbook 2 — Bug đa luồng / Deadlock cực khó</strong>
+          <div class="step-strip">
+            <span class="step-node">1. Model<small><code>Neon High / Carbon</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">2. Đào sâu<small><code>/boost</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">3. Phản biện<small>Phá lỗi &amp; vá lại</small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">4. Chốt<small>Stress test pass</small></span>
+          </div>
+        </div>
+
+        <div class="playbook-card card-accent-blue">
+          <strong style="font-size:0.9rem;">Playbook 3 — Sửa &amp; test nhiều module + kiểm định chéo</strong>
+          <div class="step-strip">
+            <span class="step-node">1. Chia việc<small><code>/swarm</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">2. Workers<small><code>Gemini Helium</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">3. Verifier<small><code>Claude Opus 5.5</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">4. Theo dõi<small><code>Swarm UI / Alt+S</code></small></span>
+          </div>
+        </div>
+
+        <div class="playbook-card card-accent-emerald">
+          <strong style="font-size:0.9rem;">Playbook 4 — Treo máy chạy migration / sửa lỗi dài</strong>
+          <div class="step-strip">
+            <span class="step-node">1. Chốt hướng<small><code>/plan</code> (tuỳ chọn)</small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">2. Chạy bền<small><code>/goal</code> + tiêu chí</small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">3. Hẹn check<small><code>/schedule</code></small></span>
+            <span class="step-arrow">→</span>
+            <span class="step-node">4. Nghiệm thu<small>Bằng chứng thật</small></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario Picker -->
+      <div class="no-print" id="picker" style="margin-top: 16px; scroll-margin-top: 72px;">
+        <h3>C. Bộ chọn nhanh tương tác: "Chọn tình huống của bạn"</h3>
+        <div class="picker-chips" id="pickerChips" role="tablist" aria-label="Chọn tình huống công việc">
+          <button type="button" role="tab" aria-selected="true" class="picker-chip active" data-key="daily">💻 Code tính năng / Sửa bug thường ngày</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="unclear">🤔 Yêu cầu còn mơ hồ, sợ hiểu sai</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="longrun">☕ Việc dài, treo máy tới khi xong</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="hardbug">🐞 Bug cực khó / Race condition</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="broad">⚡ Việc rộng, nhiều module độc lập</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="project">🏗️ Đại tu repo / Dự án nhiều ngày</button>
+          <button type="button" role="tab" aria-selected="false" class="picker-chip" data-key="ui">🌐 Kiểm tra giao diện web / Test UI</button>
+        </div>
+        <div class="picker-result" id="pickerResult" aria-live="polite"></div>
+      </div>
+
+      <!-- Printable Cheat Sheet Table -->
+      <h3 style="margin-top: 16px;">D. Bảng Cheat Sheet 1 trang (In / Lưu PDF dùng ngay)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tình huống công việc</th>
+              <th>Model nên chọn</th>
+              <th>Lệnh <code>/</code> nên dùng</th>
+              <th>Ví dụ câu lệnh thực tế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Code tính năng / sửa bug vừa</strong></td>
+              <td><code>Orchestrator</code> (hoặc <code>Neon</code>)</td>
+              <td><em>Không cần lệnh</em></td>
+              <td><code>Thêm phân trang cho API /orders và cập nhật unit test</code></td>
+            </tr>
+            <tr>
+              <td><strong>Yêu cầu chưa rõ, nhiều góc khuất</strong></td>
+              <td><code>Orchestrator</code> / <code>Neon High</code></td>
+              <td><code>/plan /grill-me</code></td>
+              <td><code>/plan /grill-me Thiết kế hàng đợi retry webhook cho thanh toán</code></td>
+            </tr>
+            <tr>
+              <td><strong>Việc dài cần chạy tới khi pass hết</strong></td>
+              <td><code>Orchestrator</code></td>
+              <td><code>/goal</code></td>
+              <td><code>/goal Sửa toàn bộ lỗi TypeScript và đảm bảo npm test pass 100%</code></td>
+            </tr>
+            <tr>
+              <td><strong>Bug ngầm cực khó, deadlock, tối ưu</strong></td>
+              <td><code>Neon High</code> / <code>Carbon</code></td>
+              <td><code>/boost</code></td>
+              <td><code>/boost Tái hiện và sửa lỗi deadlock trong connection pool khi tải cao</code></td>
+            </tr>
+            <tr>
+              <td><strong>Làm song song nhiều file / kiểm định chéo</strong></td>
+              <td><code>Helium</code> (workers) + <code>Opus</code> (verifier)</td>
+              <td><code>/swarm</code></td>
+              <td><code>/swarm Viết test cho 4 route trong src/routes/, dùng Claude Opus làm verifier</code></td>
+            </tr>
+            <tr>
+              <td><strong>Dự án lớn / Migration toàn hệ thống</strong></td>
+              <td><code>Carbon High</code> / <code>Neon High</code></td>
+              <td><code>/teamwork</code></td>
+              <td><code>/teamwork Migrate toàn bộ REST API từ Express sang Fastify kèm benchmark</code></td>
+            </tr>
+            <tr>
+              <td><strong>Kiểm tra giao diện web, chụp ảnh lỗi</strong></td>
+              <td>Bất kỳ model nào</td>
+              <td><code>/browser</code></td>
+              <td><code>/browser Mở localhost:3000/dashboard, kiểm tra biểu đồ và chụp màn hình</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+      <div class="footer-brand">
+        <span class="tdu-ring" style="width:36px; height:36px;">
+          <img src="assets/tdu-logo.png" alt="Logo Trường Đại học Thành Đông (TDU)" width="32" height="32" />
+        </span>
+        <div>
+          <strong>Trường Đại học Thành Đông (TDU) — Tài liệu tham khảo nội bộ &amp; chia sẻ</strong>
+          <span>Tổng hợp từ tài liệu chính thức Google Antigravity • Cập nhật: <strong>Tháng 12/2026</strong></span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener">Docs: Models</a>
+        <a href="https://antigravity.google/docs/slash-commands" target="_blank" rel="noopener">Slash Commands</a>
+        <a href="https://antigravity.google/docs/swarm" target="_blank" rel="noopener">Swarm</a>
+        <a href="https://antigravity.google/docs/boost" target="_blank" rel="noopener">Boost</a>
+        <a href="https://antigravity.google/docs/teamwork" target="_blank" rel="noopener">Teamwork</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* --------------------------------------------------------
+         1. THEME TOGGLE (Dark Futuristic default <-> Light Editorial)
+         -------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (themeBtn) {
+          themeBtn.innerHTML = theme === "dark"
+            ? '☀️ <span class="btn-label-hide">Sáng</span>'
+            : '🌙 <span class="btn-label-hide">Tối</span>';
+        }
+        try { localStorage.setItem("agy-guide-theme-v2", theme); } catch (err) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("agy-guide-theme-v2");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+      } catch (err) {}
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      const printBtn = document.getElementById("printBtn");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () { window.print(); });
+      }
+
+      /* --------------------------------------------------------
+         2. READING PROGRESS BAR & ACTIVE NAV HIGHLIGHT
+         -------------------------------------------------------- */
+      const progressBar = document.getElementById("progressBar");
+      const navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+      const sections = navLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        if (progressBar) {
+          progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) + "%";
+        }
+        let activeId = sections.length ? sections[0].id : "";
+        const offset = scrollTop + 120;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= offset) {
+            activeId = sections[i].id;
+          }
+        }
+        navLinks.forEach(function (a) {
+          const isMatch = a.getAttribute("href") === "#" + activeId;
+          a.classList.toggle("active", isMatch);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* --------------------------------------------------------
+         3. COPY BUTTON (delegated)
+         -------------------------------------------------------- */
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".btn-copy");
+        if (!btn) return;
+        const text = btn.getAttribute("data-copy") || "";
+        if (!text) return;
+
+        function markCopied() {
+          const orig = btn.textContent;
+          btn.textContent = "Đã copy ✓";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1500);
+        }
+
+        function fallbackCopy() {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); markCopied(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      /* --------------------------------------------------------
+         4. SECTION 1: INTERACTIVE ANALOGY SWITCHER
+         -------------------------------------------------------- */
+      const analogies = {
+        team: "<strong>Ví dụ Đội kỹ sư:</strong> Tầng 1 (Menu Model) giống việc chọn trình độ từng kỹ sư (Kiến trúc sư trưởng <code>Neon/Carbon</code> vs Lập trình viên nhanh nhẹn <code>Helium</code>). <code>Orchestrator</code> là 1 kỹ sư tự chuyển vai thiết kế ↔ code; còn Tầng 2 (<code>/swarm</code>, <code>/teamwork</code>) là cách bạn họp cả đội song song trên bảng Kanban.",
+        kitchen: "<strong>Ví dụ Nhà bếp:</strong> Tầng 1 chọn đầu bếp nào đứng chảo (bếp trưởng <code>Carbon</code> nấu món phức tạp, phụ bếp <code>Helium</code> thái/chế biến siêu tốc). Tầng 2 chọn quy trình phục vụ: <code>/grill-me</code> là hỏi kỹ khẩu vị khách trước khi nấu; <code>/goal</code> là chưa ra đủ món chuẩn thì chưa được dọn bếp; <code>/swarm</code> là mở nhiều bếp nấu song song.",
+        orchestra: "<strong>Ví dụ Dàn nhạc:</strong> Tầng 1 là loại nhạc cụ &amp; đẳng cấp nghệ sĩ. <code>Orchestrator</code> giống 1 nghệ sĩ vừa đọc tổng phổ (Planner) vừa chơi đàn (Executor). <code>/swarm</code> là cả dàn giao hưởng có Nhạc trưởng (Coordinator), nhiều bè chơi cùng lúc và Giám khảo nghe soát nốt lỗi (<code>@verifier</code>)."
+      };
+
+      const analogyTabs = document.getElementById("analogyTabs");
+      const analogyResult = document.getElementById("analogyResult");
+      if (analogyTabs && analogyResult) {
+        function renderAnalogy(key) {
+          analogyResult.innerHTML = analogies[key] || analogies.team;
+        }
+        analogyTabs.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-analogy]");
+          if (!btn) return;
+          analogyTabs.querySelectorAll("[data-analogy]").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          renderAnalogy(btn.getAttribute("data-analogy"));
+        });
+        renderAnalogy("team");
+      }
+
+      /* --------------------------------------------------------
+         5. SECTION 3: MODEL TABLE FILTER + SEARCH
+         -------------------------------------------------------- */
+      const modelFilters = document.getElementById("modelFilters");
+      const modelSearch = document.getElementById("modelSearch");
+      const modelRows = Array.from(document.querySelectorAll("#modelTable tbody tr"));
+      let activeModelTag = "all";
+
+      function applyModelFilter() {
+        const q = (modelSearch ? modelSearch.value : "").trim().toLowerCase();
+        modelRows.forEach(function (row) {
+          const tags = (row.getAttribute("data-tags") || "").split(/\s+/);
+          const haystack = ((row.getAttribute("data-search") || "") + " " + row.textContent).toLowerCase();
+          const tagOk = activeModelTag === "all" || tags.indexOf(activeModelTag) !== -1;
+          const searchOk = !q || haystack.indexOf(q) !== -1;
+          row.classList.toggle("hidden-item", !(tagOk && searchOk));
+        });
+      }
+
+      if (modelFilters) {
+        modelFilters.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-model-filter]");
+          if (!btn) return;
+          modelFilters.querySelectorAll("[data-model-filter]").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          activeModelTag = btn.getAttribute("data-model-filter") || "all";
+          applyModelFilter();
+        });
+      }
+      if (modelSearch) {
+        modelSearch.addEventListener("input", applyModelFilter);
+      }
+
+      /* --------------------------------------------------------
+         6. SECTION 5: SLASH COMMAND CATEGORY FILTER
+         -------------------------------------------------------- */
+      const cmdFilters = document.getElementById("cmdFilters");
+      const cmdCards = Array.from(document.querySelectorAll("#cmdGrid .cmd-card"));
+      if (cmdFilters) {
+        cmdFilters.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-cmd-filter]");
+          if (!btn) return;
+          const cat = btn.getAttribute("data-cmd-filter") || "all";
+          cmdFilters.querySelectorAll("[data-cmd-filter]").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          cmdCards.forEach(function (card) {
+            const match = cat === "all" || card.getAttribute("data-cmd-cat") === cat;
+            card.classList.toggle("hidden-item", !match);
+          });
+        });
+      }
+
+      /* --------------------------------------------------------
+         7. SECTION 7: INTERACTIVE SCENARIO PICKER
+         -------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/"/g, "&quot;");
+      }
+
+      const scenarios = {
+        daily: {
+          title: "Code tính năng mới, sửa bug vừa phải hàng ngày",
+          badge: "Khuyến nghị mặc định",
+          badgeClass: "badge-emerald",
+          model: "Orchestrator (Planner: Gemini Neon High + Executor: Gemini Helium)",
+          command: "Không cần lệnh / — nhắn trực tiếp",
+          reason: "Planner tự đọc code & vạch hướng đi chuẩn xác, sau đó giao Executor sửa file và chạy test cực nhanh, tiết kiệm ~24%+ quota mà chất lượng gần tương đương model lớn.",
+          promptCmd: "",
+          promptBody: "Thêm kiểm tra đầu vào cho form đăng ký ở src/routes/signup.ts và chạy unit test để xác minh."
+        },
+        unclear: {
+          title: "Ý tưởng còn mơ hồ, nhiều phương án thiết kế, sợ AI làm hỏng nhiều file",
+          badge: "An toàn trước khi code",
+          badgeClass: "badge-amber",
+          model: "Orchestrator hoặc Gemini Neon (High)",
+          command: "/plan /grill-me",
+          reason: "Agent đọc code trước rồi phỏng vấn bạn từng câu một (có đáp án gợi ý), sau đó xuất bản Implementation Plan chờ bạn duyệt và bấm Proceed mới sửa file.",
+          promptCmd: "/plan /grill-me ",
+          promptBody: "Thiết kế cơ chế giới hạn tốc độ API (rate limit) và caching cho các endpoint công khai."
+        },
+        longrun: {
+          title: "Việc dài nhiều bước, muốn máy tự cày đến khi pass hết test/build",
+          badge: "Tự chủ đến đích",
+          badgeClass: "badge-emerald",
+          model: "Orchestrator (hoặc Gemini Neon High)",
+          command: "/goal",
+          reason: "Chốt chặn stop-hook ngăn Agent dừng sớm báo cáo dở dang; buộc phải đối chiếu từng hạng mục với kết quả test/build thật mới được kết thúc.",
+          promptCmd: "/goal ",
+          promptBody: "Nâng cấp toàn bộ thư viện test sang Vitest, sửa hết các test bị lỗi và đảm bảo npm test + npm run build pass 100%."
+        },
+        hardbug: {
+          title: "Bug cực khó, race condition, deadlock hoặc tối ưu thuật toán phức tạp",
+          badge: "Đào sâu phản biện (Trả phí)",
+          badgeClass: "badge-rose",
+          model: "Gemini Neon (High / Extra) hoặc Gemini Carbon (High)",
+          command: "/boost",
+          reason: "Thay vì 1 lượt đoán mò, /boost chạy pipeline nhiều vòng: Agent sau cố tìm kẽ hở phá vỡ lời giải của Agent trước, vá triệt để và chạy stress-test trước khi báo cáo.",
+          promptCmd: "/boost ",
+          promptBody: "Điều tra nguyên nhân deadlock ngẫu nhiên trong connection pool khi tải cao, sửa triệt để và viết stress test."
+        },
+        broad: {
+          title: "Công việc trải rộng trên nhiều file/module độc lập hoặc muốn kiểm định chéo",
+          badge: "Chạy song song (Tốn quota)",
+          badgeClass: "badge-blue",
+          model: "Gemini Helium cho workers + Claude Opus 5.5 cho @verifier",
+          command: "/swarm",
+          reason: "Chia việc cho nhiều thợ có tên riêng làm song song cùng lúc, có @verifier độc lập đọc diff và chạy test, theo dõi trực quan trên bảng tin Swarm UI (Alt+S trên CLI).",
+          promptCmd: "/swarm ",
+          promptBody: "Thêm validation và unit test cho 3 file src/routes/users.ts, orders.ts, products.ts (mỗi file 1 worker), dùng Claude Opus 5.5 làm verifier chạy npm test."
+        },
+        project: {
+          title: "Đại tu toàn bộ repo, nâng cấp framework hoặc xây hệ thống lớn nhiều giờ/ngày",
+          badge: "Dự án dài hơi (Trả phí)",
+          badgeClass: "badge-violet",
+          model: "Gemini Carbon (High) hoặc Gemini Neon (High)",
+          command: "/teamwork",
+          reason: "Tổ chức đội ngũ phân tầng có phỏng vấn chốt đề bài, làm việc trong thư mục tách biệt theo từng Milestone với 4 lớp kiểm toán đối kháng để tránh suy giảm ngữ cảnh.",
+          promptCmd: "/teamwork ",
+          promptBody: "Migrate dịch vụ REST API từ Express sang Fastify kèm đầy đủ TypeScript typing, test coverage và benchmark hiệu năng."
+        },
+        ui: {
+          title: "Kiểm tra giao diện web thực tế, thử luồng người dùng, chụp ảnh lỗi",
+          badge: "Tự động hóa trình duyệt",
+          badgeClass: "badge-cyan",
+          model: "Orchestrator hoặc Gemini Helium",
+          command: "/browser",
+          reason: "Giao Browser Subagent trực tiếp mở trình duyệt tích hợp/Chrome, bấm thử nút, kiểm tra lỗi console/DOM và chụp ảnh xác nhận.",
+          promptCmd: "/browser ",
+          promptBody: "Mở http://localhost:3000/dashboard, kiểm tra các biểu đồ hiển thị đúng trên desktop & mobile, rồi chụp ảnh màn hình báo cáo."
+        }
+      };
+
+      const chipsEl = document.getElementById("pickerChips");
+      const resultEl = document.getElementById("pickerResult");
+
+      function renderScenario(key) {
+        const s = scenarios[key];
+        if (!s || !resultEl) return;
+        const fullPrompt = s.promptCmd + s.promptBody;
+        resultEl.innerHTML =
+          '<div class="picker-result-top">' +
+            '<span class="picker-result-title">' + escapeHtml(s.title) + '</span>' +
+            '<span class="badge ' + s.badgeClass + '">' + escapeHtml(s.badge) + '</span>' +
+          '</div>' +
+          '<div class="picker-meta">' +
+            '<span><strong>Model:</strong> ' + escapeHtml(s.model) + '</span>' +
+            '<span><strong>Lệnh:</strong> <code>' + escapeHtml(s.command) + '</code></span>' +
+          '</div>' +
+          '<p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:4px;">' + escapeHtml(s.reason) + '</p>' +
+          '<div class="prompt-box">' +
+            '<span class="prompt-text">' +
+              (s.promptCmd ? '<span class="prompt-cmd">' + escapeHtml(s.promptCmd) + '</span>' : '') +
+              escapeHtml(s.promptBody) +
+            '</span>' +
+            '<button type="button" class="btn-copy" data-copy="' + escapeAttr(fullPrompt) + '">Copy</button>' +
+          '</div>';
+      }
+
+      if (chipsEl) {
+        chipsEl.addEventListener("click", function (e) {
+          const chip = e.target.closest(".picker-chip");
+          if (!chip) return;
+          chipsEl.querySelectorAll(".picker-chip").forEach(function (c) {
+            c.classList.remove("active");
+            c.setAttribute("aria-selected", "false");
+          });
+          chip.classList.add("active");
+          chip.setAttribute("aria-selected", "true");
+          renderScenario(chip.getAttribute("data-key"));
+        });
+        renderScenario("daily");
+      }
+    })();
+  </script>
+</body>
+</html>
