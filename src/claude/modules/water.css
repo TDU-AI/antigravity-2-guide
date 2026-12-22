@@ -1,0 +1,47 @@
+/* Cảnh "water": vòng tuần hoàn của nước */
+.demo[data-demo="water"] .w-stage{position:relative}
+.demo[data-demo="water"] canvas{touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);mask-composite:intersect}
+.demo[data-demo="water"] .w-say{position:absolute;z-index:1;left:0;top:0;width:min(560px,48%);pointer-events:none}
+.demo[data-demo="water"] .w-title{margin:0;display:flex;align-items:baseline;gap:.32em;font-size:clamp(1.7rem,2.6vw,2.2rem);font-stretch:120%;font-weight:790;letter-spacing:-.022em;line-height:1.08;white-space:nowrap}
+.demo[data-demo="water"] .w-num{color:var(--sky);font-variant-numeric:tabular-nums}
+.demo[data-demo="water"] .w-text{margin:10px 0 0;font-size:1.22rem;line-height:1.45;max-width:34em;color:var(--ink);text-wrap:pretty}
+.demo[data-demo="water"] .w-say.in .w-title{animation:w-in .55s var(--ease) both}
+.demo[data-demo="water"] .w-say.in .w-text{animation:w-in .6s .09s var(--ease) both}
+@keyframes w-in{from{opacity:0;transform:translateY(14px)}}
+
+.demo[data-demo="water"] .w-ctl{display:flex;align-items:flex-end;gap:28px;margin-top:6px}
+.demo[data-demo="water"] .w-rail{flex:1;display:grid;grid-template-columns:repeat(5,auto);gap:10px;min-width:0}
+.demo[data-demo="water"] .w-rail button{position:relative;display:flex;align-items:baseline;gap:.42em;min-height:52px;padding:17px 4px 9px 0;background:none;border:0;text-align:left;font-size:1rem;line-height:1.25;font-weight:640;color:var(--ink-2);white-space:nowrap;transition:color .18s}
+.demo[data-demo="water"] .w-rail button:hover{color:var(--ink)}
+.demo[data-demo="water"] .w-rail button[aria-pressed="true"]{color:var(--ink)}
+.demo[data-demo="water"] .w-n{color:var(--sky);font-weight:740}
+.demo[data-demo="water"] .w-rail button[aria-pressed="true"] .w-n{color:var(--ink)}
+.demo[data-demo="water"] .w-bar{position:absolute;left:0;right:0;top:6px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.demo[data-demo="water"] .w-bar i{position:absolute;inset:0;border-radius:3px;background:var(--sky);transform:scaleX(0);transform-origin:0 50%}
+.demo[data-demo="water"] .w-rail button.past .w-bar i{opacity:.55}
+.demo[data-demo="water"] .w-rail button:hover .w-bar{background:var(--sky-lo)}
+.demo[data-demo="water"] .w-btns{display:flex;gap:8px;flex:none}
+.demo[data-demo="water"] .w-btns .btn{min-width:76px}
+.demo[data-demo="water"] .w-btns .w-play{min-width:96px}
+.demo[data-demo="water"] .w-note{margin-top:16px}
+
+@media (max-width:1010px){
+  .demo[data-demo="water"] .w-say{position:static;width:auto;min-height:94px}
+  .demo[data-demo="water"] .w-text{font-size:1.15rem}
+  .demo[data-demo="water"] .w-stage canvas{margin-top:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 88%,transparent)}
+  .demo[data-demo="water"] .w-ctl{display:block}
+  .demo[data-demo="water"] .w-btns{margin-top:12px}
+}
+@media (max-width:620px){
+  .demo[data-demo="water"] .w-say{min-height:88px}
+  .demo[data-demo="water"] .w-text{font-size:1.09rem;margin-top:6px}
+  .demo[data-demo="water"] .w-rail{grid-template-columns:repeat(5,1fr);gap:8px}
+  .demo[data-demo="water"] .w-stage canvas{margin-top:-6px}
+  .demo[data-demo="water"] .w-rail button{justify-content:center;padding:18px 0 8px;font-size:1.1rem}
+  .demo[data-demo="water"] .w-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .demo[data-demo="water"] .w-btns .btn{flex:1;min-width:0}
+}
+@media (max-width:480px){.demo[data-demo="water"] .w-say{min-height:112px}}
+@media (max-width:350px){.demo[data-demo="water"] .w-say{min-height:138px}}

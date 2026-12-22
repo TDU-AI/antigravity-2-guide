@@ -1,0 +1,73 @@
+/* Công tắc Help Improve our AI models */
+.demo[data-demo="luu"] .lu-h{margin:0;max-width:none;font-size:var(--demo-h);line-height:1.2;font-weight:760;font-stretch:112%;letter-spacing:-.014em;color:var(--sun-ink);text-wrap:balance;transition:color .4s}
+.demo[data-demo="luu"].isoff .lu-h{color:var(--ink)}
+.demo[data-demo="luu"] .lay{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px 56px;margin-top:20px;align-items:start}
+.demo[data-demo="luu"] .side,.demo[data-demo="luu"] .st{min-width:0}
+.demo[data-demo="luu"] .note{margin-top:14px;max-width:none}
+
+/* mục cài đặt */
+.demo[data-demo="luu"] .set{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;box-shadow:0 22px 44px -22px rgba(var(--glow),.6)}
+.demo[data-demo="luu"] .path{display:flex;align-items:center;gap:9px;margin:0;max-width:none;padding:11px 18px;background:var(--panel);border-bottom:1.5px solid var(--line);font-size:1rem;line-height:1.3;color:var(--ink-2)}
+.demo[data-demo="luu"] .path b{color:var(--ink);font-weight:720}
+.demo[data-demo="luu"] .path svg{width:22px;height:22px;flex:none;fill:var(--sky)}
+.demo[data-demo="luu"] .path .te{fill:none;stroke:var(--sky);stroke-width:3.4;stroke-dasharray:3.93 3.93}
+.demo[data-demo="luu"] .path .ho{fill:var(--panel)}
+.demo[data-demo="luu"] .path .ch{width:8px;height:13px;fill:none;stroke:var(--ink-2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.demo[data-demo="luu"] .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:78px;padding:12px 18px;border:0;background:none;text-align:left;font-size:1.05rem;font-weight:700;line-height:1.28}
+.demo[data-demo="luu"] .sw:hover{background:color-mix(in srgb,var(--panel) 55%,var(--bg))}
+.demo[data-demo="luu"] .sw:focus-visible{outline-offset:-4px;border-radius:12px}
+.demo[data-demo="luu"] .sw i{position:relative;flex:none;width:84px;height:46px;border-radius:23px;background:var(--line);transition:background .35s,box-shadow .35s}
+.demo[data-demo="luu"] .sw i::after{content:"";position:absolute;left:5px;top:5px;width:36px;height:36px;border-radius:50%;background:var(--bg);box-shadow:0 3px 8px rgba(23,35,79,.32);transition:transform .38s var(--ease)}
+.demo[data-demo="luu"] .sw[aria-checked="true"] i{background:var(--sun);box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 16%,transparent)}
+.demo[data-demo="luu"] .sw[aria-checked="true"] i::after{transform:translateX(38px)}
+.demo[data-demo="luu"] .sw.tap i{animation:lu-tap .6s ease-out}
+@keyframes lu-tap{0%{box-shadow:0 0 0 0 rgba(var(--glow),.75)}100%{box-shadow:0 0 0 22px rgba(var(--glow),0)}}
+.demo[data-demo="luu"] ul{list-style:none;margin:16px 0 0;padding:0;max-width:none}
+.demo[data-demo="luu"] li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;margin:0;padding:7px 0;font-size:1rem;line-height:1.42;color:var(--ink-2);transition:color .3s}
+.demo[data-demo="luu"] li b{justify-self:start;align-self:start;min-width:48px;text-align:center;padding:2px 8px 3px;border-radius:8px;border:1.5px solid var(--line);font-weight:720;line-height:1.3;transition:background .3s,color .3s,border-color .3s}
+.demo[data-demo="luu"]:not(.isoff) .l1,.demo[data-demo="luu"].isoff .l0{color:var(--ink)}
+.demo[data-demo="luu"]:not(.isoff) .l1 b{background:var(--sun);border-color:var(--sun);color:var(--on-sky)}
+.demo[data-demo="luu"].isoff .l0 b{background:var(--sky);border-color:var(--sky);color:var(--on-sky)}
+
+/* sơ đồ: ống và nút tròn cùng họ với cảnh email lạ */
+.demo[data-demo="luu"] .dg{display:block;overflow:visible;max-width:100%}
+.demo[data-demo="luu"] .tb path{fill:none}
+.demo[data-demo="luu"] .t1{stroke:var(--sky-lo);stroke-width:21;transition:stroke .4s}
+.demo[data-demo="luu"] .t2{stroke:var(--panel);stroke-width:17.5;transition:stroke .4s}
+.demo[data-demo="luu"] .t3{stroke:var(--bg);stroke-width:6;opacity:.85}
+.demo[data-demo="luu"]:not(.isoff) .tt .t1{stroke:color-mix(in srgb,var(--sun) 55%,var(--bg))}
+.demo[data-demo="luu"]:not(.isoff) .tt .t2{stroke:color-mix(in srgb,var(--sun) 9%,var(--bg))}
+.demo[data-demo="luu"].isoff .tt .t1{stroke:var(--line)}
+.demo[data-demo="luu"] .fl{fill:none;stroke:var(--sky);stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 17.9;transition:opacity .35s}
+.demo[data-demo="luu"] .fl.red{stroke:var(--sun)}
+.demo[data-demo="luu"].isoff .fl.red{opacity:0}
+.demo[data-demo="luu"].run .fl{animation:lu-fl .85s linear infinite}
+@keyframes lu-fl{to{stroke-dashoffset:-18}}
+.demo[data-demo="luu"] .disc{fill:var(--bg);stroke:var(--ink);stroke-width:7}
+.demo[data-demo="luu"] .beads{fill:none;stroke:var(--sky-lo);stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 8.28}
+.demo[data-demo="luu"] .c1{fill:var(--sky)} .demo[data-demo="luu"] .c2{fill:var(--ink)}
+.demo[data-demo="luu"] .dg .ho{fill:var(--bg)}
+.demo[data-demo="luu"] .gn{fill:none;stroke:var(--ink);stroke-width:6} .demo[data-demo="luu"] .gi{fill:none;stroke:var(--panel-2);stroke-width:2.5}
+.demo[data-demo="luu"] .bl{fill:var(--sky);stroke:var(--bg);stroke-width:1} .demo[data-demo="luu"] .bl.b1{fill:color-mix(in srgb,var(--sky) 78%,var(--ink))}
+.demo[data-demo="luu"] .wi{stroke:var(--sky-lo);stroke-width:2;transition:stroke .4s}
+.demo[data-demo="luu"] .no{fill:var(--sun);transition:fill .4s}
+.demo[data-demo="luu"].run:not(.isoff) .no{animation:lu-no 1.7s ease-in-out var(--d) infinite}
+@keyframes lu-no{0%,60%,100%{opacity:1}30%{opacity:.35}}
+.demo[data-demo="luu"].isoff .no{fill:var(--line)} .demo[data-demo="luu"].isoff .wi{stroke:var(--line)}
+.demo[data-demo="luu"].isoff .ai .disc{stroke:var(--ink-2)}
+.demo[data-demo="luu"] text{font-family:var(--font);fill:var(--ink)}
+.demo[data-demo="luu"] .lb{font-size:16px;font-weight:680;font-stretch:104%}
+.demo[data-demo="luu"] .s2{font-size:15px;fill:var(--sun-ink);transition:fill .3s}
+.demo[data-demo="luu"].isoff .s2{fill:var(--sky)}
+.demo[data-demo="luu"] .sm{font-size:14.5px;font-weight:560;fill:var(--ink-2)}
+.demo[data-demo="luu"] .big{font-size:21px;font-weight:760;font-stretch:108%;fill:var(--sun-ink)}
+.demo[data-demo="luu"].isoff .big{fill:var(--sky)}
+.demo[data-demo="luu"] .off{fill:var(--panel);stroke:var(--line);stroke-width:1}
+.demo[data-demo="luu"] .lit{opacity:0}
+
+.demo[data-demo="luu"].slim .lay{grid-template-columns:minmax(0,1fr)}
+.demo[data-demo="luu"].slim:not(.small) ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+.demo[data-demo="luu"].small .lu-h{min-height:2.4em}
+.demo[data-demo="luu"].small .big{font-size:18px}
+.demo[data-demo="luu"].small .lb{font-size:15px}
+.demo[data-demo="luu"].small .sm{font-size:14px}

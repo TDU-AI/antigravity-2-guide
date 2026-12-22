@@ -1,0 +1,71 @@
+/* ===== CUỘC ĐUA EFFORT ===== */
+.demo[data-demo="race"] .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.demo[data-demo="race"] .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;flex:1 1 auto;justify-content:space-between}
+.demo[data-demo="race"] .btn{min-width:184px;padding-inline:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-color:var(--sky)}
+.demo[data-demo="race"] .btn:hover{background:rgba(var(--glow),.16)}
+.demo[data-demo="race"] .btn svg{color:var(--sky);flex:none}
+.demo[data-demo="race"] .cols,
+.demo[data-demo="race"] .lane{display:grid;grid-template-columns:minmax(220px,292px) minmax(0,1fr) 108px;column-gap:32px}
+.demo[data-demo="race"] .cols{margin-top:34px;font-size:.94rem;color:var(--ink-2)}
+.demo[data-demo="race"] .lanes{position:relative;isolation:isolate;margin-top:6px}
+.demo[data-demo="race"] .sky{position:absolute;z-index:0;pointer-events:none;max-width:none}
+.demo[data-demo="race"] .lane{position:relative;grid-template-areas:"name trk pt" "use trk pt";grid-template-rows:40px auto;padding:14px 0 15px;transition:opacity .28s}
+.demo[data-demo="race"] .lane::before{content:"";position:absolute;inset:3px -16px;border-radius:10px;background:linear-gradient(90deg,rgba(var(--glow),.13),rgba(var(--glow),.05) 60%,rgba(var(--glow),.1));opacity:0;transition:opacity .2s}
+@media (hover:hover){.demo[data-demo="race"] .lane:not(.sel):hover::before{opacity:.55}}
+.demo[data-demo="race"] .lane.sel::before{opacity:1}
+.demo[data-demo="race"] .lane>*{position:relative;z-index:1}
+/* tên mức: chữ rộng dần theo độ chịu khó. Vùng bấm phủ cả làn */
+.demo[data-demo="race"] .lv{grid-area:name;position:static;justify-self:stretch;text-align:left;background:none;border:0;padding:0;font-size:2.05rem;line-height:40px;letter-spacing:-.012em;color:var(--ink)}
+.demo[data-demo="race"] .lv::after{content:"";position:absolute;inset:3px -16px;border-radius:10px;z-index:2}
+.demo[data-demo="race"] .lv:focus-visible{outline:none}
+.demo[data-demo="race"] .lv:focus-visible::after{outline:3px solid var(--sky);outline-offset:-1px}
+.demo[data-demo="race"] .lv-low{font-stretch:62%;font-weight:500}
+.demo[data-demo="race"] .lv-medium{font-stretch:80%;font-weight:600}
+.demo[data-demo="race"] .lv-high{font-stretch:98%;font-weight:680}
+.demo[data-demo="race"] .lv-extra{font-stretch:112%;font-weight:740}
+.demo[data-demo="race"] .lv-max{font-stretch:125%;font-weight:800}
+.demo[data-demo="race"] .use{grid-area:use;font-size:.94rem;line-height:1.42;color:var(--ink-2);min-height:2.84em;text-wrap:balance}
+.demo[data-demo="race"] .trk{grid-area:trk;position:relative}
+.demo[data-demo="race"] .cost{position:absolute;left:0;top:-1px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.25;will-change:transform}
+.demo[data-demo="race"] .cost b{display:block;font-size:1.12rem;font-weight:720}
+.demo[data-demo="race"] .cost span{display:block;font-size:.88rem;color:var(--ink-2);min-height:1.25em}
+.demo[data-demo="race"] .hot .cost span{color:var(--sun-ink);font-weight:620}
+.demo[data-demo="race"] .cut{position:absolute;left:0;top:45px;margin:0;font-size:.88rem;line-height:1.4;color:var(--ink-2);white-space:nowrap}
+/* điểm: số lớn, vạch ngắn bên dưới dài theo điểm để so bằng mắt */
+.demo[data-demo="race"] .pt{grid-area:pt}
+.demo[data-demo="race"] .num{display:block;font-size:2.05rem;line-height:40px;font-weight:740;font-stretch:106%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;opacity:0;transform:translateX(-14px) scale(.8);transform-origin:0 50%}
+.demo[data-demo="race"] .rail{display:block;height:5px;margin-top:5px;border-radius:3px;background:rgba(var(--glow),.14)}
+.demo[data-demo="race"] .rail i{display:block;height:100%;border-radius:3px;background:var(--sky);transform:scaleX(0);transform-origin:0 50%}
+.demo[data-demo="race"] .on .num{opacity:1;transform:none;transition:opacity .18s,transform .55s cubic-bezier(.2,1.7,.4,1)}
+.demo[data-demo="race"] .on .rail i{transform:none;transition:transform .7s var(--ease) .08s}
+.demo[data-demo="race"] .lane.dim .use,.demo[data-demo="race"] .lane.dim .lv,.demo[data-demo="race"] .lane.dim .cost,.demo[data-demo="race"] .lane.dim .pt,.demo[data-demo="race"] .lane.dim .cut{opacity:.64}
+.demo[data-demo="race"] .lane>*,.demo[data-demo="race"] .cost{transition:opacity .28s}
+/* lời bình và câu kết luận dùng chung một chỗ, giữ sẵn chiều cao nên trang không nhảy */
+.demo[data-demo="race"] .say{margin-top:22px;min-height:5.3rem}
+.demo[data-demo="race"] .take{margin:0;max-width:none;font-size:1.12rem;line-height:1.35;color:var(--ink-2);min-height:2.5rem;display:flex;align-items:center}
+.demo[data-demo="race"] .take.big{font-size:var(--demo-h);text-wrap:balance;font-weight:740;font-stretch:112%;letter-spacing:-.012em;line-height:1.24;color:var(--ink)}
+.demo[data-demo="race"] .hint{margin:6px 0 0;font-size:.96rem;line-height:1.5;color:var(--ink-2);opacity:0;transition:opacity .4s}
+.demo[data-demo="race"].done .hint{opacity:1}
+.demo[data-demo="race"] .note{margin-top:16px}
+
+.demo[data-demo="race"].mid .cols,.demo[data-demo="race"].mid .lane{grid-template-columns:214px minmax(0,1fr) 92px;column-gap:24px}
+
+/* người xem đã tắt chuyển động: kết quả hiện ngay */
+body.still .demo[data-demo="race"] *{transition:none}
+
+/* màn hẹp: mỗi làn xếp dọc, tia chạy hết bề ngang */
+.demo[data-demo="race"].narrow .cols{display:none}
+.demo[data-demo="race"].narrow .ctl{flex-basis:100%;gap:12px}
+.demo[data-demo="race"].narrow .btn{width:100%}
+.demo[data-demo="race"].narrow .lanes{margin-top:16px}
+.demo[data-demo="race"].narrow .lane{grid-template-columns:minmax(0,1fr) 84px;grid-template-areas:"name pt" "use use" "trk trk";grid-template-rows:34px auto 47px;column-gap:12px;padding:9px 0 7px}
+.demo[data-demo="race"].narrow .lane::before,.demo[data-demo="race"].narrow .lv::after{inset:2px -10px}
+.demo[data-demo="race"].narrow .lv,.demo[data-demo="race"].narrow .num{font-size:1.62rem;line-height:30px}
+.demo[data-demo="race"].narrow .num{text-align:right;transform-origin:100% 50%}
+.demo[data-demo="race"].narrow .rail{margin-top:1px;height:4px}
+.demo[data-demo="race"].narrow .use{min-height:0}
+.demo[data-demo="race"].narrow .trk{margin-top:4px}
+.demo[data-demo="race"].narrow .cost b{font-size:1.02rem}
+.demo[data-demo="race"].narrow .lane:last-child{grid-template-rows:34px auto 72px}
+.demo[data-demo="race"].narrow .say{min-height:7rem}
+.demo[data-demo="race"].narrow .take{min-height:0;align-items:flex-start}

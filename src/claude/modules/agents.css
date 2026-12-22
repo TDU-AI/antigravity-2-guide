@@ -1,0 +1,73 @@
+/* Cảnh "agents": một người làm hay cả nhóm */
+.demo[data-demo="agents"] .ag-pick{display:flex;flex-wrap:wrap;gap:18px 0;align-items:flex-end}
+.demo[data-demo="agents"] .ag-g>p{margin:0 0 10px;font-size:.96rem;font-weight:600;color:var(--ink-2);line-height:1.3}
+.demo[data-demo="agents"] .ag-row{display:flex;gap:6px}
+/* High, Extra, Max đứng liền nhau; Ultracode đứng riêng, có khoảng cách và vạch ngăn. Dáng nút theo .seg của cả trang */
+.demo[data-demo="agents"] .is-team{margin-left:34px;padding-left:34px;border-left:1.5px solid var(--line)}
+.demo[data-demo="agents"] .ag-b{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 9px;background:transparent;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-weight:620;line-height:1.2;transition:background .2s,color .2s,border-color .2s;position:relative}
+.demo[data-demo="agents"] .ag-b:hover{border-color:var(--sky)}
+.demo[data-demo="agents"] .ag-b[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--on-sky);font-weight:680}
+.demo[data-demo="agents"] .ag-b svg{flex:none;display:block}
+.demo[data-demo="agents"] .ag-b circle,.demo[data-demo="agents"] .ag-b line{fill:none;transition:stroke .2s,fill .2s}
+.demo[data-demo="agents"] .g-rim{stroke:var(--line);stroke-width:1.4}
+.demo[data-demo="agents"] .g-band{stroke:var(--sky)}
+.demo[data-demo="agents"] .g-band.is-hot{stroke:var(--sun)}
+.demo[data-demo="agents"] .ag-b .g-dot{fill:var(--ink)}
+.demo[data-demo="agents"] .g-spoke{stroke:var(--sky);stroke-width:1.9;stroke-linecap:round}
+.demo[data-demo="agents"] .g-ring{stroke:var(--sky);stroke-width:2.3}
+.demo[data-demo="agents"] [aria-pressed="true"] .g-dot{fill:var(--on-sky)}
+.demo[data-demo="agents"] [aria-pressed="true"] .g-band,.demo[data-demo="agents"] [aria-pressed="true"] .g-spoke,.demo[data-demo="agents"] [aria-pressed="true"] .g-ring{stroke:var(--on-sky)}
+.demo[data-demo="agents"] [aria-pressed="true"] .g-rim{stroke:var(--on-sky);stroke-opacity:.45}
+
+.demo[data-demo="agents"] .ag-main{display:grid;gap:26px;margin-top:20px}
+.demo[data-demo="agents"].is-wide .ag-main{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:44px;align-items:center}
+.demo[data-demo="agents"] .ag-left{min-width:0}
+.demo[data-demo="agents"] .ag-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px}
+.demo[data-demo="agents"] .ag-cap{margin:0;font-size:1.16rem;font-weight:680;font-stretch:108%;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
+.demo[data-demo="agents"] .ag-cap.is-hot{color:var(--sun-ink)}
+.demo[data-demo="agents"] .ag-again{flex:none}
+.demo[data-demo="agents"] .ag-note{margin:6px 0 0;min-height:3em;max-width:62ch;text-wrap:pretty}
+
+/* màn rộng: bốn phần chữ xếp chồng cùng một ô để hình bên cạnh không nhảy. Màn hẹp: chỉ giữ phần đang chọn, không chừa chỗ trống;
+   nút chọn nằm phía trên nên chỗ đang bấm vẫn đứng yên */
+.demo[data-demo="agents"] .ag-info{display:grid;min-width:0}
+.demo[data-demo="agents"] .ag-p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}
+.demo[data-demo="agents"] .ag-p.on{visibility:visible;opacity:1}
+.demo[data-demo="agents"]:not(.is-wide) .ag-p:not(.on){display:none}
+.demo[data-demo="agents"] .ag-p h4{font-size:var(--demo-h);font-stretch:118%;font-weight:770;letter-spacing:-.016em;line-height:1.12}
+.demo[data-demo="agents"] .ag-p p{margin:0;text-wrap:pretty}
+.demo[data-demo="agents"] .ag-p .ag-diff{margin-top:12px}
+.demo[data-demo="agents"] .ag-p .ag-t{margin-top:24px;font-size:.96rem;color:var(--ink-2)}
+.demo[data-demo="agents"] .ag-p .ag-cost{font-size:1.45rem;font-weight:740;font-stretch:112%;letter-spacing:-.012em;line-height:1.25}
+.demo[data-demo="agents"] .ag-cost.is-hot{color:var(--sun-ink)}
+.demo[data-demo="agents"] .ag-cost small{font-size:1rem;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.demo[data-demo="agents"] .ag-p .ag-extra{margin-top:16px;padding-left:16px;border-left:3px solid var(--sky)}
+
+/* thước chi phí: 0 tới 22 lần Medium */
+.demo[data-demo="agents"] .ag-ruler{position:relative;height:46px;margin-top:10px;font-size:.86rem;color:var(--ink-2)}
+.demo[data-demo="agents"] .ag-ruler::before{content:"";position:absolute;inset:4px 0 auto;height:8px;border-radius:4px;background:var(--panel-2)}
+.demo[data-demo="agents"] .ag-ruler i{position:absolute;top:4px;left:0;height:8px;border-radius:4px;width:calc(var(--to)*100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.demo[data-demo="agents"] .on .ag-ruler i{transform:none}
+.demo[data-demo="agents"] .ag-fill{background:var(--sky)}
+.demo[data-demo="agents"] .is-hot .ag-fill{background:var(--sun)}
+.demo[data-demo="agents"] .ag-far{opacity:0}
+.demo[data-demo="agents"] .is-hot .ag-far{opacity:1;background:repeating-linear-gradient(115deg,var(--sun) 0 3px,transparent 3px 8px)}
+.demo[data-demo="agents"] .ag-ruler .ag-dash{width:100%;border-radius:0;background:repeating-linear-gradient(90deg,var(--sun-ink) 0 12px,transparent 12px 20px);height:4px;top:6px;-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+.demo[data-demo="agents"] .ag-ruler .ag-mark{left:calc(100%/22);width:2px;height:18px;top:0;border-radius:1px;background:var(--ink);transform:none;transition:none}
+.demo[data-demo="agents"] .ag-ruler span{position:absolute;top:21px;line-height:1.3}
+.demo[data-demo="agents"] .ag-m1{left:calc(100%/22);color:var(--ink)}
+.demo[data-demo="agents"] .ag-m22{right:0}
+
+.demo[data-demo="agents"].is-narrow .ag-pick{display:block}
+.demo[data-demo="agents"].is-narrow .is-solo .ag-b{flex:1;gap:8px;padding:6px 6px 6px 4px;justify-content:center}
+.demo[data-demo="agents"].is-narrow .is-team{margin:18px 0 0;padding:18px 0 0;border-left:0;border-top:1.5px solid var(--line)}
+.demo[data-demo="agents"].is-narrow .is-team .ag-b{width:100%;justify-content:center}
+.demo[data-demo="agents"].is-narrow .ag-main{gap:22px;margin-top:16px}
+.demo[data-demo="agents"].is-narrow .ag-foot{min-height:60px}
+.demo[data-demo="agents"].is-narrow .ag-note{min-height:4.5em}
+.demo[data-demo="agents"] .ag-p .ag-cost{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+/* màn hẹp: phần chữ vừa hiện lại thì thước chi phí vẫn chạy từ 0 */
+@starting-style{
+  .demo[data-demo="agents"] .ag-p.on{opacity:0}
+  .demo[data-demo="agents"] .ag-p.on .ag-ruler i:not(.ag-mark){transform:scaleX(0)}
+}

@@ -1,0 +1,66 @@
+/* ===== BIỂU ĐỒ ĐƯỜNG: EFFORT KÉO ĐIỂM LÊN BAO NHIÊU ===== */
+.demo[data-demo="lines"]{--ca:var(--ink);--cb:color-mix(in srgb,var(--sky) 38%,var(--sky-lo));--cc:var(--sky)}
+.demo[data-demo="lines"] .ti{font-size:1.1rem;line-height:1.3;font-stretch:106%;font-weight:700}
+.demo[data-demo="lines"] .sub{margin-top:4px;color:var(--ink-2)}
+.demo[data-demo="lines"] .in{margin-top:22px;display:grid;gap:26px}
+.demo[data-demo="lines"].wide .in{grid-template-columns:minmax(0,1fr) 292px;gap:44px;align-items:center}
+.demo[data-demo="lines"] .plot{position:relative;min-width:0}
+.demo[data-demo="lines"] .ch{display:block;position:absolute;left:0;top:0;overflow:visible;touch-action:pan-y;cursor:crosshair;font-family:var(--font)}
+.demo[data-demo="lines"] .ch>*{pointer-events:none}
+.demo[data-demo="lines"] .gr{stroke:var(--line);stroke-opacity:.42;stroke-width:1}
+.demo[data-demo="lines"] .gr.z{stroke-opacity:1}
+.demo[data-demo="lines"] .tk{font-size:13px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.demo[data-demo="lines"] .ln{fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.demo[data-demo="lines"] .gw{fill:none;stroke-width:6;stroke-opacity:.13;stroke-linecap:round;stroke-linejoin:round}
+.demo[data-demo="lines"] .gw.w2{stroke-width:13;stroke-opacity:.055}
+.demo[data-demo="lines"] .s-a{stroke:var(--ca)} .demo[data-demo="lines"] .s-b{stroke:var(--cb)} .demo[data-demo="lines"] .s-c{stroke:var(--cc)}
+.demo[data-demo="lines"] .f-a{fill:var(--ca)} .demo[data-demo="lines"] .f-b{fill:var(--cb)} .demo[data-demo="lines"] .f-c{fill:var(--cc)}
+.demo[data-demo="lines"] .st-a{stop-color:var(--ca)} .demo[data-demo="lines"] .st-b{stop-color:var(--cb)} .demo[data-demo="lines"] .st-c{stop-color:var(--cc)}
+.demo[data-demo="lines"] .dt{stroke:var(--bg);stroke-width:2;transition:opacity .2s}
+.demo[data-demo="lines"] .cur{stroke:var(--bg);stroke-width:2.5}
+.demo[data-demo="lines"] .halo{opacity:.24}
+.demo[data-demo="lines"] .base{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4;stroke-opacity:.75}
+.demo[data-demo="lines"] .br{stroke:var(--cc);stroke-width:4;stroke-linecap:round}
+.demo[data-demo="lines"] .en{font-size:15px;fill:var(--ink);transition:opacity .35s}
+.demo[data-demo="lines"] .en-n{font-weight:660} .demo[data-demo="lines"] .en-v{fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.demo[data-demo="lines"] .an{font-size:14px;fill:var(--ink-2);transition:opacity .25s}
+/* viền cùng màu nền để vạch dọc và lưới không cắt ngang chữ */
+.demo[data-demo="lines"] .an,.demo[data-demo="lines"] .big{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.demo[data-demo="lines"] .big{font-size:33px;font-weight:780;font-stretch:112%;letter-spacing:-.02em;fill:var(--ink);transition:opacity .18s}
+/* nút kéo effort đặt ngay trên trục ngang */
+.demo[data-demo="lines"] .range{position:absolute;z-index:2}
+.demo[data-demo="lines"] .range:focus-visible{outline:none}
+.demo[data-demo="lines"] .range::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(var(--glow),.2);transition:box-shadow .18s}
+.demo[data-demo="lines"] .range:hover::-webkit-slider-thumb{box-shadow:0 0 0 9px rgba(var(--glow),.26)}
+.demo[data-demo="lines"] .range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.demo[data-demo="lines"] .range::-moz-range-thumb{box-shadow:0 0 0 6px rgba(var(--glow),.2)}
+.demo[data-demo="lines"] .range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.demo[data-demo="lines"] .ax{position:absolute;transform:translateX(-50%);line-height:32px;font-size:1rem;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color .2s}
+.demo[data-demo="lines"] .ax.is{color:var(--ink)}
+.demo[data-demo="lines"] .lv-low{font-stretch:62%;font-weight:500} .demo[data-demo="lines"] .lv-medium{font-stretch:80%;font-weight:600}
+.demo[data-demo="lines"] .lv-high{font-stretch:98%;font-weight:680} .demo[data-demo="lines"] .lv-extra{font-stretch:112%;font-weight:740}
+.demo[data-demo="lines"] .lv-max{font-stretch:125%;font-weight:800}
+/* bảng số bên cạnh */
+.demo[data-demo="lines"] .at{margin:0 0 6px;font-size:1.05rem;color:var(--ink-2);line-height:44px;white-space:nowrap}
+.demo[data-demo="lines"] .lvl{font-size:2.05rem;color:var(--ink);letter-spacing:-.012em;margin-left:.12em;vertical-align:-3px}
+.demo[data-demo="lines"] .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:14px;padding:15px 0 17px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.demo[data-demo="lines"] .nm{font-weight:660;font-size:1.02rem;display:flex;align-items:center;gap:10px}
+.demo[data-demo="lines"] .key{width:20px;height:4px;border-radius:2px;flex:none}
+.demo[data-demo="lines"] .k-a .key,.demo[data-demo="lines"] .k-a .rail i{background:var(--ca)}
+.demo[data-demo="lines"] .k-b .key,.demo[data-demo="lines"] .k-b .rail i{background:var(--cb)}
+.demo[data-demo="lines"] .k-c .key,.demo[data-demo="lines"] .k-c .rail i{background:var(--cc)}
+.demo[data-demo="lines"] .v{font-size:1.72rem;font-weight:740;font-stretch:106%;line-height:1.15;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2;align-self:center}
+.demo[data-demo="lines"] .g{font-size:.94rem;line-height:1.45;color:var(--ink-2);grid-column:1;text-wrap:balance}
+.demo[data-demo="lines"] .rail{grid-column:1/3;display:block;height:5px;margin-top:9px;border-radius:3px;background:rgba(var(--glow),.13);overflow:hidden}
+.demo[data-demo="lines"] .rail i{display:block;height:100%;border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform .42s var(--ease)}
+.demo[data-demo="lines"].mid .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.demo[data-demo="lines"].mid .at{grid-column:1/-1}
+.demo[data-demo="lines"] .note{margin-top:20px}
+@media (max-width:640px){
+  .demo[data-demo="lines"] .ax{font-size:.9rem}
+  .demo[data-demo="lines"] .en{font-size:14px;font-stretch:92%}
+  .demo[data-demo="lines"] .an{font-size:13px}
+  .demo[data-demo="lines"] .big{font-size:21px}
+  .demo[data-demo="lines"] .row{padding:11px 0 13px}
+}
+body.still .demo[data-demo="lines"] *{transition:none}

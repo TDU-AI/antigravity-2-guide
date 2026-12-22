@@ -1,0 +1,54 @@
+/* ===== NỀN TẢNG CHUNG: màu, chữ, nút. Màu lấy từ logo TDU (navy #243060, xanh #4884c0, đỏ #e43024) ===== */
+:root{
+  --font:"Archivo","Archivo N","Segoe UI",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --demo-h:clamp(1.4rem,2.1vw,1.8rem); /* cỡ chữ câu chính của mỗi cảnh, lớn hơn h3 một chút, nhỏ hơn hẳn h2 */
+}
+/* Trang đi từ đêm tới sáng: th-night -> th-dusk -> th-dawn -> th-day */
+.th-night{color-scheme:dark;--bg:#0a1236;--panel:#121d4d;--panel-2:#1b2a66;--line:#33458a;--ink:#f3f8fe;--ink-2:#b4c6e8;--sky:#6fb4ec;--sky-lo:#2f62ab;--sun:#f0382b;--sun-ink:#ff9a80;--on-sky:#0a1236;--glow:111,180,236}
+.th-dusk{color-scheme:dark;--bg:#13225c;--panel:#1b2d73;--panel-2:#26408f;--line:#4159a6;--ink:#f5f9fe;--ink-2:#c2d2ee;--sky:#84c1f2;--sky-lo:#3a72bd;--sun:#f4473a;--sun-ink:#ffa790;--on-sky:#0f1c4d;--glow:132,193,242}
+.th-dawn{color-scheme:dark;--bg:#1b3a86;--panel:#22479b;--panel-2:#2e58b0;--line:#5a82cc;--ink:#fafdff;--ink-2:#d5e4f7;--sky:#a5d6fa;--sky-lo:#4884c0;--sun:#f8503f;--sun-ink:#ffc0ad;--on-sky:#12235c;--glow:165,214,250}
+.th-day{color-scheme:light;--bg:#fff;--panel:#ebf4fc;--panel-2:#d6e8f8;--line:#c3d8ee;--ink:#17234f;--ink-2:#465785;--sky:#2c74b8;--sky-lo:#9ccbf0;--sun:#d92a1e;--sun-ink:#b3211a;--on-sky:#fff;--glow:44,116,184}
+[class*="th-"]{background-color:var(--bg);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 var(--font);overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,3.5rem);font-stretch:120%;font-weight:780;letter-spacing:-.022em;line-height:1.06}
+h3{font-size:clamp(1.2rem,1.9vw,1.5rem);font-stretch:110%;font-weight:720;letter-spacing:-.008em}
+p,ul,ol{margin:14px 0 0;max-width:68ch}
+p,li{text-wrap:pretty}
+ul,ol{padding-left:1.25em} li+li{margin-top:7px}
+a{color:var(--sky);text-underline-offset:3px}
+code{font:500 .92em/1.4 var(--mono);background:var(--panel-2);padding:.1em .38em;border-radius:4px;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit} button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+canvas{display:block}
+
+/* nút dùng chung cho mọi cảnh */
+.btn{background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px;font-size:.96rem;font-weight:620;line-height:1.2;transition:background .18s,border-color .18s}
+.btn:hover{border-color:var(--sky)}
+.btn.go{background:var(--sky);border-color:var(--sky);color:var(--on-sky)}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;font-size:.96rem;font-weight:580;line-height:1.2}
+.seg button:hover{border-color:var(--sky)}
+.seg button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--on-sky);font-weight:680}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--sky) var(--v,0%),var(--line) var(--v,0%))}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ink);border:5px solid var(--sky)}
+.range::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.range::-moz-range-progress{height:4px;border-radius:2px;background:var(--sky)}
+.range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:5px solid var(--sky)}
+.note{font-size:.9rem;line-height:1.5;color:var(--ink-2);max-width:84ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* khung chứa một cảnh */
+.demo{position:relative;margin:clamp(22px,3vw,36px) 0 0;min-width:0}
+.demo canvas{max-width:100%}
+.demo .stage3d{position:relative;touch-action:pan-y;cursor:grab}
+.demo .stage3d:active{cursor:grabbing}
+.demo .stage3d canvas{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}

@@ -1,0 +1,97 @@
+/* Cảnh "stand": câu lệnh thành giá đỡ in 3D */
+.demo[data-demo="stand"]{--dim:1}
+.demo[data-demo="stand"] p{margin:0}
+
+/* câu lệnh: khung giống .prompt trong page.css, cụm chữ gạch chân bấm được */
+.demo[data-demo="stand"] .cmd{display:flex;align-items:center;gap:18px;border-radius:14px;padding:16px 16px 16px 22px;background:var(--panel);border:1.5px solid var(--line)}
+.demo[data-demo="stand"] .say{max-width:none;flex:1;align-content:center;font-size:1.06rem;line-height:1.5;text-wrap:pretty}
+.demo[data-demo="stand"] .say .w{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;padding:0;border:0;background:none;color:var(--ink);font-weight:680;line-height:1.3}
+.demo[data-demo="stand"] .say .w span{background:linear-gradient(var(--sky),var(--sky)) 0 100%/100% 2px no-repeat;padding-bottom:2px;transition:background-size .3s var(--ease),color .2s}
+.demo[data-demo="stand"] .say .w:hover span,.demo[data-demo="stand"] .say .w.on span{background-size:100% 100%;color:var(--on-sky)}
+.demo[data-demo="stand"] .nb{white-space:nowrap}
+.demo[data-demo="stand"] .cp{flex:none}
+.demo[data-demo="stand"] .cp .btn{min-width:142px}
+
+.demo[data-demo="stand"] .lay{display:grid;grid-template-columns:minmax(0,1fr) 368px;column-gap:40px;grid-template-areas:"view steps" "view tell" "view ctl" "view nums";grid-template-rows:auto auto auto 1fr;margin-top:18px}
+.demo[data-demo="stand"] .view{grid-area:view;position:relative;min-width:0}
+.demo[data-demo="stand"] .steps{grid-area:steps;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:start;margin-top:14px}
+.demo[data-demo="stand"] .steps button{padding:8px 4px}
+.demo[data-demo="stand"] .tell{grid-area:tell;margin-top:20px;min-height:6.4em;line-height:1.6}
+.demo[data-demo="stand"] .ctl{grid-area:ctl;margin-top:12px}
+.demo[data-demo="stand"] .nums{grid-area:nums;margin-top:26px}
+
+/* sân khấu */
+.demo[data-demo="stand"] .stage{height:580px}
+.demo[data-demo="stand"] .stage canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) intersect,linear-gradient(transparent,#000 2%,#000 97%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) intersect,linear-gradient(transparent,#000 2%,#000 97%,transparent)}
+/* viền chọn bằng bàn phím vẽ ở khung ngoài, vì lớp mask làm mờ mép canvas nên viền của nó bị mất */
+.demo[data-demo="stand"] .stage:has(canvas:focus-visible){outline:3px solid var(--sky);outline-offset:3px;border-radius:12px}
+.demo[data-demo="stand"] .stage:has(canvas:focus-visible) canvas{outline:0}
+.demo[data-demo="stand"] .over{position:absolute;left:0;right:0;top:0;height:580px;pointer-events:none;overflow:hidden}
+.demo[data-demo="stand"] .lab,.demo[data-demo="stand"] .grip{position:absolute;left:0;top:0;will-change:transform;opacity:var(--dim)}
+.demo[data-demo="stand"] .lab{padding:3px 9px 4px;border-radius:7px;background:color-mix(in srgb,var(--bg) 82%,transparent);font-size:.94rem;font-weight:660;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.demo[data-demo="stand"] .over.off .lab,.demo[data-demo="stand"] .over .bedl,.demo[data-demo="stand"] .over.off .grip{visibility:hidden}
+.demo[data-demo="stand"] .over .lab.show{visibility:visible;opacity:1}
+.demo[data-demo="stand"] .bedl{visibility:hidden}
+.demo[data-demo="stand"] .grip{width:48px;height:48px;display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:grab}
+.demo[data-demo="stand"] .grip:active{cursor:grabbing}
+.demo[data-demo="stand"] .grip i{width:22px;height:22px;border-radius:50%;background:var(--ink);border:5px solid var(--sky-lo);box-shadow:0 0 0 0 rgba(var(--glow),.6);animation:stand-grip 2.4s ease-out infinite;transition:transform .2s var(--ease)}
+.demo[data-demo="stand"] .grip[data-g="wid"] i{animation-delay:1.2s}
+.demo[data-demo="stand"] .grip:hover i,.demo[data-demo="stand"] .grip.hot i{transform:scale(1.25)}
+@keyframes stand-grip{0%{box-shadow:0 0 0 0 rgba(var(--glow),.6)}70%,100%{box-shadow:0 0 0 15px rgba(var(--glow),0)}}
+
+/* dải điều khiển dưới hình: cùng chiều cao ở cả 3 chặng */
+.demo[data-demo="stand"] .strip{height:66px;display:grid;align-items:center}
+.demo[data-demo="stand"] .strip>*{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s}
+.demo[data-demo="stand"][data-st="0"] .hint,.demo[data-demo="stand"][data-st="1"] .pr,.demo[data-demo="stand"][data-st="2"] .us{visibility:visible;opacity:1}
+.demo[data-demo="stand"] .hint{justify-self:center;color:var(--ink-2);font-size:.96rem;text-align:center}
+.demo[data-demo="stand"] .pr{display:flex;align-items:center;gap:20px}
+.demo[data-demo="stand"] .pr .btn{flex:none;width:148px;padding-inline:8px}
+.demo[data-demo="stand"] .prr{flex:1;min-width:0;display:flex;align-items:center;gap:20px;flex-direction:row-reverse}
+.demo[data-demo="stand"] .layt{flex:none;width:138px;font-weight:660;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo[data-demo="stand"] .us{justify-self:center}
+.demo[data-demo="stand"] .us .btn{min-width:200px}
+
+/* tham số */
+.demo[data-demo="stand"] .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:8px}
+.demo[data-demo="stand"] .val{font-weight:720;font-stretch:108%;font-variant-numeric:tabular-nums}
+.demo[data-demo="stand"] .ctl .range{margin-top:-4px;display:block}
+.demo[data-demo="stand"] .sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0;margin-top:2px;border:0;background:none;font-weight:600;text-align:left}
+.demo[data-demo="stand"] .sw i{position:relative;width:54px;height:30px;border-radius:15px;background:transparent;border:2px solid var(--line);transition:background .25s,border-color .25s}
+.demo[data-demo="stand"] .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink-2);transition:transform .28s var(--ease),background .25s}
+.demo[data-demo="stand"] .sw[aria-checked="true"] i{background:var(--sky);border-color:var(--sky)}
+.demo[data-demo="stand"] .sw[aria-checked="true"] i::after{transform:translateX(24px);background:var(--on-sky)}
+
+/* số đo */
+.demo[data-demo="stand"] dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 12px;margin:0}
+.demo[data-demo="stand"] dt{color:var(--ink-2);font-size:.95rem}
+.demo[data-demo="stand"] dd{margin:0;font-size:1.42rem;font-weight:740;font-stretch:98%;letter-spacing:-.015em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo[data-demo="stand"] .nums .note{margin-top:8px}
+.demo[data-demo="stand"] .foot{margin-top:18px}
+
+@media (max-width:1080px){
+  .demo[data-demo="stand"] .lay{grid-template-columns:minmax(0,1fr) 300px;column-gap:28px}
+  .demo[data-demo="stand"] .steps button{font-size:.92rem}
+  .demo[data-demo="stand"] dl{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .demo[data-demo="stand"] .lay{grid-template-columns:minmax(0,1fr);grid-template-areas:"steps" "view" "tell" "ctl" "nums";grid-template-rows:none}
+  .demo[data-demo="stand"] .tell{margin-top:8px;min-height:4.8em}
+  .demo[data-demo="stand"] .stage,.demo[data-demo="stand"] .over{height:520px}
+  .demo[data-demo="stand"] dl{grid-template-columns:repeat(4,auto)}
+}
+@media (max-width:700px){
+  .demo[data-demo="stand"] .cmd{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 18px}
+  .demo[data-demo="stand"] .say{line-height:1.7}
+}
+@media (max-width:560px){
+  .demo[data-demo="stand"] .stage,.demo[data-demo="stand"] .over{height:400px}
+  .demo[data-demo="stand"] .steps button{font-size:.94rem}
+  .demo[data-demo="stand"] .lab{font-size:.88rem;padding:2px 7px 3px}
+  .demo[data-demo="stand"] .strip{height:92px}
+  .demo[data-demo="stand"] .pr{gap:14px}
+  .demo[data-demo="stand"] .pr .btn{width:112px;font-size:.92rem}
+  .demo[data-demo="stand"] .prr{display:block}
+  .demo[data-demo="stand"] .layt{width:auto;font-size:.94rem;margin-bottom:-6px}
+  .demo[data-demo="stand"] .tell{min-height:8em}
+  .demo[data-demo="stand"] dl{grid-template-columns:repeat(2,1fr);gap:10px 12px}
+}

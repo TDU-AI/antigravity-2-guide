@@ -1,0 +1,2 @@
+.demo[data-demo="horizon"]{height:clamp(360px,47vw,660px);overflow:hidden;background:#13225c}
+.demo[data-demo="horizon"] svg{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cẩm nang dùng Claude cho người không lập trình: chọn model, effort, lệnh gạch chéo, thiết kế, chuyển động, 3D, kết nối MCP, quyền và riêng tư. Có hình 3D và sơ đồ bấm thử được.">
+<title>Cẩm nang dùng Claude: chọn model, effort, lệnh và công cụ</title>
+<link rel="icon" type="image/svg+xml" href="@@FAVICON@@">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<!-- FILE NÀY ĐƯỢC GHÉP TỰ ĐỘNG từ thư mục src/claude. Muốn sửa: sửa trong src/claude rồi chạy "node src/claude/build.mjs". -->
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="top-in">
+  <a class="brand" href="#dau">@@LOGO@@<span>Cẩm nang<br>dùng Claude</span></a>
+  <nav class="nav" aria-label="Mục lục" id="nav">
+    <a href="#model">Model</a><a href="#effort">Effort</a><a href="#lenh">Lệnh /</a><a href="#sang-tao">Vẽ và 3D</a><a href="#mcp">Kết nối</a><a href="#bo-quen">An toàn</a><a href="#nguon">Nguồn</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="motion" aria-pressed="false">Dừng chuyển động</button>
+    <button type="button" id="print">In</button>
+    <details class="menu"><summary>Mục lục</summary><nav aria-label="Mục lục"><a href="#model">Chọn model nào</a><a href="#effort">Hiểu đúng về effort</a><a href="#lenh">Lệnh gạch chéo</a><a href="#sang-tao">Thiết kế, chuyển động, 3D</a><a href="#mcp">Kết nối công cụ khác</a><a href="#bo-quen">Quyền và an toàn</a><a href="#nguon">Nguồn và điểm chưa chắc</a></nav></details>
+  </div>
+</div></header>
+
+<main>
+<!-- ================= MỞ ĐẦU ================= -->
+<div class="hero th-night" id="dau">
+  <div class="demo" data-demo="hero"></div>
+  <div class="hero-t"><div class="wrap">
+    <h1><span>Cẩm nang</span> <span>dùng Claude</span></h1>
+    <p>Với phần lớn công việc, hãy chọn Opus 5.6 và để mức Medium. Cẩm nang này chỉ ra khi nào nên đổi, và Claude còn làm được gì ngoài trò chuyện. Dành cho người không lập trình, thông tin kiểm tra ngày 22/12/2026.</p>
+    <div class="acts"><a class="btn go" href="#model">Chọn model cho việc của bạn</a><a class="btn" href="#sang-tao">Xem Claude vẽ và làm 3D</a></div>
+  </div></div>
+</div>
+
+<!-- ================= MODEL ================= -->
+<section class="ch th-night" id="model"><div class="wrap">
+  <h2>Chọn model nào</h2>
+  <p class="answer">Mặc định dùng Opus 5.6. Xuống Sonnet 5.6 khi việc đơn giản và cần nhanh. Chỉ lên Fable 5.2 khi có lý do cụ thể.</p>
+  <div class="demo" data-demo="flow" id="demo-flow"></div>
+  <p class="note noprint">Sơ đồ này suy ra từ hướng dẫn chính thức vốn viết cho lập trình viên, không phải sơ đồ của Anthropic.</p>
+
+  <div class="blk">
+    <h3>Mặt trời càng to thì càng đắt</h3>
+    <p>Diện tích mỗi mặt trời tỉ lệ với giá API của model đó.</p>
+    <ul class="suns">
+      <li><div class="orb" style="--d:19px"></div><div><b>Haiku 5.5</b><span class="p">Khoảng 1/20 giá Sonnet</span><span>Trợ lý làm việc vặt. Hợp với hàng trăm mẩu việc ngắn, giống nhau, dễ kiểm tra. Nhanh nhất.</span></div></li>
+      <li><div class="orb" style="--d:85px"></div><div><b>Sonnet 5.6</b><span class="p">Mốc so sánh</span><span>Người đa năng, nhanh tay. Hợp với email, tóm tắt, sửa câu chữ, bảng biểu đơn giản.</span></div></li>
+      <li><div class="orb" style="--d:120px"></div><div><b>Opus 5.6</b><span class="p">Gấp 2 Sonnet</span><span>Chuyên gia giỏi, làm được hầu hết việc: tài liệu dài, việc nhiều bước, biểu đồ, trang web, 3D.</span></div></li>
+      <li><div class="orb hot" style="--d:170px"></div><div><b>Fable 5.2</b><span class="p">Gấp 4 Sonnet</span><span>Chuyên viên cho dự án rất dài: điều phối nhiều agent, hoặc việc tự chạy nhiều ngày.</span></div></li>
+    </ul>
+    <p class="note">Giá API cho mỗi triệu token vào và ra: Haiku $0,10 và $0,50 (đắt gấp 5 khi một yêu cầu vượt 100.000 token), Sonnet $2 và $10, Opus $4 và $20, Fable $8 và $40.</p>
+  </div>
+
+  <div class="blk two">
+    <div><h3>Fable đắt gấp đôi Opus, vậy có giỏi hơn không?</h3>
+    <p>Hiện tại thường là không. Trong bảng điểm ngày 21/12/2026 của chính Anthropic, Opus 5.6 cao hơn Fable 5.2 ở cả mười bài thử mà hai model cùng có điểm. Fable vẫn được khuyên dùng để dẫn dắt nhiều agent, tự chạy dài ngày, hoặc khi Opus đã tăng effort mà vẫn chưa đạt.</p></div>
+    <div><h3>Có nên bỏ qua Haiku không?</h3>
+    <p>Khi chọn model hằng ngày thì <strong>bỏ qua được</strong>: Haiku kém Sonnet rõ rệt ở việc khó, và Opus đã là mặc định trên các gói trả phí. Nhưng Claude vẫn tự dùng Haiku chạy ngầm cho việc nhỏ như đặt tên phiên, và nó rất rẻ khi cần phân loại 500 phiếu khảo sát.</p></div>
+  </div>
+
+  <details class="more"><summary>Bảng tra nhanh theo việc</summary><div><table class="t">
+    <thead><tr><th scope="col">Bạn cần</th><th scope="col">Model</th><th scope="col">Effort</th><th scope="col">Lưu ý</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Viết email, sửa câu chữ, tóm tắt một văn bản</th><td>Sonnet 5.6</td><td>Low hoặc Medium</td><td>Opus ở mức Low cũng rất ổn</td></tr>
+      <tr><th scope="row">Soạn đề cương, bài giảng, báo cáo từ nhiều tài liệu</th><td>Opus 5.6</td><td>Medium</td><td>Bảo Claude lập dàn ý cho bạn duyệt trước</td></tr>
+      <tr><th scope="row">Tổng hợp điểm, kinh phí, số liệu</th><td>Opus 5.6</td><td>High</td><td>Yêu cầu tính bằng công thức hoặc chương trình và cho xem cách tính</td></tr>
+      <tr><th scope="row">Làm trang web, biểu đồ, hình minh họa, 3D</th><td>Opus 5.6</td><td>Medium</td><td>Chưa đẹp thì tả rõ hơn trước khi tăng mức</td></tr>
+      <tr><th scope="row">Bài toán khó, phân tích dài nhiều giờ</th><td>Opus 5.6</td><td>Extra</td><td>Chỉ lên Max khi Extra không đủ</td></tr>
+      <tr><th scope="row">Phân loại, trích thông tin hàng loạt</th><td>Haiku 5.5</td><td>Low hoặc Medium</td><td>Thử 20 mẫu, đúng rồi mới chạy hết</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="more"><summary>Đổi model giữa cuộc chat và hạn mức của Fable</summary><div>
+    <p>Đổi được, nội dung vẫn còn. Nhưng model mới phải đọc lại toàn bộ cuộc chat từ đầu, nên tin nhắn kế tiếp chậm và tốn hơn. Tốt nhất là chọn model ngay đầu phiên, hoặc đổi khi sang việc mới.</p>
+    <p>Cách kết hợp hay dùng: để <strong>Opus lập kế hoạch</strong>, duyệt xong thì chuyển sang <strong>Sonnet làm</strong>. Bản dòng lệnh có sẵn chế độ tự làm việc này, tên là <code>opusplan</code>. Trên app thì đổi tay ở menu model.</p>
+    <p>Fable ăn hạn mức nhanh hơn. Gói Max và Ultra có sẵn Fable, tối đa một nửa hạn mức tuần. Gói Pro phải trả thêm tiền theo lượng dùng ngay từ tin nhắn đầu.</p>
+  </div></details>
+</div></section>
+
+<!-- ================= EFFORT ================= -->
+<section class="ch th-night" id="effort"><div class="wrap">
+  <h2>Nghĩ lâu hơn chắc chắn tốn hơn. Chưa chắc giỏi hơn.</h2>
+  <p class="answer">Effort là mức chịu khó, không phải chỉ số thông minh. Nó quyết định Claude nghĩ bao lâu, đọc bao nhiêu file, tự kiểm tra kỹ tới đâu. Nó không làm model biết nhiều hơn.</p>
+  <div class="demo" data-demo="race" id="demo-race"></div>
+  <p class="note">Số liệu do <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic công bố ngày 21/12/2026</a>, tính theo giá API. Dùng gói tháng thì bạn không trả từng khoản này, nhưng hạn mức cũng hết nhanh hơn khi tăng mức. Chưa có số liệu chính thức cho việc văn phòng, giảng dạy.</p>
+
+  <div class="blk" id="vi-sao">
+    <h3>Vì sao tốn hơn mà điểm không tăng?</h3>
+    <p>Ở bài thử lập trình, Opus 5.6 được 56,2 điểm ở Low và 56,0 điểm ở Max. Số liệu không nhầm. Nên hiểu là các mức <strong>gần như bằng nhau</strong>, không phải nghĩ nhiều thì kém đi.</p>
+    <div class="demo" data-demo="lines" id="demo-lines"></div>
+    <div class="two" style="margin-top:34px">
+      <ul>
+        <li><strong>Chênh lệch quá nhỏ.</strong> AI làm lại cùng một đề cũng lúc đúng lúc sai, như sinh viên thi lại được 7,8 rồi 7,6.</li>
+        <li><strong>Model đã gần chạm trần.</strong> Câu làm được thì nghĩ ít cũng làm được. Câu còn lại có thể vượt quá khả năng.</li>
+      </ul>
+      <ul>
+        <li><strong>Nghĩ thêm không sửa được hướng sai.</strong> Nếu hiểu sai đề từ đầu thì càng làm càng tốn.</li>
+        <li><strong>Có khi nghĩ quá đà.</strong> Giống người làm xong bài rồi sửa đáp án đúng thành sai. Anthropic cảnh báo mức Max dễ bị vậy.</li>
+      </ul>
+    </div>
+    <p class="note">Điểm do Anthropic công bố, không kèm sai số. Bốn lý do trên là cách giải thích của cẩm nang, Anthropic không phân tích riêng trường hợp này.</p>
+  </div>
+
+  <div class="blk">
+    <h3>High, Extra, Max và Ultracode khác nhau thế nào?</h3>
+    <p>High, Extra và Max là <strong>một người làm việc</strong>, càng lên cao càng kỹ. Ultracode là <strong>một tổ trưởng chia việc cho cả nhóm</strong>, rồi cho người này soát lại người kia.</p>
+    <div class="demo" data-demo="agents" id="demo-agents"></div>
+    <p class="inonly">Ultracode không phải nấc cao hơn Max. High, Extra, Max là một người làm, càng lên càng kỹ. Ultracode là cả nhóm: Claude chia việc cho nhiều agent chạy song song rồi kiểm chéo. Một ví dụ thật: phần tra cứu cho cẩm nang này chạy với 9 agent, dùng khoảng 2,5 triệu token trong 13 phút.</p>
+    <div class="care">
+      <p><strong>Cẩn thận với chữ “ultracode”.</strong> Chỉ cần chữ này nằm trong tin nhắn là Claude có thể bật chế độ nhiều agent cho lượt đó, kể cả khi bạn chỉ đang hỏi về nó. Muốn nhắc tới mà không kích hoạt, hãy đặt nó giữa hai dấu huyền: <code>`ultracode`</code>.</p>
+      <p>Dùng cho một việc thì gõ chữ đó vào yêu cầu là đủ, đừng bật cho cả phiên. Ultracode cần gói trả phí; ở gói Pro, tính năng này mặc định đang tắt.</p>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Model mạnh ở mức thấp thường lợi hơn model yếu ở mức cao</h3>
+    <div class="duel">
+      <div><h4>Cùng 59 điểm</h4>
+        <div class="r"><span>Opus 5.6, Low</span><span class="ln"><i style="--w:3%"></i>$1,69</span></div>
+        <div class="r hot"><span>Sonnet 5.6, Max</span><span class="ln"><i style="--w:14.5%"></i>$8,16, gần 5 lần</span></div></div>
+      <div><h4>Cùng 62 điểm</h4>
+        <div class="r"><span>Opus 5.6, Extra</span><span class="ln"><i style="--w:7%"></i>$3,95</span></div>
+        <div class="r hot"><span>Fable 5.2, Max</span><span class="ln"><i style="--w:58%"></i>$32,63, hơn 8 lần</span></div></div>
+    </div>
+    <p class="note">Chi phí mỗi việc trên bài thử trí tuệ tổng hợp. Với việc dễ thì ngược lại: Sonnet ở Low hoặc Medium vẫn rẻ nhất mà chất lượng không kém.</p>
+  </div>
+
+  <div class="blk">
+    <h3>Kết quả chưa tốt thì chỉnh cái gì?</h3>
+    <table class="route">
+      <thead><tr><th scope="col">Bạn thấy</th><th scope="col" style="padding-left:62px">Nên làm</th></tr></thead>
+      <tbody class="r2">
+        <tr><th scope="row"><div class="n">Claude làm sai ý</div></th><td><div class="n">Viết lại yêu cầu cho rõ, bổ sung tài liệu. Đây là bước đầu tiên, trước mọi nút chỉnh</div></td></tr>
+        <tr style="--dl:.4s"><th scope="row"><div class="n">Bỏ sót file, quên kiểm tra, làm ẩu</div></th><td><div class="n">Tăng effort một mức</div></td></tr>
+        <tr style="--dl:.8s"><th scope="row"><div class="n">Đã đọc đủ, đã cố gắng mà vẫn sai</div></th><td><div class="n">Đổi sang model mạnh hơn. Tăng effort không chữa được hướng nghĩ sai</div></td></tr>
+        <tr style="--dl:1.2s"><th scope="row"><div class="n">Nghĩ quá lâu cho việc đơn giản</div></th><td><div class="n">Giảm effort</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="more"><summary>Bảng so sánh High, Extra, Max, Ultracode</summary><div><table class="t">
+    <thead><tr><th scope="col">Lựa chọn</th><th scope="col">Khác ở đâu</th><th scope="col">Chi phí so với Medium</th><th scope="col">Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">High</th><td>Kiểm tra lại kỹ hơn, để ý trường hợp lạ</td><td class="num">khoảng 1,3 lần</td><td>Số liệu, văn bản quan trọng, cần đúng ngay</td></tr>
+      <tr><th scope="row">Extra</th><td>Suy luận sâu và dài hơn. Tài liệu kỹ thuật gọi là <code>xhigh</code></td><td class="num">khoảng 2 lần</td><td>Việc khó, nhiều bước, Medium và High chưa đủ</td></tr>
+      <tr><th scope="row">Max</th><td>Không ngại tốn. Tài liệu chính thức cảnh báo là lợi ích giảm dần và dễ nghĩ quá đà</td><td class="num">6,5 đến 22 lần</td><td>Bài rất khó mà bạn đã thử Extra. Chỉ có tác dụng trong phiên đang mở</td></tr>
+      <tr><th scope="row">Ultracode</th><td>Claude tự lập quy trình nhiều agent, chạy song song rồi kiểm chéo. Mức effort giữ nguyên như đang đặt</td><td>Không có số chính thức, nhưng tốn hơn nhiều</td><td>Việc rộng, chia được thành phần độc lập: rà soát hàng trăm trang, nghiên cứu nhiều mảng</td></tr>
+    </tbody>
+  </table><p class="note">Chi phí tính từ ba bài thử của Opus 5.6 ở cuộc đua phía trên.</p></div></details>
+  <details class="more"><summary>Bảng điểm lập trình của ba model</summary><div><table class="t keep nums">
+    <caption>FrontierCode 2.0 theo mức effort</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra</th><th scope="col">Max</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Opus&nbsp;5.6</th><td>56,2</td><td>56,0</td><td>55,7</td><td>57,6</td><td>56,0</td></tr>
+      <tr><th scope="row">Sonnet&nbsp;5.6</th><td>42,1</td><td>46,6</td><td>49,5</td><td>52,1</td><td>52,0</td></tr>
+      <tr><th scope="row">Opus&nbsp;5.5</th><td>14,8</td><td>31,4</td><td>36,3</td><td>44,7</td><td>47,3</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="more"><summary>Năm điều nên nhớ về effort</summary><div><ul>
+    <li><strong>Tả kỹ có ích hơn tăng mức.</strong> Một kỹ sư Anthropic thử làm cùng một ứng dụng với Opus 5.5. Khi yêu cầu mơ hồ, kết quả giữa các mức khác nhau nhiều và Max mất 67 phút so với 4 phút của Medium. Khi yêu cầu chi tiết, các mức cho kết quả gần giống nhau.</li>
+    <li><strong>Đừng để Claude tính nhẩm.</strong> Ở Low và Medium, Opus 5.6 đôi khi tính sai nếu chỉ được hỏi một con số. Với bảng điểm hay kinh phí, hãy yêu cầu tính bằng công thức và cho xem từng bước.</li>
+    <li><strong>Đổi effort giữa chừng không sao.</strong> Với các model hiện tại, việc này không bắt Claude đọc lại cả cuộc chat như khi đổi model.</li>
+    <li><strong>Chữ “ultrathink” vẫn có tác dụng.</strong> Thêm nó vào tin nhắn trong tab Code thì riêng lượt đó được nâng lên Extra. Còn “think hard” hay “nghĩ kỹ vào” chỉ là lời nhắc bình thường.</li>
+    <li><strong>Phân vân thì theo chữ “Default”.</strong> Vài trang của Anthropic khuyên khác nhau (High cho khung chat, Medium cho tab Code). Mức có nhãn Default trong menu là lựa chọn an toàn.</li>
+  </ul><p>Đổi nhanh trên Windows: <code>Ctrl+Shift+I</code> mở menu model, <code>Ctrl+Shift+E</code> mở menu effort.</p></div></details>
+</div></section>
+<div class="fade to-dusk" aria-hidden="true"></div>
+
+<!-- ================= LỆNH ================= -->
+<section class="ch th-dusk" id="lenh" style="padding-top:40px"><div class="wrap">
+  <h2>Lệnh gạch chéo</h2>
+  <p class="answer">Bản thân dấu <code>/</code> không làm tốn thêm. Tốn hay không là do lệnh đó bắt Claude làm bao nhiêu việc, và cuộc chat của bạn đã dài tới đâu.</p>
+  <p>Mỗi tin nhắn, Claude đều đọc lại toàn bộ cuộc chat. Độ dài được đếm bằng token, tức những mẩu chữ nhỏ: một chữ tiếng Việt thường mất một đến vài token. <span class="noprint">Gửi thử vài tin rồi bấm phím lệnh để thấy.</span></p>
+  <div class="demo" data-demo="slash" id="demo-slash"></div>
+  <p class="note">Gõ <code>/</code> ở đầu ô chat của tab Code để xem các lệnh máy bạn có. Anthropic chỉ nói thẳng rằng <code>/clear</code> không tốn gì; cách xếp nhóm các lệnh còn lại là suy ra từ cách chúng hoạt động. <span class="inonly">Để hình dung độ lớn: theo số liệu của Anthropic, một agent thường dùng khoảng 4 lần token so với trò chuyện, hệ thống nhiều agent khoảng 15 lần.</span></p>
+
+  <div class="blk"><h3>Sáu thói quen giúp đỡ tốn</h3>
+  <table class="route"><thead><tr><th scope="col">Gặp lúc này</th><th scope="col" style="padding-left:62px">Thì làm</th></tr></thead>
+      <tbody class="r2">
+        <tr style="--dl:0.00s"><th scope="row"><div class="n">Xong việc này, sang việc khác</div></th><td><div class="n"><span>Gõ <code>/clear</code> hoặc mở phiên mới</span></div></td></tr>
+        <tr style="--dl:0.35s"><th scope="row"><div class="n">Đang dở việc mà cuộc chat quá dài</div></th><td><div class="n"><span>Dùng <code>/compact</code>, kèm điều cần giữ lại</span></div></td></tr>
+        <tr style="--dl:0.70s"><th scope="row"><div class="n">Cần Claude đọc một file dài</div></th><td><div class="n"><span>Đưa đường dẫn để Claude đọc phần cần thiết. Dán nội dung hoặc gõ <code>@tên-file</code> là đưa cả file vào cuộc chat</span></div></td></tr>
+        <tr style="--dl:1.05s"><th scope="row"><div class="n">Thấy Claude đi lệch</div></th><td><div class="n"><span>Bấm <code>Esc</code> dừng ngay, đừng chờ xong</span></div></td></tr>
+        <tr style="--dl:1.40s"><th scope="row"><div class="n">Sửa hai lần vẫn sai</div></th><td><div class="n"><span><code>/clear</code> và viết lại yêu cầu tốt hơn</span></div></td></tr>
+        <tr style="--dl:1.75s"><th scope="row"><div class="n">Định đổi model giữa chừng</div></th><td><div class="n"><span>Chọn model ngay đầu phiên, tránh đổi qua đổi lại</span></div></td></tr>
+      </tbody></table></div>
+
+  <details class="more"><summary>Bảng đầy đủ các lệnh</summary><div>
+@@BANGLENH@@
+  </div></details>
+</div></section>
+
+<!-- ================= SÁNG TẠO ================= -->
+<section class="ch th-dawn" style="padding-top:0">
+<div class="demo" data-demo="horizon" style="margin:0"></div>
+<div class="wrap" id="sang-tao" style="padding-top:34px">
+  <h2>Thiết kế, chuyển động, 3D</h2>
+  <p class="answer">Claude vẽ bằng code: rất mạnh ở bố cục, biểu đồ, chuyển động và mô hình 3D, nhưng không tự tạo được ảnh chụp hay video quay thật. Dưới đây là bốn câu lệnh mẫu, mỗi câu kèm một bản minh họa bấm thử được ngay trong trang.</p>
+  <p class="note">Các bản minh họa này, và mọi hình chuyển động khác trên trang, đều do Claude viết bằng code qua nhiều vòng xem và sửa. Bạn gửi một câu thì bản đầu thường thô hơn. Cứ chỉ ra chỗ chưa ưng để Claude sửa tiếp.</p>
+
+  <div class="blk" id="thiet-ke">
+    <h3>Thiết kế: nói một câu, có ba tờ poster</h3>
+    <div class="prompt inonly"><p>Thiết kế poster A3 cho hội thảo khoa học sinh viên ngày 15/3. Tông xanh navy, dùng logo tôi gửi kèm. Làm 3 phương án bố cục khác hẳn nhau để tôi chọn.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+    <div class="demo" data-demo="posters" id="demo-posters"></div>
+  </div>
+
+  <div class="blk" id="chuyen-dong">
+    <h3>Chuyển động: hoạt hình giải thích bài học</h3>
+    <div class="prompt"><p>Tạo một file HTML trong thư mục này, hoạt hình giải thích vòng tuần hoàn của nước cho sinh viên năm nhất. Có 5 bước, nút Tiếp và Lùi, chữ tiếng Việt to rõ khi chiếu lên màn. Chỉ lưu file trên máy, không đăng Artifact. Làm xong mở lên tự kiểm tra từng bước.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+    <div class="demo" data-demo="water" id="demo-water"></div>
+    <p class="note">Bạn mở file bằng trình duyệt để trình chiếu, hoặc quay màn hình nếu cần file video. Muốn xuất thẳng ra MP4 thì cần Claude Motion, chỉ có ở gói Team và Enterprise.</p>
+  </div>
+
+  <div class="blk" id="ba-chieu">
+    <h3>3D để giảng bài: động cơ 4 kỳ</h3>
+    <div class="prompt"><p>Tạo một file HTML có mô hình 3D động cơ 4 kỳ xoay được bằng chuột. Bấm vào từng bộ phận thì hiện tên và chức năng, có thanh kéo để xem từng kỳ. Lưu trên máy, chạy được khi không có mạng.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+    <div class="demo" data-demo="engine" id="demo-engine"></div>
+  </div>
+
+  <div class="blk" id="in-3d">
+    <h3>3D để in ra vật thật: giá đỡ điện thoại</h3>
+    <div class="prompt inonly"><p>Dùng 3D Builds thiết kế giá đỡ điện thoại để bàn, nghiêng 60 độ, có rãnh luồn dây sạc, in được trên máy khổ 20 cm. Xuất file STL.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+    <div class="demo" data-demo="stand" id="demo-stand"></div>
+    <p class="note">Vật nào hỏng có thể gây nguy hiểm thì cần người có chuyên môn kiểm tra. Muốn làm cảnh 3D đẹp như phim thì kết nối Blender, và hãy làm trên bản sao của file vì Claude chạy lệnh trực tiếp trong đó.</p>
+  </div>
+
+  <div class="blk">
+    <h3>Bạn muốn gì thì dùng gì</h3>
+    <table class="route">
+      <thead><tr><th scope="col">Bạn muốn</th><th scope="col" style="padding-left:62px">Dùng</th><th scope="col" style="padding-left:62px">Nhận được</th><th scope="col" style="padding-left:20px">Gói</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><div class="n">Poster, tờ rơi, giao diện, trang giới thiệu</div></th><td><div class="n"><span>Claude Design: nhờ trong khung chat, hoặc <code>/design</code> ở tab Code</span></div></td><td><div class="n">PDF, PowerPoint, HTML, gửi sang Canva</div></td><td>Mọi gói, <code>/design</code> cần gói trả phí</td></tr>
+        <tr style="--dl:.3s"><th scope="row"><div class="n">Bài trình chiếu</div></th><td><div class="n"><span>Claude Slides, hoặc <code>/slides</code></span></div></td><td><div class="n">PowerPoint, PDF, Google Slides</div></td><td>Mọi gói, <code>/slides</code> cần gói trả phí</td></tr>
+        <tr style="--dl:.6s"><th scope="row"><div class="n">Hoạt hình giải thích, biểu đồ chuyển động</div></th><td><div class="n">Nhờ tab Code viết trang HTML có chuyển động</div></td><td><div class="n">File HTML mở bằng trình duyệt</div></td><td>Gói trả phí</td></tr>
+        <tr style="--dl:.9s"><th scope="row"><div class="n">Hoạt hình xuất thành video</div></th><td><div class="n"><span>Claude Motion, hoặc <code>/motion</code></span></div></td><td><div class="n">MP4, GIF, dài tối đa 5 phút</div></td><td>Chỉ Team và Enterprise</td></tr>
+        <tr style="--dl:1.2s"><th scope="row"><div class="n">Mô hình 3D xoay được trên web</div></th><td><div class="n">Nhờ tab Code viết trang HTML 3D</div></td><td><div class="n">File HTML tương tác</div></td><td>Gói trả phí</td></tr>
+        <tr style="--dl:1.5s"><th scope="row"><div class="n">Vật thể để in 3D, chi tiết máy</div></th><td><div class="n">Claude 3D Builds (thử nghiệm, ra mắt 21/12/2026)</div></td><td><div class="n">STL, 3MF, STEP</div></td><td>Pro, Max, Ultra</td></tr>
+        <tr style="--dl:1.8s"><th scope="row"><div class="n">Cảnh 3D chuyên nghiệp</div></th><td><div class="n">Kết nối Blender, Autodesk Fusion hoặc SketchUp</div></td><td><div class="n">File của phần mềm đó</div></td><td>Tùy phần mềm</td></tr>
+        <tr style="--dl:2.1s"><th scope="row"><div class="n">Ảnh như chụp, video như quay</div></th><td><div class="n">Công cụ ngoài như Krea, Adobe, Higgsfield</div></td><td><div class="n">Ảnh, video</div></td><td>Trả tiền riêng cho công cụ đó</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3>Từ bản vẽ tới trang web chạy được</h3>
+    <p>Trang riêng <code>claude.ai/design</code> đã đóng ngày 14/12/2026. Claude Design nay nằm ngay trong Claude, nên các hướng dẫn cũ trỏ về trang đó không còn đúng.</p>
+    <ol class="flow">
+      <li><b>Tả thiết kế</b>Mục đích, người xem, màu sắc, kèm logo hoặc ảnh mẫu.</li>
+      <li><b>Sửa trên khung vẽ</b>Bằng lời hoặc sửa trực tiếp. Chưa có lịch sử phiên bản, nên nhân bản (Duplicate) trước khi thử hướng mới.</li>
+      <li><b>Giao cho Claude Code</b>Mở menu dưới tên thiết kế, chọn “Hand off to Claude Code”, hoặc dán đường dẫn thiết kế vào tab Code rồi nhờ dựng.</li>
+      <li><b>Xem thử rồi sửa tiếp</b>Mở trong khung trình duyệt của app, thấy chưa ưng chỗ nào thì nói chỗ đó.</li>
+    </ol>
+  </div>
+
+  <div class="care">
+    <p><strong>Artifact nằm trên máy chủ Anthropic, không nằm trong máy bạn.</strong> Thiết kế, slide và trang tạo bằng Artifact lúc đầu chỉ mình bạn xem được, nhưng tab Code có thể tự đăng Artifact mà không phải lúc nào cũng hỏi. Nếu tài liệu nhạy cảm:</p>
+    <ul>
+      <li>Ghi rõ trong yêu cầu: “chỉ lưu file HTML trong thư mục này, không đăng Artifact”.</li>
+      <li>Muốn tắt hẳn: thêm <code>"enableArtifact": false</code> vào file <code>%USERPROFILE%\.claude\settings.json</code>. Lúc đó <code>/design</code> và <code>/slides</code> cũng ngừng. Hãy thử lại trong phiên mới, vì tài liệu chưa khẳng định cách này chặn được mọi đường đăng.</li>
+      <li>Khi chia sẻ, chế độ “Anyone with the link” nghĩa là ai có đường dẫn cũng xem được, thường không cần đăng nhập.</li>
+    </ul>
+  </div>
+</div></section>
+<div class="demo" data-demo="daybreak" style="margin:0" aria-hidden="true"></div>
+
+<!-- ================= MCP ================= -->
+<section class="ch th-day" id="mcp" style="padding-top:48px"><div class="wrap">
+  <h2>Kết nối công cụ khác</h2>
+  <p class="answer">MCP là chuẩn cắm chung, giống ổ USB: cắm vào thì Claude đọc và thao tác được trong ứng dụng khác. Trong app, mỗi kết nối như vậy gọi là một connector.</p>
+  <div class="demo" data-demo="mcp" id="demo-mcp"></div>
+
+  <div class="blk"><h3>Cách cắm một connector</h3>
+  <ol class="flow">
+    <li><b>Mở danh sách</b>Bấm dấu + cạnh ô chat, chọn Add connectors (có bản ghi là Connectors, rồi Browse connectors).</li>
+    <li><b>Xem quyền</b>Tìm tên dịch vụ, mở ra và xem nó xin những quyền gì.</li>
+    <li><b>Đăng nhập</b>Bấm kết nối, đăng nhập trên trang vừa mở.</li>
+    <li><b>Thử câu chỉ đọc</b>Ví dụ “liệt kê 5 file tôi sửa gần nhất”.</li>
+  </ol></div>
+
+  <div class="blk"><h3>Bốn từ hay lẫn</h3>
+  <ul class="words">
+    <li><svg viewBox="0 0 210 110" aria-hidden="true"><path d="M8 56h58" stroke="#2c74b8" stroke-width="7" stroke-linecap="round"/><rect x="62" y="36" width="44" height="40" rx="8" fill="#243060"/><path d="M106 47h15M106 65h15" stroke="#9ccbf0" stroke-width="7" stroke-linecap="round"/><rect x="142" y="18" width="62" height="76" rx="14" fill="#9ccbf0"/><path d="M156 47h15M156 65h15" stroke="#243060" stroke-width="8" stroke-linecap="round"/><circle cx="189" cy="56" r="5" fill="#243060"/></svg><b>Connector</b><span>Đường nối tới một ứng dụng, để Claude vào đó đọc và làm.</span></li>
+    <li><svg viewBox="0 0 210 110" aria-hidden="true"><rect x="30" y="16" width="120" height="34" rx="8" fill="#243060"/><rect x="30" y="58" width="120" height="34" rx="8" fill="#2c74b8"/><circle cx="48" cy="33" r="5" fill="#9ccbf0"/><circle cx="48" cy="75" r="5" fill="#fff"/><path d="M70 33h62M70 75h62" stroke="#ebf4fc" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M150 54h50" stroke="#9ccbf0" stroke-width="7" stroke-linecap="round"/></svg><b>MCP server</b><span>Chương trình đứng phía sau connector.</span></li>
+    <li><svg viewBox="0 0 210 110" aria-hidden="true"><path d="M105 26C84 12 54 12 28 20v68c26-8 56-8 77 6 21-14 51-14 77-6V20c-26-8-56-8-77 6z" fill="#243060"/><path d="M105 26v68" stroke="#fff" stroke-width="4"/><path d="M44 38c16-3 32-2 46 4M44 54c16-3 32-2 46 4M44 70c16-3 32-2 46 4M120 42c14-6 30-7 46-4M120 58c14-6 30-7 46-4" stroke="#9ccbf0" stroke-width="5" stroke-linecap="round" fill="none"/></svg><b>Skill</b><span>Tờ hướng dẫn cách làm một loại việc theo ý bạn.</span></li>
+    <li><svg viewBox="0 0 210 110" aria-hidden="true"><path d="M28 44h154v44a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="#2c74b8"/><path d="M28 44 46 16h118l18 28z" fill="#9ccbf0"/><path d="M105 16v80" stroke="#fff" stroke-width="4"/><rect x="46" y="58" width="40" height="24" rx="4" fill="#ebf4fc"/><path d="M124 70h36" stroke="#ebf4fc" stroke-width="8" stroke-linecap="round"/></svg><b>Plugin</b><span>Một gói cài sẵn, có thể gồm nhiều skill và connector.</span></li>
+  </ul></div>
+
+  <div class="blk"><h3>Email lạ có thể giấu câu lệnh</h3>
+    <p>Email hay trang web lạ có thể lừa Claude làm theo ý kẻ gửi. Đừng cho Claude vừa đọc nguồn lạ, vừa tự do gửi email.</p>
+    <div class="demo" data-demo="inject" id="demo-inject"></div>
+    <div class="care">
+      <p><strong>Nhãn “Verified” không phải chứng nhận bảo mật.</strong> Nó chỉ cho biết Anthropic đã thử kết nối đó chạy tốt.</p>
+      <ul>
+        <li>Chỉ cắm dịch vụ bạn tin. Chỉ chọn “Always allow” cho thứ bạn đã quen dùng.</li>
+        <li>Ở chế độ Auto, Claude có thể gửi email hoặc sửa file mà không hỏi lại.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="more"><summary>Bảng các kết nối hợp với trường học</summary><div><table class="t">
+    <thead><tr><th scope="col">Để làm gì</th><th scope="col">Kết nối</th><th scope="col">Cần biết</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tài liệu, bảng tính</th><td>Google Drive, Docs, Sheets, Slides, Microsoft 365, Notion</td><td>Muốn sửa Google Docs, Sheets, Slides phải thêm từng kết nối riêng, Drive chỉ đổi được file do Claude tạo. Tài khoản Microsoft của trường cần bộ phận CNTT duyệt</td></tr>
+      <tr><th scope="row">Email, lịch</th><td>Gmail, Google Calendar, Outlook (qua Microsoft 365)</td><td>Để chế độ Manual nếu muốn duyệt từng email trước khi gửi</td></tr>
+      <tr><th scope="row">Tìm bài báo khoa học</th><td>OpenAlex, Consensus, Scite, Elicit, PubMed</td><td>PubMed không cần đăng nhập. Chưa thấy Zotero trong danh mục chính thức</td></tr>
+      <tr><th scope="row">Hoạt động trên lớp</th><td>Kahoot!, Quizlet, Padlet, Wolfram</td><td>Wolfram không cần đăng nhập</td></tr>
+      <tr><th scope="row">Thiết kế</th><td>Canva, Figma, Adobe, Gamma</td><td>Cần tài khoản của từng dịch vụ</td></tr>
+      <tr><th scope="row">Ảnh và video AI</th><td>Krea, Adobe, Higgsfield</td><td>Tính tiền riêng. Mục Higgsfield trong danh mục chỉ xem được, muốn tạo ảnh phải thêm bản đầy đủ từ trang của họ</td></tr>
+      <tr><th scope="row">3D</th><td>Blender, Autodesk Fusion, SketchUp, Meshy</td><td>Blender (bản 5.1 trở lên) và Fusion phải đang mở trên cùng máy</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="more"><summary>Kết nối có tốn token không?</summary><div><p>Trong tab Code, kết nối không dùng tới gần như không tốn, vì Claude chỉ nạp chi tiết khi cần. Dữ liệu lấy về thì vẫn tính. Nên tắt những kết nối không dùng để Claude đỡ chọn nhầm.</p></div></details>
+</div></section>
+
+<!-- ================= AN TOÀN ================= -->
+<section class="ch th-day" id="bo-quen" style="padding-top:48px"><div class="wrap">
+  <h2>Quyền và an toàn</h2>
+  <p class="answer">Phần này ít hấp dẫn hơn 3D, nhưng quyết định bạn có mất dữ liệu hay lộ thông tin sinh viên hay không.</p>
+
+  <div class="blk" style="margin-top:44px"><h3>Xem chế độ quyền trước khi gửi tin đầu tiên</h3>
+    <p>Đổi ở nút dưới ô chat hoặc bấm <code>Ctrl+Shift+M</code>. Phiên mới có thể đang ở Auto, nên hãy nhìn trước.</p>
+    <div class="demo" data-demo="gate" id="demo-gate"></div>
+  </div>
+
+  <div class="blk"><h3>Hoàn tác có giới hạn</h3>
+    <p>Rewind đưa cuộc chat và các file Claude sửa trực tiếp về trước đó. <span class="noprint">Hãy tua thử để thấy cái gì không quay lại được.</span></p>
+    <p class="inonly">Nó thường không cứu được file chỉ bị đổi bằng lệnh chạy trên máy, phần lớn file do agent phụ sửa, và những gì đã gửi đi như email. Hãy sao chép thư mục trước khi giao việc quan trọng.</p>
+    <div class="demo" data-demo="rewind" id="demo-rewind"></div>
+  </div>
+
+  <div class="blk"><h3>Dữ liệu sinh viên: bỏ tên trước khi đưa vào</h3>
+    <p class="inonly">Xóa tên, mã sinh viên, số điện thoại trước khi đưa dữ liệu vào. Thay bằng SV01, SV02. Giữ bảng đối chiếu ở máy bạn. Tô đen thì chữ vẫn còn trong file.</p>
+    <div class="demo" data-demo="anon" id="demo-anon"></div>
+  </div>
+
+  <div class="blk"><h3>Một công tắc, 30 ngày hay 5 năm</h3>
+    <div class="demo" data-demo="luu" id="demo-luu"></div>
+    <div class="care">
+      <p><strong>Làm ngay hôm nay:</strong> vào Settings, mục Privacy, xem công tắc “Help Improve our AI models” của bạn đang bật hay tắt. <span class="inonly">Với gói cá nhân (Free, Pro, Max, Ultra), bật nghĩa là cho phép dùng cuộc chat để huấn luyện và lưu tới 5 năm. Tắt thì không dùng để huấn luyện, và hệ thống lưu 30 ngày. Cuộc chat trong danh sách của bạn vẫn còn tới khi bạn tự xóa.</span></p>
+      <ul>
+        <li>Đừng bấm thích hoặc không thích ở cuộc chat có dữ liệu sinh viên. Phản hồi gửi kèm cả cuộc chat và lưu tới 5 năm.</li>
+        <li>Tab Code lưu nội dung phiên dạng chữ thường trong máy, ở <code>%USERPROFILE%\.claude\projects</code>. Cần chú ý nếu dùng máy chung.</li>
+        <li class="inonly">Gói Team, Enterprise và Education mặc định không dùng dữ liệu để huấn luyện.</li>
+      </ul>
+    </div>
+    <p><strong>Chấm thi và xét tuyển:</strong> chính sách của Anthropic yêu cầu có người đủ chuyên môn xem lại, và phải cho người bị ảnh hưởng biết có dùng AI. Điều này áp dụng khi AI giúp xét tuyển, chấm bài thi quyết định đầu vào hay tốt nghiệp (trừ trắc nghiệm), hoặc xử lý vi phạm học thuật. Quy định của trường và pháp luật Việt Nam vẫn áp dụng riêng, cẩm nang này chưa tra phần đó.</p>
+  </div>
+
+  <div class="blk"><h3>Cho Claude cách tự kiểm tra</h3>
+    <p>Đây là mẹo có tác dụng lớn nhất. Không có tiêu chí, Claude chỉ biết “trông có vẻ xong”.</p>
+    <div class="ab">
+      <p class="no">Tổng hợp giúp tôi bảng khảo sát</p><p class="yes">Tổng hợp <code>khao-sat.xlsx</code> thành bảng theo khoa. Tổng số phiếu phải khớp file gốc, nếu lệch thì báo tôi dòng nào. Cho xem công thức đã dùng.</p>
+      <p class="no">Viết đề cương môn học</p><p class="yes">Hỏi tôi từng câu một cho tới khi đủ thông tin, rồi viết đề cương 15 tuần theo mẫu <code>mau-de-cuong.docx</code>. Đối chiếu từng mục của mẫu trước khi báo xong.</p>
+    </div>
+  </div>
+
+  <div class="blk"><h3>Dạy một lần, dùng mãi</h3>
+    <ul class="words w3">
+      <li><svg viewBox="50 0 210 110" aria-hidden="true"><path d="M52 8h68l28 26v60a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8z" fill="#243060"/><path d="M120 8v18a8 8 0 0 0 8 8h20z" fill="#9ccbf0"/><path d="M68 50l6 6 11-12M68 68l6 6 11-12M68 86l6 6 11-12" fill="none" stroke="#9ccbf0" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 51h36M96 69h30M96 87h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><b>CLAUDE.md</b><span>File ghi quy định cho dự án, Claude đọc mỗi lần mở phiên. Nói “thêm điều này vào CLAUDE.md” là được. Giữ dưới 200 dòng.</span></li>
+      <li><svg viewBox="35 0 210 110" aria-hidden="true"><rect x="46" y="8" width="112" height="94" rx="10" fill="#2c74b8"/><path d="M46 18a10 10 0 0 1 10-10h12v94H56a10 10 0 0 1-10-10z" fill="#243060"/><path d="M38 26h18M38 46h18M38 66h18M38 86h18" stroke="#9ccbf0" stroke-width="6" stroke-linecap="round"/><path d="M84 56h56M84 72h42M84 88h50" stroke="#ebf4fc" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M132 4h26v42l-13-10-13 10z" fill="#9ccbf0"/></svg><b>Memory</b><span>Claude tự ghi lại sở thích và chỗ bạn hay sửa. Nói “hãy nhớ…” để lưu.</span></li>
+      <li><svg viewBox="27 0 210 110" aria-hidden="true"><path d="M105 26C84 12 54 12 28 20v68c26-8 56-8 77 6 21-14 51-14 77-6V20c-26-8-56-8-77 6z" fill="#243060"/><path d="M105 26v68" stroke="#fff" stroke-width="4"/><path d="M44 38c16-3 32-2 46 4M44 54c16-3 32-2 46 4M44 70c16-3 32-2 46 4M120 42c14-6 30-7 46-4M120 58c14-6 30-7 46-4" stroke="#9ccbf0" stroke-width="5" stroke-linecap="round" fill="none"/></svg><b>Skill</b><span>Hợp với việc lặp lại nhiều như mẫu biên bản, mẫu nhận xét. Không cần viết code.</span></li>
+    </ul>
+    <div class="prompt"><p>Dùng skill-creator tạo cho tôi một skill viết biên bản họp khoa theo file mẫu này. Hỏi tôi những gì còn thiếu trước khi viết.</p><button type="button" class="btn">Chép câu lệnh</button></div>
+  </div>
+
+  <details class="more"><summary>Gói nào có gì, hạn mức tính sao</summary><div><table class="t">
+    <thead><tr><th scope="col">Gói</th><th scope="col">Giá mỗi tháng</th><th scope="col">Tab Code</th><th scope="col">Opus 5.6</th><th scope="col">Fable 5.2</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Free</th><td class="num">$0</td><td>Không</td><td>Không</td><td>Không</td></tr>
+      <tr><th scope="row">Pro</th><td class="num">$20</td><td>Có</td><td>Có</td><td>Trả thêm theo lượng dùng</td></tr>
+      <tr><th scope="row">Max</th><td class="num">$100</td><td>Có</td><td>Có</td><td>Tối đa nửa hạn mức tuần</td></tr>
+      <tr><th scope="row">Ultra</th><td class="num">$200</td><td>Có</td><td>Có</td><td>Tối đa nửa hạn mức tuần</td></tr>
+      <tr><th scope="row">Team</th><td class="num">từ $25 mỗi người</td><td>Có</td><td>Có</td><td>Tùy loại ghế</td></tr>
+    </tbody>
+  </table><ul>
+    <li>Có hai hạn mức cùng lúc: theo phiên 5 giờ và theo tuần. Tài khoản Ultra đã xác minh không có hạn mức 5 giờ.</li>
+    <li>Chat, Cowork và Code <strong>dùng chung</strong> một hạn mức. Xem ở Settings, mục Usage.</li>
+    <li>Hết hạn mức chung thì đổi model cũng không dùng tiếp được. Phải chờ, nâng gói hoặc mua thêm.</li>
+    <li>Có gói Claude for Education cho cả trường, liên hệ trực tiếp Anthropic để biết giá.</li>
+  </ul></div></details>
+  <details class="more"><summary>Năm chế độ quyền, dùng khi nào</summary><div><table class="t">
+    <thead><tr><th scope="col">Chế độ</th><th scope="col">Claude được làm gì</th><th scope="col">Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Manual</th><td>Hỏi trước khi sửa file hoặc chạy lệnh</td><td>Mới dùng, hoặc có dữ liệu nhạy cảm</td></tr>
+      <tr><th scope="row">Accept edits</th><td>Tự sửa, tự xóa, tự đổi tên file trong thư mục đang làm. Vẫn hỏi khi chạy phần lớn lệnh khác</td><td>Đã tin cách Claude làm trong thư mục đó</td></tr>
+      <tr><th scope="row">Plan</th><td>Tìm hiểu rồi trình kế hoạch, chờ bạn duyệt mới sửa. Khi tìm hiểu vẫn có thể chạy vài lệnh</td><td>Việc lớn, chưa chắc nên làm thế nào</td></tr>
+      <tr><th scope="row">Auto</th><td>Tự làm, có bộ lọc tự động, thường chặn việc nguy hiểm như xóa file có sẵn</td><td>Việc dài, thư mục đã có bản sao lưu</td></tr>
+      <tr><th scope="row">Bypass</th><td>Bỏ qua gần như mọi câu hỏi, kể cả khi xóa file</td><td>Không nên dùng trên máy làm việc</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="more"><summary>Hẹn giờ và dùng từ điện thoại</summary><div><ul>
+    <li><strong>Lịch chạy trên máy:</strong> đọc được file trong máy, nhưng app phải mở và máy không được ngủ.</li>
+    <li><strong>Lịch chạy trên máy chủ:</strong> tắt máy vẫn chạy. Ở tab Code, loại này làm việc với kho GitHub, không thấy file trong máy. Không dùng GitHub thì đặt lịch trong khung chat.</li>
+    <li><strong>Remote Control:</strong> gõ <code>/remote-control</code> rồi mở app Claude trên điện thoại, chọn Code để điều khiển tiếp. Máy tính vẫn phải bật.</li>
+  </ul></div></details>
+</div></section>
+
+<!-- ================= NGUỒN ================= -->
+<section class="ch th-day" id="nguon" style="padding-top:48px"><div class="wrap">
+  <h2>Nguồn và điểm chưa chắc</h2>
+  <p class="answer">Claude thay đổi rất nhanh. Opus 5.6 và Sonnet 5.6 mới ra ngày 21/12/2026, nên hãy kiểm tra lại nếu bạn đọc cẩm nang này sau vài tháng. Không thấy model mới thì cập nhật app trước.</p>
+  <div class="blk" style="margin-top:44px"><h3>Chưa xác nhận được</h3>
+  <ul>
+    <li>Chế độ <code>opusplan</code> có chạy trong app desktop hay không.</li>
+    <li>Mỗi mức effort trừ bao nhiêu phần trăm hạn mức của gói tháng. Anthropic không công bố.</li>
+    <li>Vị trí nút bật Ultracode trong app. Cách gõ chữ vào tin nhắn đã thử trên app Windows ngày 22/12/2026 và có tác dụng.</li>
+    <li>Các lệnh ghi “Chưa chắc” ở bảng lệnh. Tài liệu chỉ mô tả chúng cho bản dòng lệnh.</li>
+  </ul></div>
+  <div class="blk"><h3>Tài liệu đã dùng</h3>
+@@NGUON@@
+  <p class="note">Hình 3D trong trang dựng bằng thư viện mã nguồn mở Three.js (giấy phép MIT).</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">@@LOGO@@<p>Trường Đại học Thành Đông (TDU). Tài liệu tham khảo, tổng hợp từ nguồn chính thức của Anthropic và soạn với sự hỗ trợ của Claude.</p></div></footer>
+
+<script>
+@@JS@@
+</script>
+</body>
+</html>

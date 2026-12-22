@@ -1,0 +1,93 @@
+/* Cảnh "engine": động cơ 4 kỳ cắt bổ */
+.demo[data-demo="engine"]{container-type:inline-size}
+.demo[data-demo="engine"] .eg p{margin:0}
+.demo[data-demo="engine"] .eg-view{position:relative}
+.demo[data-demo="engine"] .eg-stage{position:relative;height:400px}
+/* ánh sáng nền sau máy, để máy tách khỏi nền mà không cần khung */
+.demo[data-demo="engine"] .eg-stage::before{content:"";position:absolute;inset:-4% 0 0;background:radial-gradient(46% 48% at 50% 46%,rgba(var(--glow),.26),rgba(var(--glow),.09) 55%,rgba(var(--glow),0) 100%);pointer-events:none}
+.demo[data-demo="engine"] .eg-stage canvas{position:relative}
+.demo[data-demo="engine"] .eg-lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;overflow:visible}
+.demo[data-demo="engine"] .eg-lead.on{opacity:1}
+.demo[data-demo="engine"] .eg-lead path{fill:none;stroke:var(--sky);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.demo[data-demo="engine"] .eg-lead.on path{animation:eg-draw .5s var(--ease) forwards}
+.demo[data-demo="engine"] .eg-lead circle{fill:none;stroke:var(--sky);stroke-width:1.5}
+.demo[data-demo="engine"] .eg-lead .dot{fill:var(--ink);stroke:none}
+@keyframes eg-draw{to{stroke-dashoffset:0}}
+body.still .demo[data-demo="engine"] .eg-lead path{animation:none;stroke-dashoffset:0}
+
+/* tên kỳ */
+.demo[data-demo="engine"] .eg-ky{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.08;font-weight:790;font-stretch:122%;letter-spacing:-.022em}
+.demo[data-demo="engine"] .eg-say{margin-top:10px!important;min-height:3.1em;color:var(--ink);font-size:1rem;line-height:1.55}
+.demo[data-demo="engine"] .eg-read{margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.demo[data-demo="engine"] .eg-read div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.95rem;line-height:1.4}
+.demo[data-demo="engine"] .eg-read dt{color:var(--ink-2)}
+.demo[data-demo="engine"] .eg-read dd{margin:0;font-weight:660;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo[data-demo="engine"] .eg-read dd.on{color:var(--sky)}
+
+/* nhãn bộ phận */
+.demo[data-demo="engine"] .eg-card{min-height:132px}
+.demo[data-demo="engine"] .eg-pn{display:none;font-size:1.35rem;line-height:1.2;font-weight:740;font-stretch:112%;letter-spacing:-.01em}
+.demo[data-demo="engine"] .eg-ps{margin-top:8px!important;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+.demo[data-demo="engine"] .eg-card.on .eg-ps{color:var(--ink)}
+.demo[data-demo="engine"] .eg-sel{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:660}
+.demo[data-demo="engine"] .eg-card.on .eg-sel{border-color:var(--sky)}
+.demo[data-demo="engine"] .eg-list{display:none}
+.demo[data-demo="engine"] .eg-list button{background:none;border:0;border-top:1px solid var(--line);min-height:44px;padding:6px 0;text-align:left;font-size:.98rem;font-weight:540;line-height:1.2;color:var(--ink-2);transition:color .18s,padding .25s var(--ease)}
+.demo[data-demo="engine"] .eg-list button:hover{color:var(--ink)}
+.demo[data-demo="engine"] .eg-list button[aria-pressed="true"]{color:var(--sky);font-weight:720;padding-left:10px;box-shadow:inset 3px 0 0 var(--sky)}
+
+/* thanh thời gian bốn kỳ */
+.demo[data-demo="engine"] .eg-time{margin-top:18px}
+.demo[data-demo="engine"] .eg-kys{display:grid;grid-template-columns:repeat(4,1fr)}
+.demo[data-demo="engine"] .eg-kys button{background:none;border:0;border-left:1px solid var(--line);min-height:44px;padding:4px 4px 6px 12px;text-align:left;color:var(--ink-2);line-height:1.25;transition:color .18s}
+.demo[data-demo="engine"] .eg-kys strong{display:block;font-size:1.08rem;font-weight:700;font-stretch:112%}
+.demo[data-demo="engine"] .eg-kys span{display:none;font-size:.92rem}
+.demo[data-demo="engine"] .eg-kys button:hover strong,.demo[data-demo="engine"] .eg-kys button[aria-pressed="true"]{color:var(--ink)}
+.demo[data-demo="engine"] .eg-kys button[aria-pressed="true"] strong{color:var(--sky)}
+.demo[data-demo="engine"] .eg-strip{position:relative;height:72px;touch-action:pan-y}
+.demo[data-demo="engine"] .eg-curve{display:block;width:100%;height:100%}
+.demo[data-demo="engine"] .eg-curve .ar{fill:rgba(var(--glow),.1)}
+.demo[data-demo="engine"] .eg-curve .now{fill:rgba(var(--glow),.24);opacity:0;transition:opacity .2s}
+.demo[data-demo="engine"] [data-ky="0"] .k0,.demo[data-demo="engine"] [data-ky="1"] .k1,.demo[data-demo="engine"] [data-ky="2"] .k2,.demo[data-demo="engine"] [data-ky="3"] .k3{opacity:1}
+.demo[data-demo="engine"] .eg-curve .ln{fill:none;stroke:var(--sky);stroke-width:2;vector-effect:non-scaling-stroke}
+.demo[data-demo="engine"] .eg-curve .tick{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.demo[data-demo="engine"] .eg-knob{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--ink);border:5px solid var(--sky);box-shadow:0 0 0 6px rgba(var(--glow),.18);pointer-events:none}
+.demo[data-demo="engine"] .eg-stem{position:absolute;bottom:0;width:2px;margin-left:-1px;background:var(--sky);opacity:.7;pointer-events:none}
+/* thanh kéo thật nằm trong suốt phía trên đường cong: chuột, chạm và phím mũi tên đều dùng được */
+.demo[data-demo="engine"] .eg-strip .range{position:absolute;top:0;left:-12px;width:calc(100% + 24px);height:100%;margin:0;opacity:0;cursor:ew-resize}
+.demo[data-demo="engine"] .eg-strip:has(:focus-visible) .eg-knob{outline:3px solid var(--ink);outline-offset:5px}
+.demo[data-demo="engine"] .eg-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.demo[data-demo="engine"] .eg-ctl .btn{padding-left:8px;padding-right:8px}
+.demo[data-demo="engine"] .eg-sp{align-items:center;grid-column:1/-1}
+.demo[data-demo="engine"] .eg-sp span{color:var(--ink-2);font-size:.96rem;margin-right:6px}
+.demo[data-demo="engine"] .eg .note{margin-top:14px}
+
+@container (max-width:330px){.demo[data-demo="engine"] .eg-say{min-height:4.7em}}
+@container (min-width:640px){
+  .demo[data-demo="engine"] .eg-view{display:grid;grid-template-columns:minmax(0,1fr) 264px;grid-template-areas:"now now" "st side";column-gap:20px;row-gap:14px}
+  .demo[data-demo="engine"] .eg-now{grid-area:now;display:grid;grid-template-columns:auto 1fr 250px;gap:0 28px;align-items:start}
+  .demo[data-demo="engine"] .eg-read{grid-template-columns:1fr;margin-top:0}
+  .demo[data-demo="engine"] .eg-say{margin-top:2px!important}
+  .demo[data-demo="engine"] .eg-ky{min-width:74px}
+  .demo[data-demo="engine"] .eg-stage{grid-area:st;height:520px}
+  .demo[data-demo="engine"] .eg-side{grid-area:side}
+  .demo[data-demo="engine"] .eg-sel{display:none}
+  .demo[data-demo="engine"] .eg-pn{display:block}
+  .demo[data-demo="engine"] .eg-card{min-height:166px}
+  .demo[data-demo="engine"] .eg-list{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .demo[data-demo="engine"] .eg-ctl{display:flex;flex-wrap:wrap}
+  .demo[data-demo="engine"] .eg-play{min-width:176px}
+  .demo[data-demo="engine"] .eg-ex{min-width:196px}
+  .demo[data-demo="engine"] .eg-sp{margin-left:18px}
+  .demo[data-demo="engine"] .eg-kys span{display:block}
+  .demo[data-demo="engine"] .eg-kys strong{font-size:1.2rem}
+}
+@container (min-width:980px){
+  .demo[data-demo="engine"] .eg-view{display:block;height:clamp(500px,70vh,640px)}
+  .demo[data-demo="engine"] .eg-stage{position:absolute!important;inset:0;height:auto}
+  .demo[data-demo="engine"] .eg-now{position:absolute;left:0;top:26px;width:252px;display:block;pointer-events:none}
+  .demo[data-demo="engine"] .eg-say{margin-top:12px!important;min-height:4.7em}
+  .demo[data-demo="engine"] .eg-read{margin-top:18px}
+  .demo[data-demo="engine"] .eg-side{position:absolute;right:0;top:26px;width:290px}
+  .demo[data-demo="engine"] .eg-card{min-height:142px}
+}

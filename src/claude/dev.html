@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thử cảnh</title>
+<!-- Trang thử từng cảnh: dev.html?m=ten-canh&t=night|dusk|dawn|day -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><style>.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 80px}@media(max-width:700px){.wrap{padding:28px 18px 60px}}</style></head>
+<body><div class="wrap" id="w"></div>
+<script src="vendor/three.bundle.js"></script><script src="logo.js"></script><script src="core.js"></script>
+<script>
+var q=new URLSearchParams(location.search),ms=(q.get("m")||"").split(",");document.body.className="th-"+(q.get("t")||"night");
+var n=0;ms.forEach(function(m){var l=document.createElement("link");l.rel="stylesheet";l.href="modules/"+m+".css";document.head.append(l);
+var d=document.createElement("div");d.className="demo";d.dataset.demo=m;d.id="demo-"+m;document.getElementById("w").append(d);
+var s=document.createElement("script");s.src="modules/"+m+".js";s.onload=function(){if(++n===ms.length)setTimeout(CN.boot,60);};document.body.append(s);});
+</script></body></html>
