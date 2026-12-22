@@ -1,0 +1,5 @@
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+Phông Archivo được phát hành theo giấy phép SIL Open Font License, phiên bản 1.1.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Toàn văn / full text: https://openfontlicense.org
